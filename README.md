@@ -535,6 +535,12 @@ tamanho diferente é reenviado.
 > pública — se o console não responder, confira o dígito).
 > O envio abre também uma conexão de ENTRADA no PC (canal passivo do
 > FTP) — permita a porta no firewall se o upload travar.
+>
+> 💡 **Se o upload travar no meio** ("não é possível gravar dados na
+> conexão de transporte"): o FTP do GoldHEN às vezes fica com o canal
+> de dados emperrado após sessões repetidas. Aguarde ~1 minuto e
+> reenvie (o comando é idempotente). Persistindo, recarregue o GoldHEN
+> no console.
 
 ---
 
