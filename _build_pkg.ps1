@@ -45,6 +45,13 @@ param(
     # Falha de envio aborta o build (padrao: envio e best-effort)
     [switch]$Strict,
 
+    # Apos o envio, inicia o _listen_klog.ps1 em processo proprio (captura o
+    # klog do console em logs\klog\ enquanto voce instala e roda o app)
+    [switch]$Listen,
+
+    # Duracao (s) do listener iniciado por -Listen
+    [int]$ListenSec = 600,
+
     # Diretorio de build temporario no WSL
     [string]$BuildDir = "/tmp/pkgbuild-$Target"
 )
@@ -140,6 +147,11 @@ $sendExit = $LASTEXITCODE
 
 if ($sendExit -eq 0) {
     Write-Host "Envio OK - instale pelo GoldHEN > Package Installer (fonte /data/pkg/)." -ForegroundColor Green
+    if ($Listen) {
+        $listener = Join-Path $Root "_listen_klog.ps1"
+        Start-Process powershell -ArgumentList "-ExecutionPolicy", "Bypass", "-File", $listener, "-Ps4Ip", $Ps4Ip, "-RunSec", $ListenSec -WindowStyle Minimized
+        Write-Host "klog listener ativo por ${ListenSec}s -> logs\klog\ (rode o app no console; o log e lido em tempo real)." -ForegroundColor Green
+    }
     exit 0
 }
 
