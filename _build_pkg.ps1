@@ -92,8 +92,8 @@ switch ($Target) {
     # ------------------------------------------------------------ eboot-based: package.sh
     default {
         $ebootWsl = switch ($Target) {
-            'gate-b'  { "/home/helio_coelho/stadiumPS4/rt64-ps4-artifacts/eboot.bin" }  # persistido pela Fase 6.B
-            'gate-a2' { "/home/helio_coelho/stadiumPS4/rt64-ps4-artifacts/eboot.bin" }  # persistido pela Fase 6.A
+            'gate-b'  { "/home/helio_coelho/stadiumPS4/rt64-ps4-artifacts/gate_b/eboot.bin" }  # Fase 6.B (SHA 712e3823...)
+            'gate-a2' { "/home/helio_coelho/stadiumPS4/rt64-ps4-artifacts/eboot.bin" }         # Fase 6.A (SHA f3750a88...)
             'custom'  { $null }
         }
         if ($Target -eq 'custom') {
