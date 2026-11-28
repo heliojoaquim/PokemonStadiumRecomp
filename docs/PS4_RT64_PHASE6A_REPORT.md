@@ -170,3 +170,21 @@ o formato da swapchain. Item nº 1 da Fase D.
   suspend (visto: CPU_FAULT_SUBMITDONE_TIMEOUT_IN_SUSPEND_ASYNC no Gate B) —
   investigar o fechamento grácil (evento de suspend + quiesce GPU / saída
   limpa) como tarefa própria.
+
+## 12. Fechamento gracil — **RESOLVIDO (2026-11-28)**
+
+- **Causa do CE-34878-0 no fechamento:** o kernel (FW 13.50) exige o handshake
+  sceGnmSubmitDone() de todo app GNM no suspend/close (evidencia:
+  CPU_FAULT_SUBMITDONE_TIMEOUT_IN_SUSPEND_ASYNC). Apps sem GPU fecham limpos;
+  apps GPU/RADV sem o sinal tomam fatal no suspend.
+- **Fix (commit 24e741b):** padrao documentado do Stremio-PS4 —
+  sceSystemServiceGetStatus() a 10 Hz; quando system UI overlaid/in background,
+  sceGnmSubmitDone(). Prototipos reais: GnmDriver.h:252 + SystemService.h:70
+  (stubs do bundle confirmados via llvm-nm). Novo NEEDED: libSceSystemService.
+- **Validacao (console, usuario):** app fechou via botao PS SEM erro. klog
+  (cabo, listener-servico): GATE_F_ARMED / SUBMITDONE initial rc=0 /
+  GATE_F_AWAY overlaid=1 / away calls #1-#10 rc=0.
+- **Rede:** console agora CABO direto ao PC (192.168.137.10, faixa ICS do
+  Windows) — FTP 3s (era 34-90s no Wi-Fi), klog sem quedas.
+- **Fases A-E + fechamento gracil: ENCERRADAS. Restante: Fase F (display list
+  real do jogo + integracao do runner).**

@@ -1,0 +1,19 @@
+=== gate_e run start 2026-11-28 17:45:44 ===
+================================================================
+  Pokemon Stadium PS4 - Phase 6.E Gates E1+E2: RT64 Application  
+  synthetic N64 core -> VI framebuffer -> VIRenderer -> TV      
+================================================================
+GATE_E_INIT file_log=/data/gate_log.txt
+GATE_E1_INIT hook ok (vk_icdGetInstanceProcAddr)
+GATE_E1_CORE ok rdram=8 MiB dmem=4096 imem=4096 pattern=0x200000 320x240 RGBA5551
+GATE_E1_CORE vi status=0x00000302 origin=0x00200280 width=320 hStart=108 vStart=0 vEnd=476 xScale=1024 yScale=1024
+GATE_E1_SETUP starting Application::setup (shaders + ubershaders may take a while)...
+GATE_E1_SETUP ok elapsed=0.804 s api=Vulkan
+GATE_E1_FB ok pattern at 0x200000; VI origin=0x200280 fbAddress=0x200000 fbSize=320x240 siz=2 visible=0
+GATE_E1_UPDATE frame=0 updateScreen queued
+GATE_E1_PRESENT presents=1 swapchain=1920x1080 pickedVkFormat=37
+GATE_E1_PASS VI framebuffer presented through RT64's PresentQueue/VIRenderer
+GATE_E2_METRICS frames=100/100 presents=1 elapsed=1.738 s fps=0.58
+GATE_E2_METRICS swapchain=1920x1080 images=4 pattern=320x240 RGBA16 (4 bands + moving bar)
+GATE_E2_FAIL: the present queue processed fewer frames than expected
+GATE_E: idling; exit via PS button (never returning from main)
