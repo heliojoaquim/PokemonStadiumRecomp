@@ -63,6 +63,31 @@ Cópia de segurança dos artefatos: `~/stadiumPS4/rt64-ps4-artifacts/`.
 | `lib/rt64` @ `ps4/orbis-window` | `c323732` | Branch `__ORBIS__` completa (13 arquivos) |
 | repo principal @ `ps4/phase-5.3` | (este commit) | `ps4-rt64-toolchain.cmake`, `rt64_gate_a2/`, este relatório |
 
-## 7. Próximo passo
+## 7. Gate A2 em console — **PASS (2026-11-28)**
 
-**Gate A2 em console** (mesmo fluxo da 5.3E: instalar `RT64GateA2_BREW00083.pkg`, klog 3232, offline). Critério de sucesso no klog: `GATE_A2 volk ok`, `shaderFormat: SPIRV`, GPU Liverpool reportada, `GATE_A2 PASS`.
+Execução física no console (FW 13.50 + GoldHEN 2.4b18.14, klog porta 3232):
+
+```
+GATE_A2 hook installed (vk_icdGetInstanceProcAddr)
+GATE_A2 volk ok
+GATE_A2 vkCreateInstance ok (RT64 VulkanInterface valid)
+GATE_A2 RT64 capabilities: shaderFormat=SPIRV
+GATE_A2 vkCreateHeadlessSurfaceEXT ok (VkSurfaceKHR=0x200400440)
+GATE_A2 vkEnumeratePhysicalDevices: 1 device(s)
+GATE_A2 GPU: 'PlayStation 4 Liverpool (RADV ORBIS) (RADV LIVERPOOL)' api=1.3.359 driver=0x06802063 type=1
+GATE_A2 surface caps: 4294967295x4294967295 (min 4 max 0 images), usage=0x8009F
+GATE_A2 surface formats: 2 · present modes: 1 · present-capable queue family: 0 of 1
+GATE_A2 PASS: RT64 instance + headless surface + physical device + present path
+```
+
+Conclusões:
+1. **A lib do renderer real do jogo bootstrapa no console** — caminho não modificado do RT64.
+2. **Extent indefinido (`UINT32_MAX`) no caps do surface** — a criação do swapchain nas Fases B/C deve definir extent explícito (a branch `getWindowSize` já faz fallback 1920×1080; replicar no resize()).
+3. Apenas FIFO como present mode — o caminho vsync-off do RT64 usará FIFO + `preciseSleepUntil` (fallback já suportado pelo código).
+4. Lifecycle limpo (idling controlado, sem SIGSYS).
+
+**Próximo gate — Fase B (autorização pendente):** estender o probe para `vkCreateDevice` com as 3 extensions requeridas do RT64 (swapchain, scalar_block_layout, descriptor_indexing) + features chain, e imprimir `RenderInterfaceCapabilities` completa **incluindo `dedicatedVideoMemory`** — fecha o risco de heap inflado/OOM.
+
+## 8. Próximo passo
+
+**Gate A2 em console** ✅ concluído (seção 7). Segue para Fase B mediante autorização.
