@@ -147,3 +147,26 @@ VkSwapchainCreateInfoKHR com cores na TV) isolou a causa raiz:
 fixa RenderFormat::B8G8R8A8_UNORM nos pipelines do Video Interface (TODO no
 código) — com a swapchain em R8G8B8A8_UNORM, o render pass do VI precisa usar
 o formato da swapchain. Item nº 1 da Fase D.
+
+## 11. Fase 6.E em console — **PASS (2026-11-28)** — framebuffer N64 via VIRenderer
+
+- Probe rt64_gate_e: RT64::Application real (raster shader + zstd + re-spirv +
+  ubershaders + threads) sobre Core sintético (8 MiB RDRAM, VI 320x240 RGBA5551).
+- **Causa raiz do round 1 (tela preta, presents=1):** o probe escrevia
+  VI_H_START como valor de pixel cru; o registrador e EMPACOTADO
+  (hEnd:10|pad:6|hStart:10|pad:6) — hStart=0 => visible()==0 (rt64_vi.cpp:60) =>
+  State::updateScreen deixa de enfileirar presents. Fix: VI_H_START=(108<<16)|428
+  (verificado compilando o decode real no host: visible=1).
+- **Validação (usuário, TV):** 4 faixas verticais RGBY com gradiente + barra
+  branca deslizando, escalado 320x240->1080p Nearest, ~1.7 s de animação e idle
+  projetado. **O caminho completo N64 -> updateScreen -> WorkloadQueue ->
+  PresentQueue -> VIRenderer -> swapchain -> HDMI funciona no console.**
+- Dupla captura estreada: probes gravam klog + /data/gate_log.txt (truncado por
+  run), puxável via _fetch_console_log.ps1 — imune às quedas de Wi-Fi.
+- librt64.a inalterado (b187bf4b). Eboot do run: 24a63680 (pkg d2773c42,
+  enviado via FileZilla pelo usuário após o FTP caprichar).
+- **Pendência nova (usuário):** fechar o app pelo botão PS termina com erro
+  (padrão CE-34878-0). Suspeita: o kernel 13.50 exige submitDone do GPU no
+  suspend (visto: CPU_FAULT_SUBMITDONE_TIMEOUT_IN_SUSPEND_ASYNC no Gate B) —
+  investigar o fechamento grácil (evento de suspend + quiesce GPU / saída
+  limpa) como tarefa própria.

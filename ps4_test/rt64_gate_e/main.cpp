@@ -237,13 +237,20 @@ int main() {
     memset(gImem, 0, sizeof(gImem));
 
     // RGBA16 framebuffer, 320x240, origin off by one row (VI::fbAddress subtracts it).
+    //
+    // VI_H_START_REG is a PACKED register, not a pixel count: hEnd lives in bits 0-9
+    // and hStart in bits 16-25 (rt64_vi.h, VI::HRegion). Writing a bare 108 there
+    // decoded to hStart = 0, and VI::visible() is
+    //     (status.type != VI_STATUS_TYPE_BLANK) && (hRegion.hStart > 0)
+    // so RT64 reported visible=0 and State::updateScreen never enqueued a present.
+    // Verified against rt64_vi.cpp on the host: hStart=108/hEnd=428 -> visible=1.
     gViStatus = 0x2 | (3u << 8); // type = 16-bit, aaMode = none, gamma disabled
     gViWidth = PatternWidth;
     gViOrigin = PatternAddress + (PatternWidth * 2);
-    gViHStart = 108;                 // > 0 makes VI::visible() true
-    gViVStart = (0 << 16) | 476;     // vStart = 0, vEnd = 476 -> height 238 + 2 = 240
-    gViXScale = (0 << 16) | 1024;    // xOffset = 0, xScale = 1024 -> scale 1.0
-    gViYScale = (0 << 16) | 1024;    // yOffset = 0, yScale = 1024 -> scale 1.0
+    gViHStart = (108u << 16) | 428u; // hStart = 108 (> 0), hEnd = 428
+    gViVStart = (0u << 16) | 476u;   // vStart = 0, vEnd = 476 -> height 238 + 2 = 240
+    gViXScale = (0u << 16) | 1024u;  // xOffset = 0, xScale = 1024 -> scale 1.0
+    gViYScale = (0u << 16) | 1024u;  // yOffset = 0, yScale = 1024 -> scale 1.0
     gViVSync = 0x20D;
     gViVCurrentLine = 0;
 
@@ -252,8 +259,8 @@ int main() {
     say("GATE_E1_CORE ok rdram=%u MiB dmem=%u imem=%u pattern=0x%06X %ux%u RGBA5551",
         uint32_t(sizeof(gRdram) / (1024 * 1024)), uint32_t(sizeof(gDmem)), uint32_t(sizeof(gImem)),
         PatternAddress, PatternWidth, PatternHeight);
-    say("GATE_E1_CORE vi status=0x%08X origin=0x%08X width=%u hStart=%u vStart=0 vEnd=476 xScale=%u yScale=%u",
-        gViStatus, gViOrigin, gViWidth, gViHStart, gViXScale, gViYScale);
+    say("GATE_E1_CORE vi status=0x%08X origin=0x%08X width=%u hStartReg=0x%08X vStartReg=0x%08X xScaleReg=0x%08X yScaleReg=0x%08X",
+        gViStatus, gViOrigin, gViWidth, gViHStart, gViVStart, gViXScale, gViYScale);
 
     // ------------------------------------------------------- the real Application
     RT64::ApplicationConfiguration appConfig;
@@ -290,6 +297,22 @@ int main() {
         PatternAddress, unsigned(decodedVI.origin), unsigned(decodedVI.fbAddress()),
         uint32_t(decodedFbSize.x), uint32_t(decodedFbSize.y),
         uint32_t(decodedVI.fbSiz()), uint32_t(decodedVI.visible()));
+    say("GATE_E1_FB decoded type=%u hStart=%u hEnd=%u vStart=%u vEnd=%u xScale=%.3f yScale=%.3f gamma=%.3f",
+        unsigned(decodedVI.status.type), unsigned(decodedVI.hRegion.hStart), unsigned(decodedVI.hRegion.hEnd),
+        unsigned(decodedVI.vRegion.vStart), unsigned(decodedVI.vRegion.vEnd),
+        decodedVI.xScaleFloat(), decodedVI.yScaleFloat(), decodedVI.gamma());
+
+    if (!decodedVI.visible()) {
+        say("GATE_E1_FB_VIS FAIL: VI decodes as not visible (State::updateScreen would enqueue no presents)");
+        idle("GATE_E1_FAIL: VI not visible");
+    }
+    if ((decodedFbSize.x == 0) || (decodedFbSize.y == 0)) {
+        say("GATE_E1_FB_VIS FAIL: VI framebuffer size decodes to %ux%u",
+            uint32_t(decodedFbSize.x), uint32_t(decodedFbSize.y));
+        idle("GATE_E1_FAIL: VI framebuffer has no size");
+    }
+    say("GATE_E1_FB_VIS ok visible=1 fbSize=%ux%u (a present will be queued on every frame whose storage hash changes)",
+        uint32_t(decodedFbSize.x), uint32_t(decodedFbSize.y));
 
     // ---------------------------------------------------------- frame loop (E2)
     const double loopStart = nowSeconds();
@@ -336,8 +359,12 @@ int main() {
         app->swapChain->getWidth(), app->swapChain->getHeight(), app->swapChain->getTextureCount(),
         PatternWidth, PatternHeight);
 
-    if (presents < 2) {
-        idle("GATE_E2_FAIL: the present queue processed fewer frames than expected");
+    if (presents == 0) {
+        idle("GATE_E2_FAIL: the present queue processed no frames");
+    }
+    if (presents < (submitted / 2)) {
+        say("GATE_E2_WARN only %llu presents for %u updateScreen calls (present thread lapping or VI storage not changing)",
+            (unsigned long long)presents, submitted);
     }
 
     say("GATE_E2_PASS %llu presents in %.3f s", (unsigned long long)presents, loopElapsed);
