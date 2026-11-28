@@ -48,7 +48,13 @@ param(
     [int]$PollSec = 3,
 
     # Segundos totais de watch mode (0 = ate Ctrl+C); util para testes
-    [int]$RunSec = 0
+    [int]$RunSec = 0,
+
+    # Numero de tentativas de envio (1 = sem retry; util contra micro-queda de Wi-Fi)
+    [int]$Retry = 1,
+
+    # Segundos de cooldown entre tentativas
+    [int]$RetryCooldownSec = 90
 )
 
 $ErrorActionPreference = "Stop"
@@ -168,7 +174,15 @@ if (-not $Watch) {
     }
     if (-not (Test-Path -LiteralPath $PkgPath)) { throw "PKG nao encontrado: $PkgPath" }
     Wait-PkgStable -Path $PkgPath -StableMs $StableMs
-    $ok = Send-PkgToFtp -Path $PkgPath
+    $ok = $false
+    for ($attempt = 1; $attempt -le $Retry; $attempt++) {
+        if ($attempt -gt 1) {
+            Write-Host "retry $attempt/$Retry apos ${RetryCooldownSec}s de cooldown..." -ForegroundColor Yellow
+            Start-Sleep -Seconds $RetryCooldownSec
+        }
+        $ok = Send-PkgToFtp -Path $PkgPath
+        if ($ok) { break }
+    }
     if ($ok) { exit 0 } else { exit 1 }
 }
 
