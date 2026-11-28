@@ -52,6 +52,10 @@ cmake --build "$BUILD_DIR" -v
 say "5. Packaging into PS4 .pkg format using bundle packaging pipeline..."
 TITLE_ID="BREW00083"
 TITLE_NAME="PS4 Vulkan Triangle Smoke Test"
+# Clean stale packages first: the find below picks whatever matches the
+# CONTENT_ID prefix, and a leftover PKG from a previous run would be validated
+# and reported instead of the fresh build.
+rm -rf "$PKG_DIR"
 mkdir -p "$PKG_DIR"
 
 # Generate 512x512 icon0.png
@@ -64,13 +68,24 @@ fi
 MAKE_PKG_SCRIPT="$PS4_SDK_BUNDLE/orbis-compat/scripts/ps4/make-pkg.sh"
 [[ -x "$MAKE_PKG_SCRIPT" ]] || die "make-pkg.sh not found at: $MAKE_PKG_SCRIPT"
 
+# Lesson from Fase 5.3E (2026-11-28): the bundle SDK does not ship the runtime
+# PRXs, and make-pkg.sh silently skips them when absent -> the console launcher
+# aborts with 0xa0020102 (PRX_SCE_MODULE_LOAD_ERROR) because /app0/sce_module is
+# empty. Stage them explicitly and fail loudly when missing.
+PRX_SOURCE_DIR="${PS4_PRX_SOURCE_DIR:-$HOME/.local/opt/openorbis-ps4-toolchain-v0.5.4/samples/hello_world/sce_module}"
+for prx in libc.prx libSceFios2.prx; do
+    [[ -f "$PRX_SOURCE_DIR/$prx" ]] || die "runtime PRX not found: $PRX_SOURCE_DIR/$prx (set PS4_PRX_SOURCE_DIR)"
+done
+
 "$MAKE_PKG_SCRIPT" \
     --eboot "$BUILD_DIR/eboot.bin" \
     --out-dir "$PKG_DIR" \
     --title-id "$TITLE_ID" \
     --title "$TITLE_NAME" \
     --icon "$ICON_FILE" \
-    --sdk "$PS4_SDK_BUNDLE/sdk"
+    --sdk "$PS4_SDK_BUNDLE/sdk" \
+    --extra "$PRX_SOURCE_DIR/libc.prx:sce_module/libc.prx" \
+    --extra "$PRX_SOURCE_DIR/libSceFios2.prx:sce_module/libSceFios2.prx"
 
 FINAL_PKG=$(find "$PKG_DIR" -maxdepth 1 -name "IV0000-${TITLE_ID}_00-*.pkg" | head -n 1)
 [[ -n "$FINAL_PKG" && -f "$FINAL_PKG" ]] || die "PKG file not found in: $PKG_DIR"
@@ -94,4 +109,9 @@ echo "PKG artifact:   $FINAL_PKG"
 echo ""
 echo "Hashes (SHA-256):"
 sha256sum "$BUILD_DIR/triangle" "$BUILD_DIR/eboot.bin" "$FINAL_PKG"
+
+say "7. Persisting PKG (WSL /tmp is volatile across reboots)..."
+cp "$FINAL_PKG" "$PROJECT_ROOT/output/"
+echo "PKG persisted to: $PROJECT_ROOT/output/$(basename "$FINAL_PKG")"
+sha256sum "$PROJECT_ROOT/output/$(basename "$FINAL_PKG")"
 say "Done."

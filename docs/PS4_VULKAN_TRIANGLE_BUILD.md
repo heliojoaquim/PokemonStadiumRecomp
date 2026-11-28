@@ -107,3 +107,13 @@ O console do usuário opera na versão oficial de **Firmware 13.50**.
 2. Os testes do projeto de referência (GTA4-PS4) foram executados e homologados exclusivamente nos **Firmwares 9.00 e 9.60**.
 3. **Não existe exploit de kernel ou GoldHEN público para Firmware 13.50.** Em firmware oficial 13.50 sem jailbreak, o instalador de pacotes (`Package Installer`) não está disponível e o sistema recusa a instalação de pacotes fake-signed (`fself`).
 4. **Conclusão:** O teste físico em hardware real fica condicionado à disponibilização de um console em firmware compatível com GoldHEN.
+
+> **CORREÇÃO (2026-11-28):** as afirmações acima estão desatualizadas/incorretas.
+> O console do projeto opera o FW 13.50 **com GoldHEN v2.4b18.14** (o jailbreak
+> público Slopkit+Relapse cobre 13.02–13.52 desde 2026-09-19; o GoldHEN
+> adicionou suporte ao 13.50 em 2026-09-21). O teste físico foi **executado com
+> sucesso**: 1024/1024 frames apresentados na GPU Liverpool via RADV
+> (Vulkan 1.3.359) — ver `PS4_VULKAN_TRIANGLE_PHYSICAL_TEST_REPORT.md`.
+> Nota de packaging: o PKG original deste build falhou no lançamento por falta
+> de `sce_module/*.prx` (`PRX_SCE_MODULE_LOAD_ERROR`, 0xa0020102); o `build.sh`
+> deste diretório foi corrigido para incluir os PRXs (libc.prx, libSceFios2.prx).
