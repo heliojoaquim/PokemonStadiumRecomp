@@ -121,3 +121,29 @@ o eboot da Fase A por erro de caminho no `_build_pkg.ps1` (corrigido no commit
 `7526b2b`) — o banner do app imprimia "Gate A2" após a "instalação do Gate B".
 Correção de processo adotada: conferir o hash do eboot DENTRO do pkg antes de
 todo envio.
+
+## 9. Fase 6.C em console — **PASS (2026-11-28)** — primeiro frame do RT64 na TV
+
+Jornada: swapchain do RT64 criada e 300/300 frames apresentados (klog limpo,
+60.77 fps) mas TV preta. Diagnóstico em 2 rounds (readback + bissecção de
+VkSwapchainCreateInfoKHR com cores na TV) isolou a causa raiz:
+
+- **Causa:** RT64 pede B8G8R8A8_UNORM (44); o WSI Orbis oferece
+  [37=R8G8B8A8_UNORM, 43=R8G8B8A8_SRGB]. A busca sem fallback saía pelo
+  early-return com pickedSurfaceFormat={format=VK_FORMAT_UNDEFINED}; a
+  swapchain era criada com formato 0 — RADV aceita, flips 'bem-sucedidos',
+  TV preta.
+- **Prova:** bissecção na TV — verde (params triângulo, fmt 37) pinta;
+  amarelo (+TRANSFER_SRC) pinta; magenta (params RT64 + fmt 37) pinta;
+  vermelho (params RT64, fmt 0) preto.
+- **Fix (commit c439a99):** fallback __ORBIS__ para R8G8B8A8_UNORM com
+  atualização do format (framebuffers consistentes) + falha ruidosa se
+  nenhum formato casar. librt64.a: b7c2884b → 6ebed978.
+- **Validação final (usuário, TV):** BRANCO no caminho RT64 integral + verde/
+  amarelo/vermelho pintando. **O ciclo de apresentação completo do RT64
+  funciona no console.**
+
+**Próximo bloqueio conhecido (Fase D):** src/render/rt64_shader_library.cpp:602
+fixa RenderFormat::B8G8R8A8_UNORM nos pipelines do Video Interface (TODO no
+código) — com a swapchain em R8G8B8A8_UNORM, o render pass do VI precisa usar
+o formato da swapchain. Item nº 1 da Fase D.
