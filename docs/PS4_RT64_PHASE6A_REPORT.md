@@ -88,6 +88,36 @@ Conclusões:
 
 **Próximo gate — Fase B (autorização pendente):** estender o probe para `vkCreateDevice` com as 3 extensions requeridas do RT64 (swapchain, scalar_block_layout, descriptor_indexing) + features chain, e imprimir `RenderInterfaceCapabilities` completa **incluindo `dedicatedVideoMemory`** — fecha o risco de heap inflado/OOM.
 
-## 8. Próximo passo
+## 8. Fase 6.B (Gates B1/B2) em console — **PASS (2026-11-28)**
 
-**Gate A2 em console** ✅ concluído (seção 7). Segue para Fase B mediante autorização.
+Probe `rt64_gate_b` (pkg `de68b71b…`, eboot `712e3823…`), captura completa em
+`docs/evidence/PS4_RT64_GATE_B_klog_20261128.txt` (SHA `b545e1a4…`):
+
+```
+GATE_B1_EXT required 3/3 (swapchain, scalar_block_layout, descriptor_indexing)
+GATE_B1_FEATURES_PHYS descriptorBindingPartiallyBound=1
+                      descriptorBindingVariableDescriptorCount=1
+                      runtimeDescriptorArray=1 scalarBlockLayout=1
+GATE_B1_DEVICE ok (VkDevice=0x20041d4c0) — via RenderInterface::createDevice do RT64
+GATE_B1_DEVICE dedicatedVideoMemory=1386905600 (1322.7 MiB)
+GATE_B2_MEM heaps=2: 661.3 MiB (system) + 1322.7 MiB DEVICE_LOCAL; match=yes
+GATE_B2_DMEM sceKernelGetDirectMemorySize = 4608.0 MiB → uso projetado 28.7%
+GATE_B2_POOL RT64 texturePoolSize = 881.8 MiB
+GATE_B2_PIPE_COMPUTE ok · GATE_B2_PIPE_GRAPHICS ok
+GATE_B2_PASS
+```
+
+Conclusões: bindless do RT64 100% disponível no console; heaps do RADV
+realistas (o cenário GTA4 de heap inflado → OOM **não** se materializa);
+ray tracing ausente (esperado no Liverpool — degradação graciosa já suportada);
+MSAA 1/2/4/8× disponível (mask 0xF); pipelines compute+graphics criados pela
+RHI do RT64 com SPIR-V de DXC vendorizado.
+
+**Fases A e B encerradas. Fase C (primeiro pixel do RT64 na TV) liberada para
+autorização.**
+
+Incidente de processo registrado: o primeiro "pkg do Gate B" enviado continha
+o eboot da Fase A por erro de caminho no `_build_pkg.ps1` (corrigido no commit
+`7526b2b`) — o banner do app imprimia "Gate A2" após a "instalação do Gate B".
+Correção de processo adotada: conferir o hash do eboot DENTRO do pkg antes de
+todo envio.
