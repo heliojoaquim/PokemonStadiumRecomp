@@ -137,6 +137,9 @@ target_link_libraries(rt64_gate_e PRIVATE
   "${ORBIS_ZLIB_ARCHIVE}"
   -lSceGnmDriver
   -lSceVideoOut
+  # sceSystemServiceGetStatus: used by the probe's exit hygiene to notice when the
+  # app is behind the PS menu and it must signal sceGnmSubmitDone.
+  -lSceSystemService
   "${RT64_LIBRARY}"
   "${RT64_RESPIRV_ARCHIVE}"
   "${RT64_ZSTD_ARCHIVE}")

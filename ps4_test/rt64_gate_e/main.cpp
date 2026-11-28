@@ -50,11 +50,47 @@
 #include <unistd.h>
 
 #include <orbis/libkernel.h>
+#include <orbis/GnmDriver.h> // real prototype: int32_t sceGnmSubmitDone(void);
 
 #include "hle/rt64_application.h"
 #include "vulkan/rt64_vulkan.h"
 
 extern "C" PFN_vkVoidFunction vk_icdGetInstanceProcAddr(VkInstance instance, const char *pName);
+
+// ------------------------------------------------------------------ exit hygiene
+// The console's suspend/close path waits for the title to signal "all command
+// buffers for this frame were submitted" (sceGnmSubmitDone). GNM titles call it
+// every frame; a RADV/WSI-driven app can reach an idle state without a pending
+// submitDone, and the kernel then faults during suspend with
+// CPU_FAULT_SUBMITDONE_TIMEOUT_IN_SUSPEND_ASYNC ("Can't suspend pid. submitDone()
+// is not called"), which the user sees as CE-34878-0.
+//
+// Remedy, in two parts:
+//   A) signal once when the renderer goes idle, closing whatever the last frame
+//      left open;
+//   B) while the app is behind the system UI (PS menu) or in background, keep
+//      signalling, because that is the state every close/suspend starts in.
+//
+// The status query is the OpenOrbis stub symbol sceSystemServiceGetStatus. The
+// bundle header declares it with no arguments (OpenOrbis style), so the Sony
+// signature is declared here under a different C++ name with the real symbol as
+// its asm label. Struct layout follows the documented SceSystemServiceStatus
+// (s32 event count, then the boolean flags); the reserved tail is oversized on
+// purpose so a newer firmware cannot overflow the buffer.
+struct SystemServiceStatusCompat {
+    int32_t eventCount;
+    bool systemUiOverlaid;
+    bool inBackground;
+    bool cpuMode7Normal;
+    bool liveStreaming;
+    bool outOfVrArea;
+    uint8_t reserved[251];
+};
+
+extern "C" int32_t sceSystemServiceGetStatusCompat(SystemServiceStatusCompat *status) asm("sceSystemServiceGetStatus");
+
+static bool gGpuInitialized = false;
+
 
 // The project's RT64 fork calls this from the display list interpreter (a PSR
 // debug probe implemented by the game executable, see extras.c). This probe
@@ -93,9 +129,66 @@ static void say(const char *fmt, ...) {
 
 [[noreturn]] static void idle(const char *why) {
     say("%s", why);
-    say("GATE_E: idling; exit via PS button (never returning from main)");
+    say("GATE_E: idling with GPU submit-done hygiene; close via PS button (never returning from main)");
+
+    // A) Close whatever the last rendered frame left open. Only after the device
+    //    was brought up: calling into the GPU driver before that is pointless.
+    if (gGpuInitialized) {
+        const int32_t rc = sceGnmSubmitDone();
+        say("GATE_F_SUBMITDONE initial rc=0x%08X", uint32_t(rc));
+    }
+
+    // B) While the system UI is over us (PS menu / close flow) or the app is in
+    //    background, keep signalling so the kernel can suspend without timing out.
+    bool statusAvailable = true;
+    bool away = false;
+    uint32_t awayCalls = 0;
+    uint32_t fallbackTicks = 0;
+
     for (;;) {
-        sleep(1);
+        SystemServiceStatusCompat status = {};
+        const int32_t statusRc = sceSystemServiceGetStatusCompat(&status);
+        if (statusRc != 0) {
+            if (statusAvailable) {
+                statusAvailable = false;
+                say("GATE_F_STATUS sceSystemServiceGetStatus rc=0x%08X; using the periodic fallback", uint32_t(statusRc));
+            }
+        }
+        else {
+            statusAvailable = true;
+        }
+
+        const bool isAway = statusAvailable && (status.systemUiOverlaid || status.inBackground);
+        if (isAway) {
+            if (!away) {
+                away = true;
+                say("GATE_F_AWAY system UI overlaid=%u background=%u; signalling submitDone while away",
+                    uint32_t(status.systemUiOverlaid), uint32_t(status.inBackground));
+            }
+
+            const int32_t rc = sceGnmSubmitDone();
+            awayCalls++;
+            if ((awayCalls <= 3) || ((awayCalls % 10) == 0)) {
+                say("GATE_F_SUBMITDONE away call #%u rc=0x%08X", awayCalls, uint32_t(rc));
+            }
+            usleep(100000);
+        }
+        else {
+            if (away) {
+                say("GATE_F_BACK system UI gone after %u submitDone calls", awayCalls);
+                away = false;
+            }
+
+            // If the status query is unusable, keep the kernel fed at ~1 Hz anyway.
+            if (!statusAvailable) {
+                fallbackTicks++;
+                if ((fallbackTicks % 10) == 0) {
+                    const int32_t rc = sceGnmSubmitDone();
+                    say("GATE_F_SUBMITDONE fallback call rc=0x%08X", uint32_t(rc));
+                }
+            }
+            usleep(100000);
+        }
     }
 }
 
@@ -283,6 +376,9 @@ int main() {
     }
 
     say("GATE_E1_SETUP ok elapsed=%.3f s api=Vulkan", setupElapsed);
+
+    gGpuInitialized = true;
+    say("GATE_F_ARMED submit-done hygiene armed (sceGnmSubmitDone on idle + while the system UI is over us)");
 
     const RT64::VulkanSwapChain *vulkanSwapChain = static_cast<RT64::VulkanSwapChain *>(app->swapChain.get());
     if (vulkanSwapChain == nullptr) {
