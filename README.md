@@ -484,8 +484,68 @@ Pokémon Stadium (US v1.0) ROM is required to build or run this project.
 
 ---
 
+## PS4 — build e distribuição de PKGs de teste
+
+Fluxo para os PKGs de teste do port PS4 (Fase 5.x/6.x): **WSL Ubuntu +
+OpenOrbis PkgTool.Core** empacotam, e `_build_pkg.ps1` orquestra build,
+persistência em `output/` e envio automático ao console.
+
+```powershell
+# Build + enviar ao console (envio é best-effort: PS4 offline não falha o build)
+powershell -ExecutionPolicy Bypass -File _build_pkg.ps1 -Target gate-b -Ps4Ip 192.168.0.17
+
+# Build sem envio
+powershell -ExecutionPolicy Bypass -File _build_pkg.ps1 -Target gate-a2 -NoSend
+
+# Falha de envio ABORTA o build (CI/validação)
+powershell -ExecutionPolicy Bypass -File _build_pkg.ps1 -Target triangle -Strict
+```
+
+Alvos disponíveis (`-Target`): `gate-b` (probe RT64 device), `gate-a2`
+(probe RT64 instância/surface), `triangle` (rebuild completo da PoC Vulkan,
+requer o bundle `orbis-sdk-v1` em `~/stadiumPS4/orbis-sdk-v1`) e `custom`
+(passar `-EbootPath`).
+
+### Envio manual ou automático (`_send_pkg_to_ps4.ps1`)
+
+```powershell
+# Enviar um PKG específico
+powershell -ExecutionPolicy Bypass -File _send_pkg_to_ps4.ps1 -PkgPath output\RT64GateA2_BREW00083.pkg -Ps4Ip 192.168.0.17
+
+# Watch mode: qualquer .pkg novo/regenerado em output/ é enviado sozinho
+powershell -ExecutionPolicy Bypass -File _send_pkg_to_ps4.ps1 -Watch -Ps4Ip 192.168.0.17
+```
+
+O script nunca envia arquivo parcial: só despacha após tamanho + mtime
+estáveis por 3 s (`-StableMs`) **e** abertura exclusiva bem-sucedida —
+isso cobre também quando o gerador grava o PKG em outro disco e copia
+para `output/` depois. No watch mode, PKG regenerado com mesmo nome e
+tamanho diferente é reenviado.
+
+### Como descobrir o IP do console
+
+1. No PS4: **Configurações → Rede → Exibir estado da conexão** — o
+   endereço IP aparece em "Endereço IP".
+2. Ou via klog/FTP: com o GoldHEN ativo, o servidor FTP responde na
+   **porta 2121** (sem login/senha por padrão).
+3. Instalação: **Configurações → GoldHEN → Package Installer** (lê de
+   `/data/pkg/`, destino padrão do envio).
+
+> ⚠️ Console de teste atual: `192.168.0.17` (o `192.169.x.x` é faixa
+> pública — se o console não responder, confira o dígito).
+> O envio abre também uma conexão de ENTRADA no PC (canal passivo do
+> FTP) — permita a porta no firewall se o upload travar.
+
+---
+
 <p align="center">
-  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+  <sub><b>R.A.I.D. - Retro AI Development</b> — a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
+</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
 </p>
 
 <p align="center">
