@@ -260,8 +260,13 @@ int main() {
     }
 
     // ---- config / game registration -----------------------------------
+    // config_path is the MOUNTED SAVE DATA: recomp::initialize_ps4_storage()
+    // above registers it (librecomp/src/platform/ps4.cpp). It must not be
+    // overwritten here - registering /app0 made every save and the mods scan
+    // land on the read-only package mount, so saves silently failed.
+    // /app0 is only the read-only asset root (the ROM, see below); console
+    // logs go to it best-effort from extras.c.
     recomp::Version project_version{0, 1, 0, "ps4"};
-    recomp::register_config_path(std::filesystem::path("/app0"));
 
     pkmnstadium::transfer_pak::initialize();
 

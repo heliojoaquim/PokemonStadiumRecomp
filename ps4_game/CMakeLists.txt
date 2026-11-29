@@ -62,14 +62,14 @@ add_subdirectory("${RUNTIME_ROOT}/librecomp" "${CMAKE_BINARY_DIR}/librecomp")
 
 # ------------------------------------------------------------------ recompiled game code
 add_library(RecompiledFuncs STATIC)
-# -Oz: o codigo recompilado do jogo nao se beneficia de -O3 (a densidade
-# importa mais: o span da imagem passa do teto do kernel e o loader recusa
-# com SYSTEM_IMAGE_ALLOC_ERROR). Medido nesta arvore: -O3 -> -Os = -28% de
-# text por TU; -Os -> -Oz = mais ~3.5% no agregado (12 TUs amostradas) e
-# ~2.9% nas 24 maiores (71MB de 379MB). Aplica-se so ao codigo do jogo; o
-# runtime e o rt64 continuam em -O3.
+# -O2 (Fase 6.I): o corte de tamanho agora vem da GERACAO, nao do otimizador.
+# O gerador passou a registar os entry points `static_*` interiores como
+# dispatch entries (register_static_interior_dispatch_aliases), entao cada
+# corpo e emitido uma vez: o C gerado caiu de 2.657 MB para ~400 MB e o .text
+# de 381 MB para ~56 MB. Com isso o -Oz (e o -flto do experimento 6.H) deixa
+# de ser necessario: o codigo do jogo volta a -O2 pelo desempenho.
 target_compile_options(RecompiledFuncs PRIVATE
-  -Oz
+  -O2
   -fno-strict-aliasing
   -Wno-unused-variable
   -Wno-implicit-function-declaration)

@@ -3,8 +3,11 @@
 // 1. __libcpp_atomic_wait(void const volatile*, long):
 //    A libc++.a do bundle foi precompilada com __cxx_contention_t = int, mas
 //    os headers c++/v1 do mesmo bundle declaram a variante com long (deriva
-//    de versao interna). Encaminhamos para a variante int da propria lib —
-//    mesma semantica (order de memoria), largura de tipo diferente.
+//    de versao interna). O SEGUNDO parametro e o VALOR DE CONTENCAO esperado
+//    (o valor que o objeto precisa ter para bloquear), NAO a order de memoria;
+//    a order esta embutida na implementacao. Encaminhamos para a variante int
+//    da propria lib; os valores de contencao em uso (0/1/2) cabem em int, mas
+//    um valor acima de INT_MAX seria truncado (o wait acordaria de imediato).
 //
 // 2. __cxa_thread_atexit_impl: esperado pela libc++abi; resolvido pelo stub
 //    oficial do bundle (orbis_thread_atexit_stub.c, ja linkado pelo CMake).
