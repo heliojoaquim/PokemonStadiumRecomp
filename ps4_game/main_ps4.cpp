@@ -80,14 +80,27 @@ static void file_log_init() {
 // open+write primitive gate_log.txt already proves works, with stdio then
 // writing to the file through the replaced descriptor. Unbuffered, so a
 // message written immediately before an abort cannot sit in a lost buffer.
+//
+// Hardened for ANY descriptor layout: open() may hand back a descriptor that is
+// already 0/1/2 (e.g. if a stream was closed before we run), so the target is
+// never assumed to be free. dup2 is issued whenever the new fd differs from the
+// target (a no-op is only possible when it matches, in which case the open()
+// result already IS the target and must stay open). The temporary descriptor is
+// only closed when it is above 2: closing a 0/1/2 here would tear down the other
+// capture installed moments earlier.
 static void capture_stdio_fd(int target_fd, const char* path) {
     const int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
     if (fd < 0) {
         return;
     }
     if (fd != target_fd) {
-        dup2(fd, target_fd);
-        close(fd);
+        if (dup2(fd, target_fd) < 0) {
+            close(fd);
+            return;
+        }
+        if (fd > 2) {
+            close(fd);
+        }
     }
     setvbuf(target_fd == 2 ? stderr : stdout, nullptr, _IONBF, 0);
 }
@@ -115,19 +128,52 @@ static void ps4_log(const char* fmt, ...) {
 // sigaction POSIX (o sceKernelInstallExceptionHandler nao existe nos headers do
 // bundle). O handler grava o sinal + endereco do fault no ARQUIVO (persiste
 // mesmo que o processo morra em seguida) e re-levanta o sinal default.
+static void raw_write_all(int fd, const char* s, size_t n) {
+    // write(2) cru: e o UNICO primitivo de escrita que entrega nesta plataforma
+    // (fprintf/fputs em fd 1/2 deixam o arquivo com 0 bytes mesmo com _IONBF).
+    // Loop para o caso de escrita parcial; desiste no primeiro erro.
+    while (fd >= 0 && n > 0) {
+        const ssize_t w = write(fd, s, n);
+        if (w <= 0) {
+            return;
+        }
+        s += w;
+        n -= size_t(w);
+    }
+}
+
+// Cada linha do crash vai para os DOIS canais de arquivo, ambos por write():
+//   - g_log_fd -> /data/gate_log.txt (canal autoritativo)
+//   - fd 2     -> /data/psr_stderr.log (dup2 feito em main)
+// n e o retorno de snprintf (pode exceder o buffer em caso de truncamento), por
+// isso o clamp: nada aqui pode ler alem de kCrashBuf.
+static constexpr int kCrashBuf = 256;
+
+static void crash_emit(const char* buf, int n) {
+    if (n <= 0) {
+        return;
+    }
+    if (n > kCrashBuf - 1) {
+        n = kCrashBuf - 1;
+    }
+    if (g_log_fd >= 0) {
+        raw_write_all(g_log_fd, buf, size_t(n));
+    }
+    raw_write_all(2, buf, size_t(n));
+}
+
 static void crash_handler(int sig, siginfo_t* info, void* uctx) {
-    char buf[256];
+    char buf[kCrashBuf];
     const char* name = sig == SIGSEGV ? "SEGV" : sig == SIGBUS ? "BUS" : sig == SIGILL ? "ILL"
                      : sig == SIGFPE ? "FPE" : sig == SIGSYS ? "SYS" : sig == SIGABRT ? "ABRT" : "?";
     int n = snprintf(buf, sizeof(buf),
                      "\n=== CRASH: signal=%d (%s) fault_addr=%p code=%d ===\n",
                      sig, name, info ? info->si_addr : nullptr, info ? info->si_code : 0);
     sceKernelDebugOutText(0, buf);
+    crash_emit(buf, n);
     if (g_log_fd >= 0) {
-        (void)write(g_log_fd, buf, n);
         fsync(g_log_fd);
     }
-    fprintf(stderr, "%s", buf);
     // The unwinder provably stops at the handler frame (1 frame returned on
     // hardware: the trampoline above has no .eh_frame). Two roads around it,
     // both calibrated against FreeBSD's ucontext the way the SDK's
@@ -146,8 +192,7 @@ static void crash_handler(int sig, siginfo_t* info, void* uctx) {
             n = snprintf(buf, sizeof(buf),
                          "=== CRASH: anchor=%p rip=%016llx rsp=%016llx (mcontext at ctx[%d]) ===\n",
                          (void*)&crash_handler, rip, rsp, mc);
-            if (g_log_fd >= 0) (void)write(g_log_fd, buf, n);
-            fprintf(stderr, "%s", buf);
+            crash_emit(buf, n);
             // RAW STACK DUMP: return addresses left on the stack by the aborting
             // call chain, as absolute addresses. Offline, resolve_crash.sh
             // subtracts the module base (anchor_runtime - anchor_link) and maps
@@ -157,15 +202,15 @@ static void crash_handler(int sig, siginfo_t* info, void* uctx) {
             for (int k = 0; k < 256; k++) {
                 n = snprintf(buf, sizeof(buf), "=== CRASH: stk[%03d]=%016llx ===\n",
                              k, (unsigned long long)sp[k]);
-                if (g_log_fd >= 0) (void)write(g_log_fd, buf, n);
+                crash_emit(buf, n);
             }
-            fprintf(stderr, "=== CRASH: stack dumped (256 words from rsp) ===\n");
+            n = snprintf(buf, sizeof(buf), "=== CRASH: stack dumped (256 words from rsp) ===\n");
+            crash_emit(buf, n);
         } else {
             n = snprintf(buf, sizeof(buf),
                          "=== CRASH: anchor=%p - mcontext calibration FAILED (no 0x43/0x3b pair in 96 words) ===\n",
                          (void*)&crash_handler);
-            if (g_log_fd >= 0) (void)write(g_log_fd, buf, n);
-            fprintf(stderr, "%s", buf);
+            crash_emit(buf, n);
         }
     }
     if (g_log_fd >= 0) {
