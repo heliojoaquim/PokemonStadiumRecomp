@@ -178,7 +178,15 @@ UNIMPL_LIBULTRA(rmonPrintf)
  * earlier. 256K spans many frames of full per-function tracing, which is
  * what the gallery null-vtable RE (issues #9/#16) needs. Only allocated/
  * written when PSR_TRACE_HOOKS is on; harmless otherwise. */
+/* PS4: the kernel refuses the app image when the ELF span grows past the
+ * classic 0x1C000000 ceiling (SYSTEM_IMAGE_ALLOC_ERROR), and .bss counts.
+ * On Orbis the ring keeps 1/8 of the desktop size: same recording code and
+ * dump format, shorter retention window. Desktop unchanged. */
+#if defined(__ORBIS__)
+#define TRACE_RING_CAP (32u * 1024u)
+#else
 #define TRACE_RING_CAP (256u * 1024u)
+#endif
 
 static const char* trace_ring[TRACE_RING_CAP];
 static volatile uint64_t trace_ring_write_idx = 0;  /* monotonic */
@@ -604,7 +612,13 @@ struct gbtower_trace_ev {
     uint32_t cart_type_flags;
 };
 
+/* Orbis: 1/8 of the desktop cap (16.75 MiB -> 2.1 MiB) to keep the app image
+ * under the kernel's span ceiling; see TRACE_RING_CAP above. */
+#if defined(__ORBIS__)
+#define GBTOWER_TRACE_CAP 4096
+#else
 #define GBTOWER_TRACE_CAP 32768
+#endif
 static struct gbtower_trace_ev s_gbtower_trace[GBTOWER_TRACE_CAP];
 static volatile uint64_t s_gbtower_trace_seq = 0;
 
