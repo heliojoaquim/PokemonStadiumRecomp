@@ -63,11 +63,12 @@ add_subdirectory("${RUNTIME_ROOT}/librecomp" "${CMAKE_BINARY_DIR}/librecomp")
 # ------------------------------------------------------------------ recompiled game code
 add_library(RecompiledFuncs STATIC)
 # -O2 (Fase 6.I): o corte de tamanho agora vem da GERACAO, nao do otimizador.
-# O gerador passou a registar os entry points `static_*` interiores como
+# O gerador passou a registrar os entry points `static_*` interiores como
 # dispatch entries (register_static_interior_dispatch_aliases), entao cada
-# corpo e emitido uma vez: o C gerado caiu de 2.657 MB para ~400 MB e o .text
-# de 381 MB para ~56 MB. Com isso o -Oz (e o -flto do experimento 6.H) deixa
-# de ser necessario: o codigo do jogo volta a -O2 pelo desempenho.
+# corpo e emitido uma vez: o C gerado caiu de 2.657 MB para 738 MB e o .text
+# de 381 MB para 115,31 MB (span da imagem 439,25 -> 187,29 MiB). Com isso o
+# -Oz (e o -flto do experimento 6.H) deixou de ser necessario: o codigo do
+# jogo volta a -O2 pelo desempenho.
 target_compile_options(RecompiledFuncs PRIVATE
   -O2
   -fno-strict-aliasing
