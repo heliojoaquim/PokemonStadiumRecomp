@@ -41,6 +41,14 @@
 #include "pokestadium_render.h"
 #include "debug_server.h"
 
+#if defined(__ORBIS__)
+// The console has no system Vulkan loader (libvulkan.so.1). RT64 must route
+// every loader entry through the statically linked RADV ICD instead. Proven
+// on hardware by the Fase E probe (ps4_test/rt64_gate_e/main.cpp:291-294).
+#include "vulkan/rt64_vulkan.h"
+extern "C" PFN_vkVoidFunction vk_icdGetInstanceProcAddr(VkInstance instance, const char *pName);
+#endif
+
 static RT64::UserConfiguration::Antialiasing device_max_msaa = RT64::UserConfiguration::Antialiasing::None;
 static bool sample_positions_supported = false;
 static bool high_precision_fb_enabled = false;
@@ -276,6 +284,8 @@ pokestadium::renderer::RT64Context::RT64Context(uint8_t* rdram,
 #elif defined(__APPLE__)
     appCore.window.window = window_handle.window;
     appCore.window.view = window_handle.view;
+#elif defined(__ORBIS__)
+    appCore.window = nullptr; // opaque void* on Orbis (headless swapchain path)
 #endif
 
     appCore.checkInterrupts = dummy_check_interrupts;
@@ -315,6 +325,14 @@ pokestadium::renderer::RT64Context::RT64Context(uint8_t* rdram,
 
     RT64::ApplicationConfiguration appConfig;
     appConfig.useConfigurationFile = false;
+#if defined(__ORBIS__)
+    // No data directory to detect on the console (the gate_e probe needed this).
+    appConfig.detectDataPath = false;
+    // Point RT64's Vulkan loader at the statically linked RADV ICD. Without
+    // this the loader tries the absent libvulkan.so.1 and RT64 reports
+    // GraphicsAPINotFound ("Unable to initialize Vulkan").
+    RT64::SetVulkanLoaderHook(reinterpret_cast<PFN_vkGetInstanceProcAddr>(&vk_icdGetInstanceProcAddr));
+#endif
 
     app = std::make_unique<RT64::Application>(appCore, appConfig);
 
