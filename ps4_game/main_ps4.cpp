@@ -63,11 +63,25 @@ extern RspUcodeFunc njpgdspMain;
 // (o canal autoritativo: puxavel via FTP apos o run, imune a queda).
 #include <fcntl.h>
 #include <signal.h>
+#include <execinfo.h>   // orbis-compat: backtrace(3) over libc++'s unwinder
 
 static int g_log_fd = -1;
 
 static void file_log_init() {
     g_log_fd = open("/data/gate_log.txt", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+}
+
+// stdout/stderr have no destination on the console (there is no TTY), so every
+// diagnostic the runtime writes - asserts, std::terminate, the interpreter's
+// opcode dumps, RT64/Mesa messages - was going nowhere and a crash arrived as a
+// bare "signal=6". Point both at files and make them UNBUFFERED: a message
+// written immediately before an abort must not sit in a buffer that never gets
+// flushed.
+static void redirect_stream(FILE* stream, const char* path) {
+    if (freopen(path, "w", stream) == nullptr) {
+        return;
+    }
+    setvbuf(stream, nullptr, _IONBF, 0);
 }
 
 static void file_log_str(const char* s) {
@@ -103,6 +117,37 @@ static void crash_handler(int sig, siginfo_t* info, void*) {
     sceKernelDebugOutText(0, buf);
     if (g_log_fd >= 0) {
         (void)write(g_log_fd, buf, n);
+    }
+    if (info != nullptr) {
+        // siginfo layout on this kernel is FreeBSD's, not musl's, so si_code is
+        // only meaningful when it looks like one of the SI_* values.
+        int n2 = snprintf(buf, sizeof(buf), "=== CRASH: si_code raw=%d si_addr=%p ===\n",
+                          info->si_code, info->si_addr);
+        if (g_log_fd >= 0) (void)write(g_log_fd, buf, n2);
+        fprintf(stderr, "%s", buf);
+    }
+    // HOST BACKTRACE. Every abort() in this tree prints a reason to stderr, and
+    // stderr was captured and empty - so the abort comes from code that does not
+    // (libc++ hardening, Mesa/RADV internals, a null-symbol path). The frames are
+    // the only thing that identifies it. Addresses are module-relative to the
+    // anchor below: subtract (anchor_runtime - anchor_link) and look the result
+    // up in ps4_game.oelf (nm/addr2line). See tools/resolve_crash.sh.
+    {
+        void* frames[32];
+        const int nf = backtrace(frames, (int)(sizeof(frames) / sizeof(frames[0])));
+        int w = snprintf(buf, sizeof(buf), "=== CRASH: anchor=%p frames=%d ===\n",
+                         (void*)&crash_handler, nf);
+        if (g_log_fd >= 0) (void)write(g_log_fd, buf, w);
+        fprintf(stderr, "%s", buf);
+        for (int i = 0; i < nf; i++) {
+            w = snprintf(buf, sizeof(buf), "=== CRASH: frame[%02d]=0x%016llx ===\n",
+                         i, (unsigned long long)(uintptr_t)frames[i]);
+            if (g_log_fd >= 0) (void)write(g_log_fd, buf, w);
+            fprintf(stderr, "%s", buf);
+        }
+        fflush(stderr);
+    }
+    if (g_log_fd >= 0) {
         fsync(g_log_fd);
     }
     signal(sig, SIG_DFL);
@@ -227,6 +272,14 @@ static void vi_callback() {
 
 int main() {
     file_log_init();
+    // Capture both stdio streams (asserts, std::terminate, the interpreter
+    // floor's diagnostics, RT64/Mesa messages) into fetchable files. Without a
+    // TTY redirect on the console they go nowhere and a SIGABRT arrives with no
+    // message at all - which is exactly what happened in the 04:46 run.
+    redirect_stream(stdout, "/data/psr_stdout.log");
+    redirect_stream(stderr, "/data/psr_stderr.log");
+    fprintf(stderr, "=== psr stderr capture alive (unbuffered) ===\n");
+    fprintf(stdout, "=== psr stdout capture alive (unbuffered) ===\n");
     install_crash_handlers();
     {
         char boot_line[128];
