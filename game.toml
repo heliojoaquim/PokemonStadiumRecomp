@@ -20,7 +20,7 @@ entrypoint = 0x80000400
 # 4096-slot ring exposed via the TCP debug server's trace_recent
 # command. Lets us see exactly which game functions are executing
 # right now — critical for diagnosing where boot is stuck.
-trace_mode = true
+trace_mode = false
 
 # The verified v1.0 ROM. CMake asserts MD5 ed1378bc...
 rom_file_path = "baserom.z64"
