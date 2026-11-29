@@ -1,23 +1,25 @@
 #!/bin/bash
-# Resolve the PS4 crash-handler backtrace (tools/resolve_crash.sh).
+# Resolve the PS4 crash-handler diagnostics (tools/resolve_crash.sh).
 #
-# The game's crash handler (ps4_game/main_ps4.cpp) writes lines like:
-#     === CRASH: anchor=0x0000000000001234 frames=17 ===
-#     === CRASH: frame[00]=0x0000000000abcdef ===
-# to /data/gate_log.txt (and stderr). The frame addresses are RUNTIME addresses.
-# This script computes the module load base from the anchor
-# (anchor_runtime - anchor_link, where anchor = &crash_handler) and maps each
-# frame onto the nearest preceding symbol in the unstripped ELF.
+# The game's crash handler (ps4_game/main_ps4.cpp) writes to /data/gate_log.txt:
+#     === CRASH: anchor=0x... rip=... rsp=... ===     (module base = anchor - link(crash_handler))
+#     === CRASH: frame[NN]=0x... ===                  (unwinder frames; often only the handler itself)
+#     === CRASH: stk[NNN]=0x... ===                   (256 raw stack words from rsp)
+#
+# The module loads at a per-run base (ASLR); the anchor gives it exactly.
+# Frames/stack words are RUNTIME addresses; this script subtracts the base and
+# maps each word that lands inside a text symbol onto the nearest preceding
+# symbol in the unstripped ELF.
 #
 # Usage:
 #   tools/resolve_crash.sh <crash-log-file> [elf]
-#   (elf defaults to the last build at /tmp/ps4-game-build/ps4_game)
+#   (elf defaults to the persistent build at ~/stadiumPS4/ps4-game-build/ps4_game)
 #
 # ASCII only; run under WSL bash.
 set -euo pipefail
 
 LOG="${1:?usage: resolve_crash.sh <crash-log-file> [elf]}"
-ELF="${2:-/tmp/ps4-game-build/ps4_game}"
+ELF="${2:-/home/helio_coelho/stadiumPS4/ps4-game-build/ps4_game}"
 
 if [[ ! -f "$LOG" ]]; then echo "!! log not found: $LOG" >&2; exit 1; fi
 if [[ ! -f "$ELF" ]]; then echo "!! elf not found: $ELF" >&2; exit 1; fi
@@ -28,9 +30,9 @@ if [[ -z "$ANCHOR_RUNTIME" ]]; then
     exit 1
 fi
 
-ANCHOR_LINK=$(nm "$ELF" | awk '$3=="crash_handler"{print $1; exit}')
+ANCHOR_LINK=$(nm "$ELF" | awk '$3=="_ZL13crash_handleriP9__siginfoPv"{print $1; exit}')
 if [[ -z "$ANCHOR_LINK" ]]; then
-    echo "!! symbol 'crash_handler' not found in $ELF (is it the unstripped ELF?)" >&2
+    echo "!! mangled 'crash_handler' symbol not found in $ELF" >&2
     exit 1
 fi
 
@@ -41,26 +43,36 @@ printf 'anchor runtime 0x%s  link 0x%s  ->  module base 0x%X\n\n' \
 # Symbol table sorted by address, for nearest-preceding lookup.
 nm -n --defined-only "$ELF" 2>/dev/null | awk 'NF>=3{print strtonum("0x"$1)" "$3}' > /tmp/psr_symbols_sorted.txt
 
-resolve() { # $1 = runtime address
+resolve_one() { # $1 = runtime address -> prints "sym+off" or nothing
     local rel=$(( $1 - BASE ))
     local hit
     hit=$(awk -v a="$rel" '$1<=a{s=$0} END{print s}' /tmp/psr_symbols_sorted.txt)
-    if [[ -n "$hit" ]]; then
-        local symaddr=${hit%% *}
-        local sym=${hit#* }
-        printf '    0x%016x -> 0x%08x  %s+0x%x' "$1" "$rel" "$sym" $(( rel - symaddr ))
-    else
-        printf '    0x%016x -> 0x%08x  ??' "$1" "$rel"
-    fi
+    if [[ -z "$hit" ]]; then return; fi
+    local symaddr=${hit%% *}
+    local sym=${hit#* }
+    # Skip file/section markers when a real symbol is below
+    printf '%s+0x%x' "$sym" $(( rel - symaddr ))
 }
 
-n=0
-while IFS= read -r line; do
-    addr=$(printf '%s' "$line" | grep -oE 'frame\[[0-9]+\]=0x[0-9a-fA-F]+' | cut -d= -f2 || true)
-    [[ -z "$addr" ]] && continue
-    resolve $(( 0x$addr ))
-    printf '   (raw %s)\n' "$addr"
-    n=$((n+1))
-done < <(grep -E 'frame\[' "$LOG")
+echo "=== unwinder frames ==="
+grep -oE 'frame\[[0-9]+\]=0x[0-9a-fA-F]+' "$LOG" | cut -d= -f2 | while read -r a; do
+    [[ -z "$a" ]] && continue
+    printf '  frame 0x%s -> %s\n' "$a" "$(resolve_one $(( 0x$a )) || true)"
+done
 
-if [[ $n -eq 0 ]]; then echo "!! no frame lines found in $LOG" >&2; exit 1; fi
+echo
+echo "=== stack words inside the module (return-address candidates) ==="
+grep -oE 'stk\[[0-9]+\]=0x[0-9a-fA-F]+' "$LOG" | cut -d= -f2 | while read -r a; do
+    [[ -z "$a" ]] && continue
+    v=$(( 0x$a ))
+    rel=$(( v - BASE ))
+    if [[ $rel -lt 0 || $rel -ge 0x10000000 ]]; then continue; fi
+    sym=$(resolve_one "$v" || true)
+    [[ -z "$sym" ]] && continue
+    # plausibility: only code-like offsets (nearest symbol within 64 KiB)
+    off=${sym##*+0x}
+    sym=${sym%+0x*}
+    if [[ ${#off} -gt 0 ]] 2>/dev/null && (( 16#$off < 0x10000 )); then
+        printf '  stk 0x%016x -> %s+0x%s\n' "$v" "$sym" "$off"
+    fi
+done | awk '!seen[$0]++' | head -40

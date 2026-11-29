@@ -74,14 +74,22 @@ static void file_log_init() {
 // stdout/stderr have no destination on the console (there is no TTY), so every
 // diagnostic the runtime writes - asserts, std::terminate, the interpreter's
 // opcode dumps, RT64/Mesa messages - was going nowhere and a crash arrived as a
-// bare "signal=6". Point both at files and make them UNBUFFERED: a message
-// written immediately before an abort must not sit in a buffer that never gets
-// flushed.
-static void redirect_stream(FILE* stream, const char* path) {
-    if (freopen(path, "w", stream) == nullptr) {
+// bare "signal=6". freopen CREATES the file but its fprintf output never lands
+// (verified twice on hardware: both logs 0 bytes while gate_log.txt fills) - so
+// the capture goes one level down: open + dup2 onto fd 1/2, the exact
+// open+write primitive gate_log.txt already proves works, with stdio then
+// writing to the file through the replaced descriptor. Unbuffered, so a
+// message written immediately before an abort cannot sit in a lost buffer.
+static void capture_stdio_fd(int target_fd, const char* path) {
+    const int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd < 0) {
         return;
     }
-    setvbuf(stream, nullptr, _IONBF, 0);
+    if (fd != target_fd) {
+        dup2(fd, target_fd);
+        close(fd);
+    }
+    setvbuf(target_fd == 2 ? stderr : stdout, nullptr, _IONBF, 0);
 }
 
 static void file_log_str(const char* s) {
@@ -107,7 +115,7 @@ static void ps4_log(const char* fmt, ...) {
 // sigaction POSIX (o sceKernelInstallExceptionHandler nao existe nos headers do
 // bundle). O handler grava o sinal + endereco do fault no ARQUIVO (persiste
 // mesmo que o processo morra em seguida) e re-levanta o sinal default.
-static void crash_handler(int sig, siginfo_t* info, void*) {
+static void crash_handler(int sig, siginfo_t* info, void* uctx) {
     char buf[256];
     const char* name = sig == SIGSEGV ? "SEGV" : sig == SIGBUS ? "BUS" : sig == SIGILL ? "ILL"
                      : sig == SIGFPE ? "FPE" : sig == SIGSYS ? "SYS" : sig == SIGABRT ? "ABRT" : "?";
@@ -117,35 +125,48 @@ static void crash_handler(int sig, siginfo_t* info, void*) {
     sceKernelDebugOutText(0, buf);
     if (g_log_fd >= 0) {
         (void)write(g_log_fd, buf, n);
+        fsync(g_log_fd);
     }
-    if (info != nullptr) {
-        // siginfo layout on this kernel is FreeBSD's, not musl's, so si_code is
-        // only meaningful when it looks like one of the SI_* values.
-        int n2 = snprintf(buf, sizeof(buf), "=== CRASH: si_code raw=%d si_addr=%p ===\n",
-                          info->si_code, info->si_addr);
-        if (g_log_fd >= 0) (void)write(g_log_fd, buf, n2);
-        fprintf(stderr, "%s", buf);
-    }
-    // HOST BACKTRACE. Every abort() in this tree prints a reason to stderr, and
-    // stderr was captured and empty - so the abort comes from code that does not
-    // (libc++ hardening, Mesa/RADV internals, a null-symbol path). The frames are
-    // the only thing that identifies it. Addresses are module-relative to the
-    // anchor below: subtract (anchor_runtime - anchor_link) and look the result
-    // up in ps4_game.oelf (nm/addr2line). See tools/resolve_crash.sh.
-    {
-        void* frames[32];
-        const int nf = backtrace(frames, (int)(sizeof(frames) / sizeof(frames[0])));
-        int w = snprintf(buf, sizeof(buf), "=== CRASH: anchor=%p frames=%d ===\n",
-                         (void*)&crash_handler, nf);
-        if (g_log_fd >= 0) (void)write(g_log_fd, buf, w);
-        fprintf(stderr, "%s", buf);
-        for (int i = 0; i < nf; i++) {
-            w = snprintf(buf, sizeof(buf), "=== CRASH: frame[%02d]=0x%016llx ===\n",
-                         i, (unsigned long long)(uintptr_t)frames[i]);
-            if (g_log_fd >= 0) (void)write(g_log_fd, buf, w);
+    fprintf(stderr, "%s", buf);
+    // The unwinder provably stops at the handler frame (1 frame returned on
+    // hardware: the trampoline above has no .eh_frame). Two roads around it,
+    // both calibrated against FreeBSD's ucontext the way the SDK's
+    // orbis_boot.cpp documents: a user thread's mcontext has mc_cs = 0x43 and
+    // mc_ss = 0x3b exactly three words apart, which fixes the layout. MC_RIP
+    // sits at mc+20, MC_RSP at mc+23.
+    if (uctx != nullptr) {
+        const uint64_t* w = reinterpret_cast<const uint64_t*>(uctx);
+        int mc = -1;
+        for (int i = 21; i + 3 < 96; i++) {
+            if (w[i] == 0x43u && w[i + 3] == 0x3bu) { mc = i - 21; break; }
+        }
+        if (mc >= 0) {
+            const unsigned long long rip = w[mc + 20];
+            const unsigned long long rsp = w[mc + 23];
+            n = snprintf(buf, sizeof(buf),
+                         "=== CRASH: anchor=%p rip=%016llx rsp=%016llx (mcontext at ctx[%d]) ===\n",
+                         (void*)&crash_handler, rip, rsp, mc);
+            if (g_log_fd >= 0) (void)write(g_log_fd, buf, n);
+            fprintf(stderr, "%s", buf);
+            // RAW STACK DUMP: return addresses left on the stack by the aborting
+            // call chain, as absolute addresses. Offline, resolve_crash.sh
+            // subtracts the module base (anchor_runtime - anchor_link) and maps
+            // every word that lands inside a text symbol onto it. 256 words =
+            // 2 KiB below rsp, enough for a dozen frames even with red zones.
+            const uint64_t* sp = reinterpret_cast<const uint64_t*>(rsp);
+            for (int k = 0; k < 256; k++) {
+                n = snprintf(buf, sizeof(buf), "=== CRASH: stk[%03d]=%016llx ===\n",
+                             k, (unsigned long long)sp[k]);
+                if (g_log_fd >= 0) (void)write(g_log_fd, buf, n);
+            }
+            fprintf(stderr, "=== CRASH: stack dumped (256 words from rsp) ===\n");
+        } else {
+            n = snprintf(buf, sizeof(buf),
+                         "=== CRASH: anchor=%p - mcontext calibration FAILED (no 0x43/0x3b pair in 96 words) ===\n",
+                         (void*)&crash_handler);
+            if (g_log_fd >= 0) (void)write(g_log_fd, buf, n);
             fprintf(stderr, "%s", buf);
         }
-        fflush(stderr);
     }
     if (g_log_fd >= 0) {
         fsync(g_log_fd);
@@ -273,13 +294,12 @@ static void vi_callback() {
 int main() {
     file_log_init();
     // Capture both stdio streams (asserts, std::terminate, the interpreter
-    // floor's diagnostics, RT64/Mesa messages) into fetchable files. Without a
-    // TTY redirect on the console they go nowhere and a SIGABRT arrives with no
-    // message at all - which is exactly what happened in the 04:46 run.
-    redirect_stream(stdout, "/data/psr_stdout.log");
-    redirect_stream(stderr, "/data/psr_stderr.log");
-    fprintf(stderr, "=== psr stderr capture alive (unbuffered) ===\n");
-    fprintf(stdout, "=== psr stdout capture alive (unbuffered) ===\n");
+    // floor's diagnostics, RT64/Mesa messages) into fetchable files. dup2 onto
+    // the descriptors - freopen provably does not deliver on this libc.
+    capture_stdio_fd(1, "/data/psr_stdout.log");
+    capture_stdio_fd(2, "/data/psr_stderr.log");
+    fprintf(stderr, "=== psr stderr capture alive (dup2, unbuffered) ===\n");
+    fprintf(stdout, "=== psr stdout capture alive (dup2, unbuffered) ===\n");
     install_crash_handlers();
     {
         char boot_line[128];
