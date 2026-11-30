@@ -159,9 +159,20 @@ void* thread_entry(void* p) {
         if (rc != 0) {
             uint64_t real_mask = 0;
             scePthreadGetaffinity(pthread_self(), &real_mask);
-            const int rc_apply = psr_scePthreadSetaffinity(pthread_self(), real_mask);
-            psr_trace("[thrw] setaffinity(0x7F) failed: 0x%X; real_mask=0x%llX reapply rc=0x%X",
-                      (unsigned)rc, (unsigned long long)real_mask, (unsigned)rc_apply);
+            // QA C2: re-applying an EMPTY mask is worse than doing nothing (the
+            // kernel rejects it and the thread keeps whatever it had, but a
+            // reviewer reading the trace would believe a mask was applied). The
+            // SDK declares the getter as `void`, so a failure is only visible as
+            // "no bits came back" — that is exactly the case handled here.
+            if (real_mask == 0) {
+                psr_trace("[thrw] setaffinity(0x7F) failed: 0x%X; Getaffinity returned no mask "
+                          "(0) - NOT reapplying", (unsigned)rc);
+            }
+            else {
+                const int rc_apply = psr_scePthreadSetaffinity(pthread_self(), real_mask);
+                psr_trace("[thrw] setaffinity(0x7F) failed: 0x%X; real_mask=0x%llX reapply rc=0x%X",
+                          (unsigned)rc, (unsigned long long)real_mask, (unsigned)rc_apply);
+            }
         }
     }
 
