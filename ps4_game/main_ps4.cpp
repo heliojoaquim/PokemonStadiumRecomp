@@ -25,6 +25,7 @@
 #include <typeinfo>
 #include <cxxabi.h>
 #include <filesystem>
+#include <string_view>
 #include <string>
 #include <thread>
 #include <unistd.h>
@@ -78,6 +79,36 @@ extern RspUcodeFunc njpgdspMain;
 static int g_log_fd = -1;
 
 static void file_log_init() {
+    // QA/T2: /data/gate_log.txt is opened O_TRUNC, so the NEXT boot erased the log
+    // of a close-crash (CE-34878-0) before anyone could read it. Preserve the
+    // previous run's file under a different name before truncating: a crash log
+    // that names the signal + the process state is worth 10 KB of flash.
+    // Pure file management (open/read/write/rename), no invented APIs.
+    {
+        const int prev = open("/data/gate_log.txt", O_RDONLY);
+        if (prev >= 0) {
+            // The crash block sits at the END of the file; scan the tail.
+            char tail[4096];
+            const off_t size = lseek(prev, 0, SEEK_END);
+            ssize_t got = 0;
+            if (size > 0) {
+                const off_t from = (size > (off_t)sizeof(tail)) ? size - (off_t)sizeof(tail) : 0;
+                (void)lseek(prev, from, SEEK_SET);
+                got = read(prev, tail, sizeof(tail));
+            }
+            close(prev);
+            if (got > 0) {
+                const std::string_view text(tail, size_t(got));
+                if (text.find("=== CRASH") != std::string_view::npos) {
+                    // Keep only the previous run, and only when it actually recorded
+                    // a crash: a clean run's log adds nothing and would age out the
+                    // one that matters.
+                    (void)remove("/data/gate_log_prev_crash.txt");
+                    (void)rename("/data/gate_log.txt", "/data/gate_log_prev_crash.txt");
+                }
+            }
+        }
+    }
     g_log_fd = open("/data/gate_log.txt", O_WRONLY | O_CREAT | O_TRUNC, 0644);
 }
 
