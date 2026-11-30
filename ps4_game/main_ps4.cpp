@@ -98,21 +98,23 @@ static void file_log_init() {
 // result already IS the target and must stay open). The temporary descriptor is
 // only closed when it is above 2: closing a 0/1/2 here would tear down the other
 // capture installed moments earlier.
-static void capture_stdio_fd(int target_fd, const char* path) {
-    const int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-    if (fd < 0) {
-        return;
+// T1 (lote 6.M) — the Conker-PS4 stdio recipe, verbatim in behaviour:
+//   * ONE file for both streams, opened O_TRUNC at boot;
+//   * dup2 (NOT dup3) onto 1 and 2, then close the spare descriptor;
+//   * both streams unbuffered.
+// Why the old per-stream capture never delivered: the libc's freopen goes
+// through dup3, which is a STUB on the PS4 and CLOSES the stream — so every
+// freopen-based attempt ended with a dead fd. dup2 works, and with the same file
+// on 1 and 2 the interleaving matches the console order.
+static void init_stdio_ps4() {
+    const int fd = open("/data/psr_stdio.log", O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    if (fd >= 0) {
+        (void)dup2(fd, 1);
+        (void)dup2(fd, 2);
+        close(fd);
     }
-    if (fd != target_fd) {
-        if (dup2(fd, target_fd) < 0) {
-            close(fd);
-            return;
-        }
-        if (fd > 2) {
-            close(fd);
-        }
-    }
-    setvbuf(target_fd == 2 ? stderr : stdout, nullptr, _IONBF, 0);
+    setvbuf(stdout, nullptr, _IONBF, 0);
+    setvbuf(stderr, nullptr, _IONBF, 0);
 }
 
 static void file_log_str(const char* s) {
@@ -523,14 +525,12 @@ static bool lightweight_sem_self_test() {
 }
 
 int main() {
+    // T1: FIRST instruction — both streams into one file, dup2, unbuffered.
+    // Everything RT64/RADV/Mesa prints from here on lands in
+    // /data/psr_stdio.log (the previous per-stream files are retired).
+    init_stdio_ps4();
     file_log_init();
-    // Capture both stdio streams (asserts, std::terminate, the interpreter
-    // floor's diagnostics, RT64/Mesa messages) into fetchable files. dup2 onto
-    // the descriptors - freopen provably does not deliver on this libc.
-    capture_stdio_fd(1, "/data/psr_stdout.log");
-    capture_stdio_fd(2, "/data/psr_stderr.log");
-    fprintf(stderr, "=== psr stderr capture alive (dup2, unbuffered) ===\n");
-    fprintf(stdout, "=== psr stdout capture alive (dup2, unbuffered) ===\n");
+    fprintf(stderr, "=== psr stdio capture alive (dup2 1+2 -> /data/psr_stdio.log, unbuffered) ===\n");
     install_crash_handlers();
     std::set_terminate(psr_terminate_handler);  // uncaught exception -> trace, then abort
     sem_self_test();               // raw sem_t: documents the kernel/musl mismatch
