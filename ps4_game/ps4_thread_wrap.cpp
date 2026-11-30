@@ -145,10 +145,23 @@ void* thread_entry(void* p) {
     free(ts);
 
     // A correcao do Conker: a thread nova nao fica presa ao nucleo do criador.
+    //
+    // Boot test #7 (hardware): 0x7F came back 0x80020001 (EINVAL) on EVERY thread
+    // because the pkg's param.sfo had ATTRIBUTE=0, so the process only had 6 cores
+    // (creator_affinity=0x3F in the trace) and bit 0x40 does not exist for it.
+    // Widening to 0x7F is now paired with the SFO fix, but the fallback below is
+    // what keeps a future SFO regression from pinning every thread to one core:
+    // on failure, read the mask the thread actually has and re-apply THAT (a
+    // guaranteed no-op when inheritance is all we can get), logging the real mask
+    // so the trace states what the process was granted.
     if (affinity_enabled()) {
         const int rc = psr_scePthreadSetaffinity(pthread_self(), kAllCores);
         if (rc != 0) {
-            psr_trace("[thrw] setaffinity(0x7F) failed: %d", rc);
+            uint64_t real_mask = 0;
+            scePthreadGetaffinity(pthread_self(), &real_mask);
+            const int rc_apply = psr_scePthreadSetaffinity(pthread_self(), real_mask);
+            psr_trace("[thrw] setaffinity(0x7F) failed: 0x%X; real_mask=0x%llX reapply rc=0x%X",
+                      (unsigned)rc, (unsigned long long)real_mask, (unsigned)rc_apply);
         }
     }
 

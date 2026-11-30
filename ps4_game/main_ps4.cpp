@@ -34,6 +34,7 @@
 #include "ultramodern/error_handling.hpp"
 #include "ultramodern/events.hpp"
 #include "ultramodern/threads.hpp"
+#include "ultramodern/ultra_trace.hpp"
 #include "ultramodern/platform/ps4.hpp"
 
 #include "librecomp/game.hpp"
@@ -162,6 +163,29 @@ static void crash_emit(const char* buf, int n) {
     raw_write_all(2, buf, size_t(n));
 }
 
+// Ring dump for the crash handler: the last events the runtime recorded before
+// the signal (ultra_trace.hpp is lock-free and allocation-free, so it is safe
+// enough from a signal handler — and this file already dumps 256 stack words).
+// Answers "what was the last libultra/OS boundary crossing?" when the process
+// dies without a C++ frame to inspect.
+static void crash_dump_ring(int max_events) {
+    const uint64_t widx = recomp_ultra_trace_write_idx();
+    const uint64_t first = widx > uint64_t(max_events) ? widx - uint64_t(max_events) : 0;
+    char buf[kCrashBuf];
+    int n = snprintf(buf, sizeof(buf),
+                     "=== RING: ultra_trace %llu events, tail %llu..%llu ===\n",
+                     (unsigned long long)widx, (unsigned long long)first, (unsigned long long)widx);
+    crash_emit(buf, n);
+    for (uint64_t i = first; i < widx; ++i) {
+        recomp_ultra_trace_event ev{};
+        (void)recomp_ultra_trace_get(i, &ev);
+        n = snprintf(buf, sizeof(buf), "=== RING: #%llu %llums t%u %s pc=%08x a0=%08x ===\n",
+                     (unsigned long long)ev.seq, (unsigned long long)ev.ms,
+                     unsigned(ev.thread_id), ev.name, unsigned(ev.pc), unsigned(ev.a0));
+        crash_emit(buf, n);
+    }
+}
+
 static void crash_handler(int sig, siginfo_t* info, void* uctx) {
     char buf[kCrashBuf];
     const char* name = sig == SIGSEGV ? "SEGV" : sig == SIGBUS ? "BUS" : sig == SIGILL ? "ILL"
@@ -171,6 +195,12 @@ static void crash_handler(int sig, siginfo_t* info, void* uctx) {
                      sig, name, info ? info->si_addr : nullptr, info ? info->si_code : 0);
     sceKernelDebugOutText(0, buf);
     crash_emit(buf, n);
+    if (g_log_fd >= 0) {
+        fsync(g_log_fd);
+    }
+    // Tail of the always-on runtime ring: the last OS/libultra boundaries crossed
+    // before the signal (T3). Before the stack dump, so it survives a big trace.
+    crash_dump_ring(32);
     if (g_log_fd >= 0) {
         fsync(g_log_fd);
     }
