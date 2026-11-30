@@ -32,6 +32,8 @@
 #include <orbis/UserService.h>
 
 #include "ultramodern/ps4_trace.hpp"
+#include <cassert>                  // lightweightsemaphore.h uses assert unguarded
+#include "lightweightsemaphore.h"   // the patched semaphore the runtime carries
 
 #include "ultramodern/ultramodern.hpp"
 #include "ultramodern/renderer_context.hpp"
@@ -371,20 +373,20 @@ static void vi_callback() {
 // com ele linkado — e oStremio-PS4 so precisa dele porque PAUSA o render.)
 
 static void sem_self_test() {
-    // QA-6L-04: the vendored LightweightSemaphore only asserts sem_init's rc and
-    // the assert is compiled out under -DNDEBUG (Release), so a platform-level
-    // sem_init failure is invisible until every wait() starts returning false.
-    // This exercises the exact primitives the vendored POSIX Semaphore wraps
-    // (sem_init/sem_post/sem_trywait/sem_destroy — the __unix__ branch is what
-    // this target compiles) on the main thread, before any guest thread exists,
-    // and reports the raw rc/errno. It touches no vendored code: its only job is
-    // to prove or disprove the hypothesis instead of leaving it open.
+    // Boot test #8 answered this on hardware:
+    //   [sem] self-test: init=0 post=-1 trywait=-1(errno=22) trywait_empty=-1
+    //                    (errno=22) destroy=-1 => FAIL
+    // sem_init returns 0 and EVERY later operation returns EINVAL: the musl
+    // sem_t of this bundle is smaller than the FreeBSD sem_t the kernel
+    // implements (same class of bug as pthread_once_t). The line stays in the
+    // trace as the proof of the mismatch and as a canary if the bundle is ever
+    // fixed; the runtime no longer depends on sem_t (see the __ORBIS__ branch of
+    // thirdparty/concurrentqueue/lightweightsemaphore.h).
     sem_t s;
     errno = 0;
     const int rc_init = sem_init(&s, 0, 0);
     if (rc_init != 0) {
-        psr_trace_now("[sem] self-test: sem_init FAILED rc=%d errno=%d "
-                      "(a vendored sem_t built on this would never wake)", rc_init, errno);
+        psr_trace_now("[sem] self-test (raw sem_t): sem_init FAILED rc=%d errno=%d", rc_init, errno);
         return;
     }
     errno = 0;
@@ -396,12 +398,49 @@ static void sem_self_test() {
     const int rc_empty = sem_trywait(&s);
     const int err_empty = (rc_empty == 0) ? 0 : errno;
     const int rc_destroy = sem_destroy(&s);
-    psr_trace_now("[sem] self-test: init=%d post=%d trywait=%d(errno=%d) "
+    psr_trace_now("[sem] self-test (raw sem_t, kernel object vs musl decl): "
+                  "init=%d post=%d trywait=%d(errno=%d) "
                   "trywait_empty=%d(errno=%d, expect -1/EAGAIN) destroy=%d "
                   "=> %s", rc_init, rc_post, rc_try, err_try,
                   rc_empty, err_empty, rc_destroy,
                   (rc_post == 0 && rc_try == 0 && rc_empty == -1 && rc_destroy == 0)
                       ? "OK" : "FAIL");
+}
+
+// Proves the PATCHED semaphore (pthread mutex+condvar, the __ORBIS__ branch of
+// lightweightsemaphore.h) before the game ever builds one. This is the test
+// that has to pass for the boot to be trustworthy:
+//   1. atomic path — a token signalled with no waiter must be visible to
+//      tryWait();
+//   2. blocking path — the real question: no token, a second thread signals
+//      100 ms later, and wait() must come back. A sem_t built on this bundle
+//      never wakes (EINVAL) and this would time out at 2 s instead.
+static void lightweight_sem_self_test() {
+    moodycamel::LightweightSemaphore sem(0);
+
+    sem.signal();
+    const bool atomic_ok = sem.tryWait();
+
+    using clock = std::chrono::steady_clock;
+    const auto t0 = clock::now();
+    std::thread signaller([&sem] {
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        sem.signal();
+    });
+    const bool woke = sem.wait(2000000 /* usec == 2 s */);
+    const long long blocked_ms = (long long)std::chrono::duration_cast<std::chrono::milliseconds>(
+        clock::now() - t0).count();
+    signaller.join();
+
+    if (atomic_ok && woke && blocked_ms >= 50 && blocked_ms < 2000) {
+        psr_trace_now("[sem] patched-lightweight test: PASS (blocked=%lldms tryWait=%d)",
+                      blocked_ms, atomic_ok ? 1 : 0);
+    }
+    else {
+        psr_trace_now("[sem] patched-lightweight test: FAIL woke=%d tryWait=%d elapsed=%lldms "
+                      "(expected the waiter to return ~100ms after the signal)",
+                      woke ? 1 : 0, atomic_ok ? 1 : 0, blocked_ms);
+    }
 }
 
 int main() {
@@ -414,7 +453,8 @@ int main() {
     fprintf(stderr, "=== psr stderr capture alive (dup2, unbuffered) ===\n");
     fprintf(stdout, "=== psr stdout capture alive (dup2, unbuffered) ===\n");
     install_crash_handlers();
-    sem_self_test();  // QA-6L-04: prove/disprove the sem_init hypothesis at boot
+    sem_self_test();               // raw sem_t: documents the kernel/musl mismatch
+    lightweight_sem_self_test();   // the patched semaphore must PASS before boot
     {
         char boot_line[128];
         snprintf(boot_line, sizeof(boot_line), "=== game run start %ld ===\n", (long)time(nullptr));
