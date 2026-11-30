@@ -109,9 +109,26 @@ static void file_log_init() {
 static void init_stdio_ps4() {
     const int fd = open("/data/psr_stdio.log", O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (fd >= 0) {
-        (void)dup2(fd, 1);
-        (void)dup2(fd, 2);
-        close(fd);
+        // QA-6N-01: open() can legitimately return 0/1/2 (a closed stdin/stdout/
+        // stderr at exec). In that case the descriptor IS the stream and must not
+        // be closed — close(fd) would shut the stream we just installed. Only a
+        // descriptor above 2 is spare. Either way both streams must end up on the
+        // file, so mirror whichever descriptor we got.
+        if (fd > 2) {
+            (void)dup2(fd, 1);
+            (void)dup2(fd, 2);
+            close(fd);
+        }
+        else if (fd == 2) {
+            (void)dup2(2, 1);   // stderr already is the file
+        }
+        else if (fd == 1) {
+            (void)dup2(1, 2);   // stdout already is the file
+        }
+        else {                  // fd == 0: stdin, dup onto both streams
+            (void)dup2(0, 1);
+            (void)dup2(0, 2);
+        }
     }
     setvbuf(stdout, nullptr, _IONBF, 0);
     setvbuf(stderr, nullptr, _IONBF, 0);
@@ -156,7 +173,7 @@ static void raw_write_all(int fd, const char* s, size_t n) {
 
 // Cada linha do crash vai para os DOIS canais de arquivo, ambos por write():
 //   - g_log_fd -> /data/gate_log.txt (canal autoritativo)
-//   - fd 2     -> /data/psr_stderr.log (dup2 feito em main)
+//   - fd 2     -> /data/psr_stdio.log (dup2 de 1 e 2 feito em main)
 // n e o retorno de snprintf (pode exceder o buffer em caso de truncamento), por
 // isso o clamp: nada aqui pode ler alem de kCrashBuf.
 static constexpr int kCrashBuf = 256;
