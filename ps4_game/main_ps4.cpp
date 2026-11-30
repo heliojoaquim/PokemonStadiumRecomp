@@ -412,10 +412,18 @@ static void sem_self_test() {
 // that has to pass for the boot to be trustworthy:
 //   1. atomic path — a token signalled with no waiter must be visible to
 //      tryWait();
-//   2. blocking path — the real question: no token, a second thread signals
-//      100 ms later, and wait() must come back. A sem_t built on this bundle
-//      never wakes (EINVAL) and this would time out at 2 s instead.
-static void lightweight_sem_self_test() {
+//   2. blocking path — no token, a second thread signals 100 ms later, and
+//      wait() must come back. A sem_t built on this bundle never wakes (EINVAL)
+//      and this would time out at 2 s instead;
+//   3. expiry path (G-1) — NO signal at all, wait(300 ms) must return after the
+//      timeout. This is the one test of the CONDITION VARIABLE convention, which
+//      the kernel does not document: our shim builds an absolute CLOCK_REALTIME
+//      deadline, and if the libkernel expects a different clock or a relative
+//      timeout, the wait either never wakes (hang) or wakes at once (atomic path
+//      eating the token). Neither shows up in test 2, because that one is
+//      satisfied by a real signal.
+// Returns false if any of them fails — the caller must not start the game.
+static bool lightweight_sem_self_test() {
     moodycamel::LightweightSemaphore sem(0);
 
     sem.signal();
@@ -432,7 +440,8 @@ static void lightweight_sem_self_test() {
         clock::now() - t0).count();
     signaller.join();
 
-    if (atomic_ok && woke && blocked_ms >= 50 && blocked_ms < 2000) {
+    const bool blocked_ok = atomic_ok && woke && blocked_ms >= 50 && blocked_ms < 2000;
+    if (blocked_ok) {
         psr_trace_now("[sem] patched-lightweight test: PASS (blocked=%lldms tryWait=%d)",
                       blocked_ms, atomic_ok ? 1 : 0);
     }
@@ -441,6 +450,28 @@ static void lightweight_sem_self_test() {
                       "(expected the waiter to return ~100ms after the signal)",
                       woke ? 1 : 0, atomic_ok ? 1 : 0, blocked_ms);
     }
+
+    // G-1: expiry, with no signal anywhere. The token count is 0 and nobody
+    // signals, so a correct CLOCK_REALTIME deadline returns ~300 ms later with
+    // no token; returning immediately means the spin path consumed a token that
+    // does not exist, and not returning at all means the kernel/dispatch clock
+    // convention differs from what the shim builds.
+    const auto t1 = clock::now();
+    const bool got_token = sem.wait(300000 /* usec == 300 ms */);
+    const long long returned_ms = (long long)std::chrono::duration_cast<std::chrono::milliseconds>(
+        clock::now() - t1).count();
+    const bool expiry_ok = !got_token && returned_ms >= 250 && returned_ms < 1500;
+    psr_trace_now("[sem] patched-lightweight expiry: %s (returned=%lldms, token=%d)",
+                  expiry_ok ? "PASS" : "FAIL", returned_ms, got_token ? 1 : 0);
+
+    if (!blocked_ok || !expiry_ok) {
+        psr_trace_now("[sem] GATE: patched semaphore FAILED (blocked=%d expiry=%d) "
+                      "- the game will NOT start",
+                      blocked_ok ? 1 : 0, expiry_ok ? 1 : 0);
+        return false;
+    }
+    psr_trace_now("[sem] GATE: patched semaphore OK (blocked + expiry) - boot proceeds");
+    return true;
 }
 
 int main() {
@@ -454,7 +485,15 @@ int main() {
     fprintf(stdout, "=== psr stdout capture alive (dup2, unbuffered) ===\n");
     install_crash_handlers();
     sem_self_test();               // raw sem_t: documents the kernel/musl mismatch
-    lightweight_sem_self_test();   // the patched semaphore must PASS before boot
+    if (!lightweight_sem_self_test()) {
+        // G-1 gate: the patched semaphore is what every guest handoff rides on.
+        // Booting on top of a semaphore whose expiry path is wrong would only
+        // produce another misleading stall, so the run stops here with the
+        // reason already written to /data/psr_boot_trace.log and gate_log.
+        ps4_log("[PSR] SEMAPHORE GATE FAILED (see [sem] lines in psr_boot_trace.log) - not starting the game");
+        sceKernelDebugOutText(0, "[PSR] SEMAPHORE GATE FAILED - not starting the game\n");
+        return 1;
+    }
     {
         char boot_line[128];
         snprintf(boot_line, sizeof(boot_line), "=== game run start %ld ===\n", (long)time(nullptr));
