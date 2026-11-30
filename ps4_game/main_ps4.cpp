@@ -19,15 +19,19 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <cerrno>
 #include <chrono>
 #include <filesystem>
 #include <string>
 #include <thread>
 #include <unistd.h>
+#include <semaphore.h>
 
 #include <orbis/libkernel.h>
 #include <orbis/GnmDriver.h>
 #include <orbis/UserService.h>
+
+#include "ultramodern/ps4_trace.hpp"
 
 #include "ultramodern/ultramodern.hpp"
 #include "ultramodern/renderer_context.hpp"
@@ -366,6 +370,40 @@ static void vi_callback() {
 // e suspeito de morte no loader em FW 13.50 — o jogo nunca chegou ao main
 // com ele linkado — e oStremio-PS4 so precisa dele porque PAUSA o render.)
 
+static void sem_self_test() {
+    // QA-6L-04: the vendored LightweightSemaphore only asserts sem_init's rc and
+    // the assert is compiled out under -DNDEBUG (Release), so a platform-level
+    // sem_init failure is invisible until every wait() starts returning false.
+    // This exercises the exact primitives the vendored POSIX Semaphore wraps
+    // (sem_init/sem_post/sem_trywait/sem_destroy — the __unix__ branch is what
+    // this target compiles) on the main thread, before any guest thread exists,
+    // and reports the raw rc/errno. It touches no vendored code: its only job is
+    // to prove or disprove the hypothesis instead of leaving it open.
+    sem_t s;
+    errno = 0;
+    const int rc_init = sem_init(&s, 0, 0);
+    if (rc_init != 0) {
+        psr_trace_now("[sem] self-test: sem_init FAILED rc=%d errno=%d "
+                      "(a vendored sem_t built on this would never wake)", rc_init, errno);
+        return;
+    }
+    errno = 0;
+    const int rc_post = sem_post(&s);
+    errno = 0;
+    const int rc_try = sem_trywait(&s);
+    const int err_try = (rc_try == 0) ? 0 : errno;
+    errno = 0;
+    const int rc_empty = sem_trywait(&s);
+    const int err_empty = (rc_empty == 0) ? 0 : errno;
+    const int rc_destroy = sem_destroy(&s);
+    psr_trace_now("[sem] self-test: init=%d post=%d trywait=%d(errno=%d) "
+                  "trywait_empty=%d(errno=%d, expect -1/EAGAIN) destroy=%d "
+                  "=> %s", rc_init, rc_post, rc_try, err_try,
+                  rc_empty, err_empty, rc_destroy,
+                  (rc_post == 0 && rc_try == 0 && rc_empty == -1 && rc_destroy == 0)
+                      ? "OK" : "FAIL");
+}
+
 int main() {
     file_log_init();
     // Capture both stdio streams (asserts, std::terminate, the interpreter
@@ -376,6 +414,7 @@ int main() {
     fprintf(stderr, "=== psr stderr capture alive (dup2, unbuffered) ===\n");
     fprintf(stdout, "=== psr stdout capture alive (dup2, unbuffered) ===\n");
     install_crash_handlers();
+    sem_self_test();  // QA-6L-04: prove/disprove the sem_init hypothesis at boot
     {
         char boot_line[128];
         snprintf(boot_line, sizeof(boot_line), "=== game run start %ld ===\n", (long)time(nullptr));
