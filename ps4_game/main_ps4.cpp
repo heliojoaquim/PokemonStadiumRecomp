@@ -110,6 +110,11 @@ static void file_log_init() {
         }
     }
     g_log_fd = open("/data/gate_log.txt", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+
+    // Run marker: /data/psr_boot_trace.log is O_APPEND and accumulates every
+    // boot, so a single banner per process makes the file readable as a sequence
+    // of runs instead of an interleaved patchwork. pid distinguishes them.
+    psr_trace_now("[boot] ===== NEW RUN (pid=%d) =====", (int)::getpid());
 }
 
 // stdout/stderr have no destination on the console (there is no TTY), so every
