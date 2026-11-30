@@ -47,6 +47,32 @@ não deve haver nenhuma linha `[thrw] setaffinity(0x7F) failed`.
 
 ---
 
+## 2. Operabilidade de flags no console — `/data/psr_flags.txt` (não é patch do bundle)
+
+Não há shell nem ambiente no PS4, então todo `getenv("PSR_...")` do runtime era
+inoperável no console. Agora `ps4_game/main_ps4.cpp` (`load_psr_flags()`) lê
+`/data/psr_flags.txt` como **primeira coisa do boot** (antes de `init_stdio_ps4`)
+e chama `setenv(KEY, VALUE, 1)` para cada linha `KEY=VALUE`; linhas em branco e
+começadas por `#` são ignoradas. Basta subir o arquivo por FTP para mudar uma flag
+no próximo boot.
+
+```
+PSR_DYN_JIT=0
+PSR_INTERP_TIER=1
+# linhas com # sao comentarios
+PSR_THREAD_PIN=0
+P SR...  -> ignorado (sem '=')
+```
+
+Linha de trace emitida quando algo é aplicado:
+`[flags] applied N PSR_* flag(s) from /data/psr_flags.txt`.
+
+Cobre **qualquer** flag lida via `getenv` no runtime: `PSR_DYN_JIT`,
+`PSR_INTERP_TIER`, `PSR_JIT_TIER`, `PSR_FRAG_JIT`, `PSR_FRAG_NATIVE`,
+`PSR_THREAD_PIN`, `PSR_SECADDR_*`, `PSR_TCC_*`, etc. Não altera o bundle.
+
+---
+
 ## Modelo para novas entradas
 
 ```

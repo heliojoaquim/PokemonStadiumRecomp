@@ -577,7 +577,75 @@ static bool lightweight_sem_self_test() {
     std::abort();
 }
 
+// DYN-05: the console has no shell/env, so the runtime's PSR_* flags were
+// unreachable (PSR_DYN_JIT, PSR_INTERP_TIER, PSR_SECADDR_*, PSR_THREAD_PIN,
+// PSR_JIT_TIER, PSR_FRAG_*, PSR_TCC_* ...). Read /data/psr_flags.txt — one
+// KEY=VALUE per line, blank lines and '#' comments ignored — and setenv() each
+// BEFORE anything reads the environment. Upload the file over FTP to flip a flag
+// for the next boot. Format:
+//     PSR_DYN_JIT=0
+//     PSR_INTERP_TIER=1
+//     # comments and blank lines are ignored
+static void load_psr_flags() {
+    const int fd = open("/data/psr_flags.txt", O_RDONLY);
+    if (fd < 0) {
+        return;  // no file: all defaults
+    }
+    char buf[4096];
+    ssize_t total = 0;
+    while (total < static_cast<ssize_t>(sizeof(buf)) - 1) {
+        const ssize_t n = read(fd, buf + total,
+                               sizeof(buf) - 1 - static_cast<size_t>(total));
+        if (n <= 0) {
+            break;
+        }
+        total += n;
+    }
+    close(fd);
+    buf[total] = '\0';
+
+    int applied = 0;
+    char* line = buf;
+    while (line != nullptr && *line != '\0') {
+        char* nl = strchr(line, '\n');
+        if (nl != nullptr) {
+            *nl = '\0';
+        }
+        char* s = line;
+        while (*s == ' ' || *s == '\t' || *s == '\r') {
+            ++s;
+        }
+        if (*s != '\0' && *s != '#') {
+            char* eq = strchr(s, '=');
+            if (eq != nullptr && eq != s) {
+                *eq = '\0';
+                char* key = s;
+                char* val = eq + 1;
+                char* ke = key + strlen(key);
+                while (ke > key && (ke[-1] == ' ' || ke[-1] == '\t' || ke[-1] == '\r')) {
+                    *--ke = '\0';
+                }
+                char* ve = val + strlen(val);
+                while (ve > val && (ve[-1] == ' ' || ve[-1] == '\t' || ve[-1] == '\r')) {
+                    *--ve = '\0';
+                }
+                if (key[0] != '\0' && setenv(key, val, 1) == 0) {
+                    ++applied;
+                }
+            }
+        }
+        line = (nl != nullptr) ? (nl + 1) : nullptr;
+    }
+    if (applied > 0) {
+        psr_trace_now("[flags] applied %d PSR_* flag(s) from /data/psr_flags.txt",
+                      applied);
+    }
+}
+
 int main() {
+    // DYN-05: apply /data/psr_flags.txt first, so EVERY later getenv() (the whole
+    // runtime) sees the FTP-uploaded flags.
+    load_psr_flags();
     // T1: FIRST instruction — both streams into one file, dup2, unbuffered.
     // Everything RT64/RADV/Mesa prints from here on lands in
     // /data/psr_stdio.log (the previous per-stream files are retired).
