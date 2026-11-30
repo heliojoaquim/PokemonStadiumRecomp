@@ -259,7 +259,15 @@ static void crash_dump_ring(int max_events) {
     }
 }
 
+// Re-entrancy guard: a fault inside the handler's own dump must not recurse.
+// constant-init; set on entry, never cleared (we leave the process).
+static volatile int g_crash_in_handler = 0;
+
 static void crash_handler(int sig, siginfo_t* info, void* uctx) {
+    if (__atomic_exchange_n(&g_crash_in_handler, 1, __ATOMIC_RELAXED) != 0) {
+        // Faulted again while dumping: nothing more can be safely written.
+        _exit(128 + sig);
+    }
     char buf[kCrashBuf];
     const char* name = sig == SIGSEGV ? "SEGV" : sig == SIGBUS ? "BUS" : sig == SIGILL ? "ILL"
                      : sig == SIGFPE ? "FPE" : sig == SIGSYS ? "SYS" : sig == SIGABRT ? "ABRT" : "?";
@@ -321,8 +329,14 @@ static void crash_handler(int sig, siginfo_t* info, void* uctx) {
     if (g_log_fd >= 0) {
         fsync(g_log_fd);
     }
+    // T2 (Conker fix): do NOT re-raise. On FW 13.5x the system's post-crash
+    // coredump of a homebrew app never finished and hung the console
+    // (CE-34878-0). Everything is already dumped above (gate_log + boot trace +
+    // ring + 256-word stack). Reset to SIG_DFL for hygiene, then _exit quietly:
+    // for a real crash the full dump is preserved; for the system's close/kill
+    // path, leaving quietly is the correct behaviour.
     signal(sig, SIG_DFL);
-    raise(sig);
+    _exit(128 + sig);
 }
 
 static void install_crash_handlers() {

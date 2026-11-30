@@ -115,6 +115,11 @@ add_executable(ps4_game
   # pthread_once a 4-byte CAS instead of the kernel's 16-byte flag handling.
   ps4_thread_wrap.cpp
 
+  # clock_gettime gets the Conker RDTSC path: the Orbis kernel has no userspace
+  # time page, so CLOCK_MONOTONIC (what std::chrono::steady_clock uses) is a
+  # syscall otherwise. See ps4_clock_wrap.cpp.
+  ps4_clock_wrap.cpp
+
   # __cxa_thread_atexit_impl: libc++abi expects it from the platform; the
   # bundle ships the official stub (same one the gate probes link).
   "${OO_PS4_TOOLCHAIN}/../orbis-compat/optional/orbis_thread_atexit_stub.c"
@@ -181,6 +186,7 @@ target_link_libraries(ps4_game PRIVATE
   # orbis-compat definition (it is force-loaded with --whole-archive above).
   -Wl,--wrap=pthread_create
   -Wl,--wrap=pthread_once
+  -Wl,--wrap=clock_gettime
   -Wl,--whole-archive "${RADV_ARCHIVE}" -Wl,--no-whole-archive
   "${ORBIS_ZLIB_ARCHIVE}"
   -lSceGnmDriver
