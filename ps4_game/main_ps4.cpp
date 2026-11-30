@@ -21,6 +21,9 @@
 #include <cstring>
 #include <cerrno>
 #include <chrono>
+#include <exception>
+#include <typeinfo>
+#include <cxxabi.h>
 #include <filesystem>
 #include <string>
 #include <thread>
@@ -178,6 +181,11 @@ static void crash_dump_ring(int max_events) {
     const uint64_t widx = recomp_ultra_trace_write_idx();
     const uint64_t first = widx > uint64_t(max_events) ? widx - uint64_t(max_events) : 0;
     char buf[kCrashBuf];
+    // Mirror to the trace file as well: crash_emit only reaches gate_log.txt and
+    // fd 2, and /data/psr_boot_trace.log is the file that actually gets pulled
+    // off the console — gate9 had the ring only in gate_log.txt for this reason.
+    psr_trace_now("[crash] RING ultra_trace %llu events, tail %llu..%llu",
+                  (unsigned long long)widx, (unsigned long long)first, (unsigned long long)widx);
     int n = snprintf(buf, sizeof(buf),
                      "=== RING: ultra_trace %llu events, tail %llu..%llu ===\n",
                      (unsigned long long)widx, (unsigned long long)first, (unsigned long long)widx);
@@ -185,6 +193,10 @@ static void crash_dump_ring(int max_events) {
     for (uint64_t i = first; i < widx; ++i) {
         recomp_ultra_trace_event ev{};
         (void)recomp_ultra_trace_get(i, &ev);
+        psr_trace_now("[crash] ring #%llu %llums t%u %s pc=%08x a0=%08x",
+                      (unsigned long long)ev.seq, (unsigned long long)ev.ms,
+                      unsigned(ev.thread_id), ev.name,
+                      unsigned(ev.pc), unsigned(ev.a0));
         n = snprintf(buf, sizeof(buf), "=== RING: #%llu %llums t%u %s pc=%08x a0=%08x ===\n",
                      (unsigned long long)ev.seq, (unsigned long long)ev.ms,
                      unsigned(ev.thread_id), ev.name, unsigned(ev.pc), unsigned(ev.a0));
@@ -201,6 +213,8 @@ static void crash_handler(int sig, siginfo_t* info, void* uctx) {
                      sig, name, info ? info->si_addr : nullptr, info ? info->si_code : 0);
     sceKernelDebugOutText(0, buf);
     crash_emit(buf, n);
+    psr_trace_now("[crash] signal=%d (%s) fault=%p code=%d", sig, name,
+                  info ? info->si_addr : nullptr, info ? info->si_code : 0);
     if (g_log_fd >= 0) {
         fsync(g_log_fd);
     }
@@ -474,6 +488,40 @@ static bool lightweight_sem_self_test() {
     return true;
 }
 
+// std::terminate (uncaught exception, or terminate() called directly) is
+// invisible on this platform: libc++'s default handler writes to fd 2, which
+// never delivers, and the process dies without the reason. Registered at boot
+// (Conker-PS4 pattern, docs/reference/conker-ps4/port_ps4_crashlog.cpp): record
+// the TYPE + what() to the trace, then abort() as usual so the SIGABRT handler
+// still dumps the ring and the stack.
+[[noreturn]] static void psr_terminate_handler() {
+    const std::type_info* type = abi::__cxa_current_exception_type();
+    if (type == nullptr) {
+        psr_trace_now("[crash] std::terminate called with no active exception");
+        std::abort();
+    }
+    int status = 0;
+    char* demangled = abi::__cxa_demangle(type->name(), nullptr, nullptr, &status);
+    // what() is copied INSIDE the catch: the exception object (and the string
+    // what() points at) is destroyed when the catch block ends.
+    char what[256];
+    std::snprintf(what, sizeof(what), "(not a std::exception)");
+    try {
+        if (std::exception_ptr current = std::current_exception()) {
+            std::rethrow_exception(current);
+        }
+    }
+    catch (const std::exception& e) {
+        std::snprintf(what, sizeof(what), "%s", e.what());
+    }
+    catch (...) {
+    }
+    psr_trace_now("[crash] uncaught exception %s: %s",
+                  (status == 0 && demangled != nullptr) ? demangled : type->name(), what);
+    std::free(demangled);
+    std::abort();
+}
+
 int main() {
     file_log_init();
     // Capture both stdio streams (asserts, std::terminate, the interpreter
@@ -484,6 +532,7 @@ int main() {
     fprintf(stderr, "=== psr stderr capture alive (dup2, unbuffered) ===\n");
     fprintf(stdout, "=== psr stdout capture alive (dup2, unbuffered) ===\n");
     install_crash_handlers();
+    std::set_terminate(psr_terminate_handler);  // uncaught exception -> trace, then abort
     sem_self_test();               // raw sem_t: documents the kernel/musl mismatch
     if (!lightweight_sem_self_test()) {
         // G-1 gate: the patched semaphore is what every guest handoff rides on.
