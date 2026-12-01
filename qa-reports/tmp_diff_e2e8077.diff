@@ -1,0 +1,121 @@
+commit e2e80775d013a5632e7c5cb88da5ff697ed68a62
+Author: Helio Joaquim <hjrcc@hcec.com.br>
+Date:   Mon Nov 30 11:41:58 2026 -0300
+
+    ps4 perf: 5-second [perf] line in the monitor (vis/presents/switches/pc)
+    
+    The user's on-console instrument. scheduler_tick's monitor (50 ms tick) now emits,
+    once per 5 s of steady_clock after the game has resumed:
+    
+      [perf] vis=<total> (last 5s: <dvis>) | switches=<total> (last 5s: <dsw>) | pc ativo: t3=<pc> t4=<pc>
+      [perf] present_fps=<x.y> (<dpresent> presents in <ms>ms) | vis_delta=<dvis> present_delta=<dpresent> switches_delta=<dsw>
+    
+    Sources:
+      - vis: ultramodern::total_vis (events.cpp VI frame counter; ~300 per 5 s at 60 Hz)
+      - presents: rt64_present_count() ÔÇö the atomic incremented at rt64's
+        swapChain->present (rt64 branch ps4/orbis-window); this is the REAL fps.
+      - switches: ultramodern_switch_count() ÔÇö new getter over threads.cpp's
+        g_switch_count.
+      - t3/t4: ultramodern_loop_checkpoint_get(id) PC samples (t3 = RCP/task, t4 = audio).
+    
+    The counters are cumulative; the 5 s deltas are computed from a constant-init
+    snapshot. total_vis and the two getters are declared at global scope (NOT in this
+    file's anonymous namespace) so the references bind to the real symbols.
+    Perf string is emitted through psr_trace_now (the channel that delivers on the
+    console).
+
+diff --git a/ultramodern/src/scheduler_tick.cpp b/ultramodern/src/scheduler_tick.cpp
+index a8dd9c3..5f898cf 100644
+--- a/ultramodern/src/scheduler_tick.cpp
++++ b/ultramodern/src/scheduler_tick.cpp
+@@ -25,6 +25,14 @@ extern "C" uint32_t ultramodern_cosim_deliver_due_rcp_events(uint8_t* rdram);
+ extern "C" uint32_t ultramodern_cosim_advance_due_vi(uint8_t* rdram, uint32_t allow_time_advance);
+ #endif
+ 
++// T1: VI frame counter lives at global scope in ultramodern/src/events.cpp.
++// Declared here (NOT inside the anonymous namespace below) so the reference
++// binds to the real global, not an anonymous-namespace extern. Same for the two
++// extern "C" getters (threads.cpp / rt64).
++extern uint64_t total_vis;
++extern "C" uint64_t ultramodern_switch_count(void);
++extern "C" uint64_t rt64_present_count(void);
++
+ namespace {
+ 
+ // Read-mostly flag set by host monitor when no game-thread context
+@@ -106,6 +114,12 @@ extern "C" int ultramodern_monitor_pump(RDRAM_ARG1);
+ extern "C" uint32_t ultramodern_baton_owner_value(void);
+ extern "C" uint64_t ultramodern_vi_wakes(void);
+ 
++// T1 perf log: previous snapshot for the 5 s deltas (constant-init, no guard).
++static uint64_t g_perf_last_ms = 0;
++static uint64_t g_perf_prev_vis = 0;
++static uint64_t g_perf_prev_present = 0;
++static uint64_t g_perf_prev_sw = 0;
++
+ // Trace rate limit for the pump: first 8, then every 64th.
+ static int g_pump_ok_n = 0;
+ static int g_pump_busy_n = 0;
+@@ -193,6 +207,46 @@ void monitor_func() {
+                               pumped == 1 ? 1 : 0);
+             }
+         }
++
++        // ÔöÇÔöÇ T1: 5-second perf log (the user's on-console instrument) ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
++        // VI clock (total_vis, expect ~300 per 5 s at 60 Hz), the REAL presented
++        // frame count from rt64's swapChain->present, context switches, and the
++        // active PC of t3/t4. Emitted once per 5 s of steady_clock after the game
++        // has actually resumed.
++        if (g_last_switch_ms.load(std::memory_order_relaxed) != 0) {
++            const uint64_t now = now_ms();
++            if (g_perf_last_ms == 0) {
++                g_perf_last_ms = now;
++            }
++            else if (now - g_perf_last_ms >= 5000) {
++                const uint64_t window_ms = now - g_perf_last_ms;
++                g_perf_last_ms = now;
++                const uint64_t vis = total_vis;
++                const uint64_t presents = rt64_present_count();
++                const uint64_t switches = ultramodern_switch_count();
++                const uint32_t dvis = (uint32_t)(vis - g_perf_prev_vis);
++                const uint32_t dpresent = (uint32_t)(presents - g_perf_prev_present);
++                const uint32_t dsw = (uint32_t)(switches - g_perf_prev_sw);
++                g_perf_prev_vis = vis;
++                g_perf_prev_present = presents;
++                g_perf_prev_sw = switches;
++                uint32_t t3pc = 0, t4pc = 0;
++                ultramodern_loop_checkpoint_event cp3{};
++                if (ultramodern_loop_checkpoint_get(3, &cp3)) t3pc = cp3.pc;
++                ultramodern_loop_checkpoint_event cp4{};
++                if (ultramodern_loop_checkpoint_get(4, &cp4)) t4pc = cp4.pc;
++                const double fps = (window_ms > 0)
++                    ? ((double)dpresent * 1000.0 / (double)window_ms) : 0.0;
++                psr_trace_now("[perf] vis=%llu (last 5s: %u) | switches=%llu (last 5s: %u) "
++                              "| pc ativo: t3=%u t4=%u",
++                              (unsigned long long)vis, (unsigned)dvis,
++                              (unsigned long long)switches, (unsigned)dsw, t3pc, t4pc);
++                psr_trace_now("[perf] present_fps=%.1f (%u presents in %lldms) | "
++                              "vis_delta=%u present_delta=%u switches_delta=%u",
++                              fps, (unsigned)dpresent, (long long)window_ms,
++                              (unsigned)dvis, (unsigned)dpresent, (unsigned)dsw);
++            }
++        }
+ #endif
+ 
+         uint64_t last = g_last_switch_ms.load(std::memory_order_relaxed);
+diff --git a/ultramodern/src/threads.cpp b/ultramodern/src/threads.cpp
+index 8610325..caf2480 100644
+--- a/ultramodern/src/threads.cpp
++++ b/ultramodern/src/threads.cpp
+@@ -206,6 +206,11 @@ extern "C" uint32_t ultramodern_baton_owner_value(void) {
+     return (uint32_t)__atomic_load_n(&g_baton_owner, __ATOMIC_RELAXED);
+ }
+ 
++// T1: cumulative context switches, for the 5 s [perf] line (scheduler_tick).
++extern "C" uint64_t ultramodern_switch_count(void) {
++    return (uint64_t)__atomic_load_n(&g_switch_count, __ATOMIC_RELAXED);
++}
++
+ // 0 = baton busy (nothing done), 1 = delivered and woke a thread, 2 = drained
+ // but nothing was runnable.
+ extern "C" int ultramodern_monitor_pump(RDRAM_ARG1) {

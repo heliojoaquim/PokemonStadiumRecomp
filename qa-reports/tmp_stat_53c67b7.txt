@@ -1,0 +1,40 @@
+commit 53c67b7f5f300302415bf629ef6883beeb4e94b4
+Author: Helio Joaquim <hjrcc@hcec.com.br>
+Date:   Mon Nov 30 12:26:04 2026 -0300
+
+    ps4: dynamic-window misses compile the EXACT bytes (synthetic fragment), not the
+    enclosing function from its start
+    
+    Run #13-2 (trace32) evidence:
+      [lookup] dump miss=0x80553100 w0-7=08154C48 00000000 46524147 4D454E54 ...
+        -> 0x80553100 is a fragment trampoline: `j <body>; nop; "FRAGMENT"; header; ...`
+      [lookup] self-heal tier ... addr=0x80553100 found=1 host=.. link=0x8FF00000 start=0x8FF00000
+        -> link == start, so the self-heal sets dispatch_entry_target = 0 and runs the
+           enclosing recompiled function FROM ITS START (overlays.cpp:4494). For a
+           method pointer into a fragment header that is the wrong PC semantics.
+    
+    Fix: for a miss in the dynamic-code window [0x80400000,0x80800000) ÔÇö the region
+    the game DMA-copies code into ÔÇö the self-heal tier now tries the exact-address
+    synthetic fragment FIRST (overlays.cpp:4440-4466):
+      - jit_compile_function(addr) discovers the body from the RDRAM bytes at addr
+        (BFS to the jr ra; the `j <body>` trampoline compiles and jumps to the body),
+        compiles it natively and registers it in func_map (register_in_map=true);
+      - the current call runs the compiled fragment; future calls hit func_map
+        directly (no trampoline, no self-heal).
+      - On failure (bytes are data, not code) it marks the address failed and FALLS
+        THROUGH to the existing self-heal / interp floor (no regression; fail-closed).
+      Trace: [dynjit] interior 0x%08X -> native fragment from exact bytes (registered)
+             [dynjit] interior 0x%08X not compilable: <err> (falling back...)
+    
+    The self-heal (enclosing-function dispatch + hot cache) is unchanged for all
+    non-dynamic addresses (function starts / overlay link vrams), where its start
+    semantics are correct. The self-heal hot cache still covers whatever the dynjit
+    cannot compile.
+    
+    Note: the Patch A / dispatch alias table contains no entry for 0x80553100
+    (grep of generated/ is empty), which is why get_function misses and this tier runs.
+    
+    Constant-init latches; overlays.cpp.obj guards=0/refs=0.
+
+ librecomp/src/overlays.cpp | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)

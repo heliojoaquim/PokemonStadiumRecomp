@@ -1,0 +1,58 @@
+[thrw] first create: creator_affinity=0x3F default_stack=65536 asked_stack=0 floor=2097152 pin=1
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thr] prio map first call: pri=1 -> 700 rc=0
+[ev] gfx thread entered (Normal)
+[ev] gfx+task threads created, waiting ready flags
+[thrw] setaffinity(0x7F) failed: -2147352575
+[ev] gfx+task ready, setup_result=0
+[ev] task thread entered (Normal)
+[ev] vi thread created
+[thrw] setaffinity(0x7F) failed: -2147352575
+[ev] vi thread entered (Critical)
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thrw] setaffinity(0x7F) failed: -2147352575
+[boot] after on_init (mod_game_id='pokestadium')
+[boot] mods loaded (mod_ram_used=0)
+[boot] mods+heap+saving done (mod_ram_used=0) -> entrypoint
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thr] create id=1 pri=100
+[thr] start id=1 in_game=0
+[boot] entrypoint returned
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thr] host created id=1 pri=100
+[thr] create id=2 pri=128
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thr] start id=2 in_game=1
+[thr] host created id=2 pri=128
+[thr] create id=20 pri=90
+[thr] next=1
+[thr] THROW NoRunnable blocked_thread=2 (every guest thread is parked)
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thr] start id=20 in_game=1
+[thr] host created id=20 pri=90
+[thr] create id=3 pri=100
+[thr] start id=3 in_game=1
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thr] create id=4 pri=80
+[thr] host created id=3 pri=100
+[thr] next=3
+[thr] THROW NoRunnable blocked_thread=3 (every guest thread is parked)
+[thr] start id=4 in_game=1
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thr] create id=5 pri=40
+[thr] host created id=4 pri=80
+[thr] start id=5 in_game=1
+[thr] next=4
+[thr] next=5
+[thr] THROW NoRunnable blocked_thread=1 (every guest thread is parked)
+[thrw] setaffinity(0x7F) failed: -2147352575
+[thr] host created id=5 pri=40
+[thr] next=4
+[thr] THROW NoRunnable blocked_thread=5 (every guest thread is parked)

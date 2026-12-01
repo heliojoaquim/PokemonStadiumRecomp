@@ -1,0 +1,50 @@
+commit 2bf17b4c2f73ec3fbef7dc7c79fa406ca313c402
+Author: Helio Joaquim <hjrcc@hcec.com.br>
+Date:   Mon Nov 30 11:13:04 2026 -0300
+
+    ps4 dynjit: watchdog, DMA invalidation, aligned window (QA DYN-01/02/04/07)
+    
+    DYN-01 (HIGH) ÔÇö jit_compile_function on __ORBIS__ did std::thread + join() with no
+    watchdog: a live-recompiler hang froze the game thread silently. Now:
+      - the caller waits for the completion flag with a 2 s budget (5 ms poll); on
+        timeout it DETACHES the worker and returns failure (caller marks the address
+        failed and falls to the interpreter);
+      - the worker NEVER publishes to func_map anymore: sh->register_in_map is forced
+        false for the JIT worker, and jit_compile_function() registers the result
+        itself ONLY after observing timely completion (and never the keep=false
+        validation sentinel). An abandoned worker therefore cannot register stale
+        bytes for an address the caller already gave up on ÔÇö no CAS needed because
+        there is a single writer (the caller), gated on completion.
+      - the abandoned worker still runs to completion and leaks one compiled entry
+        (g_jit_entries) per stuck address: documented, rare, logged via
+        [dynjit] JIT watchdog: 0x.. not compiled in 2000 ms ÔÇö worker abandoned.
+      This applies to the Windows path too (CloseHandle never killed the thread, and
+      it could register late); both platforms now register caller-side.
+    
+    DYN-02 (HIGH) ÔÇö invalidation on PI DMA. The game loads overlays/code via PI DMA,
+    which pi.cpp::do_dma HLEs. do_rom_read now runs recomp_dynjit_invalidate(dst,size)
+    before load_overlays(): if the destination range overlaps the dynamic-code window
+    (0x80400000..0x80800000), every func_map entry the dynamic JIT compiled from those
+    now-overwritten bytes is dropped (we track dynjit vrams explicitly in a 256-slot
+    ring, so a section load_overlays() registers at the same address is NOT erased),
+    and its failed mark is cleared so the new bytes get a fresh JIT. Limited log:
+      [dynjit] invalidated by DMA write: [lo..hi] N entries
+    The invalidation runs before load_overlays so a freshly registered section is never
+    the thing removed.
+    
+    DYN-04 (MEDIUM) ÔÇö the effective window is [0x80400000, 0x80800000): jit_compile_inner
+    rejects vram >= 0x80800000 (its resident 8 MiB kseg0 snapshot guard), so a wider
+    window only produced "not possible" attempts. The 0x8007ED80..0x80400000 gap is
+    game DATA, not called code, and stays out (interp covers a stray call). Window and
+    comment aligned.
+    
+    DYN-07 (scope) ÔÇö audio.cpp is NOT part of this diff: it landed in the previous
+    commit 71f475b and was audited separately. This commit touches only
+    librecomp/src/overlays.cpp, librecomp/src/pi.cpp and librecomp/include/librecomp/overlays.hpp.
+    
+    Constant-init latches; overlays.cpp.obj / pi.cpp.obj guards=0/refs=0.
+
+ librecomp/include/librecomp/overlays.hpp |   7 ++
+ librecomp/src/overlays.cpp               | 130 +++++++++++++++++++++++++++----
+ librecomp/src/pi.cpp                     |   8 ++
+ 3 files changed, 129 insertions(+), 16 deletions(-)

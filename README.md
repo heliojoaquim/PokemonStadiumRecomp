@@ -1,4 +1,4 @@
-## ⚠️ Project Status: No Longer Maintained
+## ⚠️ Project Status: No Longer Maintained (PC / upstream)
 
 **As of August 2026, this project is no longer maintained.** The repository
 stays up, existing releases stay available, and the source remains fully
@@ -44,13 +44,14 @@ project.
 
 # PokemonStadiumRecomp — SS Anne
 
-Static recompilation of **Pokémon Stadium (US v1.0)** to native PC.
-Built on top of [N64Recomp](https://github.com/N64Recomp/N64Recomp).
+Static recompilation of **Pokémon Stadium (US v1.0)** from N64 to native code,
+with a native **PlayStation 4 port**. Built on top of
+[N64Recomp](https://github.com/N64Recomp/N64Recomp).
 
 This project is **SS Anne**, a Pokémon Stadium recompilation: it turns the
-original game into a native PC program instead of running it in an
-emulator. It is built on the N64Recomp toolchain and depends on a set of
-companion forks maintained alongside it:
+original game into a native program instead of running it in an emulator. It is
+built on the N64Recomp toolchain and depends on a set of companion forks
+maintained alongside it:
 
 - [N64Recomp](https://github.com/mstan/N64Recomp) — the static recompiler
 - [N64ModernRuntime](https://github.com/mstan/N64ModernRuntime) — the runtime that stands in for the N64's operating system
@@ -59,13 +60,37 @@ companion forks maintained alongside it:
 Each of those repositories lists, at the top of its own README, the
 changes made to it for this project.
 
+## Dupla natureza: Recomp N64 + Porto PS4
+
+Este repositório tem duas faces que compartilham o mesmo núcleo recompilado:
+
+| Face | O que é | Status | Saída |
+|------|---------|--------|-------|
+| **Recomp PC** | Código nativo para Windows/Linux a partir do ROM do N64 | Mantido como artefato legado (ver aviso acima) | `.exe` / binário nativo |
+| **Porto PS4** | Mesmo núcleo recompilado, adaptado para rodar no PlayStation 4 (Orbis OS) | Em desenvolvimento ativo (Fase 5.x/6.x) | `.pkg` para instalação via GoldHEN |
+
+O núcleo recompilado (`generated/*.c`, `RecompiledFuncs`) é **compartilhado** entre as duas plataformas. O que muda é a camada de plataforma (gráficos, áudio, entrada, sistema de arquivos, apresentação de vídeo).
+
+### No PC (legado)
+- Renderização via RT64 com Vulkan ou D3D12
+- Janela tradicional, teclado e gamepad (Xinput/DualSense)
+- Arquivos `.cfg` ao lado do executável
+
+### No PS4 (porto ativo)
+- Renderização via Vulkan sobre RADV/Orbis, com `VideoOut` (`ORBIS_VIDEO_OUT_FLIP_30HZ`) para apresentação
+- Controle via DualShock/DualSense nativo do console
+- Instalação via PKG com GoldHEN, transferência por FTP (porta 2121)
+- Flags de runtime via `/data/psr_flags.txt`
+
 ## Changes in this fork
 
 What this project adds, in plain terms:
 
-- **Makes Pokémon Stadium run as a native PC program** instead of inside
+- **Makes Pokémon Stadium run as a native program** instead of inside
   an emulator. Most of the work is teaching the recompilation toolchain
   about this one specific game.
+- **Native PS4 port** — the same recompiled core adapted to run on
+  PlayStation 4 hardware via Orbis OS. See [PS4 build and PKG](#ps4-build-and-pkg).
 - **Transfer Pak support** — the game can read a Pokémon party from your
   own Game Boy cartridge, the way the real Transfer Pak accessory did, and
   save back to it. See [Transfer Pak](#transfer-pak).
@@ -119,6 +144,16 @@ crackle and some menu-level visual glitches.
 - Individual battles work, but completing an entire cup or Gym Leader
   Castle run — multiple consecutive battles with the full
   win/loss/progression flow — has **not** been validated end-to-end.
+
+**PS4 port status (Fase 5.x/6.x):**
+
+- Game boots and runs on PS4 original hardware; crash fixed.
+- Stable ~30 FPS gameplay is the active target — see
+  [`docs/PS4_FPS_INVESTIGATION_LOG.md`](docs/PS4_FPS_INVESTIGATION_LOG.md)
+  for the current performance investigation.
+- Save data is disabled (separate issue under investigation).
+- PKGs are built with WSL Ubuntu + OpenOrbis PkgTool.Core and installed via
+  GoldHEN FTP on port 2121.
 
 **First launch:** the project opens the SS Anne launcher. If no ROM has
 been remembered yet it pops a file picker; point it at your own legal
@@ -304,13 +339,18 @@ PokemonStadiumRecomp/
 ├── tools/                          # game-specific tooling
 ├── tests/                          # regression tests
 ├── docs/                           # design notes
+│   ├── PS4_FPS_INVESTIGATION_LOG.md  # FPS investigation for PS4 port
+│   └── graphics.md                 # anti-aliasing + supersampling options
 ├── game.toml                       # N64Recomp config
 ├── n64recomp.pin                   # engine SHA pin
 ├── CMakeLists.txt                  # build entrypoint
 ├── setup.sh / setup.bat            # provisioning
-├── DEBUG.md                        # divergence triage protocol
+├── DEBUG.md                        # debug + divergence protocol
 ├── ISSUES.md / MODDING.md
-└── README.md
+├── README.md
+└── ps4_game/                       # PS4-specific platform layer
+    ├── main_ps4.cpp                # PS4 entry point + PSR flags via /data/psr_flags.txt
+    └── CMakeLists.txt              # PS4 build configuration
 ```
 
 ## Quick start
@@ -327,6 +367,7 @@ setup.bat
 ```
 
 This:
+
 1. Clones (or junctions) `n64recomp/` at the SHA pinned in
    `n64recomp.pin`.
 2. Initializes the `disasm/` submodule (pret/pokestadium).
@@ -342,6 +383,64 @@ cd disasm
 make init     # extracts assets from the staged baserom
 make          # rebuilds an identical pokestadium-us.z64 from sources
 ```
+
+## PS4 build and PKG
+
+The PS4 port is built under **WSL Ubuntu** with **OpenOrbis PkgTool.Core**.
+PKGs are packaged and sent to the console via `_build_pkg.ps1` (best-effort
+send — PS4 offline does not fail the build) or `_send_pkg_to_ps4.ps1`.
+
+```powershell
+# Build + enviar ao console (envio é best-effort: PS4 offline não falha o build)
+powershell -ExecutionPolicy Bypass -File _build_pkg.ps1 -Target gate-b -Ps4Ip 192.168.0.17
+
+# Build sem envio
+powershell -ExecutionPolicy Bypass -File _build_pkg.ps1 -Target gate-a2 -NoSend
+
+# Falha de envio ABORTA o build (CI/validação)
+powershell -ExecutionPolicy Bypass -File _build_pkg.ps1 -Target triangle -Strict
+```
+
+Alvos disponíveis (`-Target`): `gate-b` (probe RT64 device), `gate-a2`
+(probe RT64 instância/surface), `triangle` (rebuild completo da PoC Vulkan,
+requer o bundle `orbis-sdk-v1` em `~/stadiumPS4/orbis-sdk-v1`) e `custom`
+(passar `-EbootPath`).
+
+### Envio manual ou automático (`_send_pkg_to_ps4.ps1`)
+
+```powershell
+# Enviar um PKG específico
+powershell -ExecutionPolicy Bypass -File _send_pkg_to_ps4.ps1 -PkgPath output\RT64GateA2_BREW00083.pkg -Ps4Ip 192.168.0.17
+
+# Watch mode: qualquer .pkg novo/regenerado em output/ é enviado sozinho
+powershell -ExecutionPolicy Bypass -File _send_pkg_to_ps4.ps1 -Watch -Ps4Ip 192.168.0.17
+```
+
+O script nunca envia arquivo parcial: só despacha após tamanho + mtime
+estáveis por 3 s (`-StableMs`) **e** abertura exclusiva bem-sucedida —
+isso cobre também quando o gerador grava o PKG em outro disco e copia
+para `output/` depois. No watch mode, PKG regenerado com mesmo nome e
+tamanho diferente é reenviado.
+
+### Como descobrir o IP do console
+
+1. No PS4: **Configurações → Rede → Exibir estado da conexão** — o
+   endereço IP aparece em "Endereço IP".
+2. Ou via klog/FTP: com o GoldHEN ativo, o servidor FTP responde na
+   **porta 2121** (sem login/senha por padrão).
+3. Instalação: **Configurações → GoldHEN → Package Installer** (lê de
+   `/data/pkg/`, destino padrão do envio).
+
+> ⚠️ Console de teste atual: `192.168.0.17` (o `192.169.x.x` é faixa
+> pública — se o console não responder, confira o dígito).
+> O envio abre também uma conexão de ENTRADA no PC (canal passivo do
+> FTP) — permita a porta no firewall se o upload travar.
+>
+> 💡 **Se o upload travar no meio** ("não é possível gravar dados na
+> conexão de transporte"): o FTP do GoldHEN às vezes fica com o canal
+> de dados emperrado após sessões repetidas. Aguarde ~1 minuto e
+> reenvie (o comando é idempotente). Persistindo, recarregue o GoldHEN
+> no console.
 
 ## Transfer Pak
 
@@ -378,15 +477,18 @@ own legal dumps.
 
 ```
 disasm/  +  baserom.z64    -->  pret build      -->  pokestadium-us.elf
-                                  (make init && make)         |
+                                   (make init && make)         |
                                                               v
-                          game.toml  +  N64RecompCLI  -->  generated/*.c
+                           game.toml  +  N64RecompCLI  -->  generated/*.c
                                                               |
                                                               v
-                                  CMake build  +  N64ModernRuntime
+                                   CMake build  +  N64ModernRuntime
                                                               |
                                                               v
-                                                  PokemonStadiumRecomp.exe
+                                                    PokemonStadiumRecomp.exe  (PC)
+                                                                  |
+                                                              v
+                                                        eboot.bin / .pkg  (PS4)
 ```
 
 The disasm produces an ELF that already encodes every section's
@@ -456,6 +558,7 @@ setup); the bridge code (`ares_bridge.cpp`, `n64_snapshot.c`,
 ## Documentation
 
 - [`docs/graphics.md`](docs/graphics.md) — anti-aliasing + supersampling options.
+- [`docs/PS4_FPS_INVESTIGATION_LOG.md`](docs/PS4_FPS_INVESTIGATION_LOG.md) — PS4 port FPS investigation log.
 - [`DEBUG.md`](DEBUG.md) — debug + divergence protocol.
 - [`ISSUES.md`](ISSUES.md) — known issues + open work.
 - [`MODDING.md`](MODDING.md) — modding hooks (post-MVP).
@@ -481,66 +584,6 @@ and copyright notices are retained in their respective repositories:
 
 The original game's assets are **not** included; a legal copy of the
 Pokémon Stadium (US v1.0) ROM is required to build or run this project.
-
----
-
-## PS4 — build e distribuição de PKGs de teste
-
-Fluxo para os PKGs de teste do port PS4 (Fase 5.x/6.x): **WSL Ubuntu +
-OpenOrbis PkgTool.Core** empacotam, e `_build_pkg.ps1` orquestra build,
-persistência em `output/` e envio automático ao console.
-
-```powershell
-# Build + enviar ao console (envio é best-effort: PS4 offline não falha o build)
-powershell -ExecutionPolicy Bypass -File _build_pkg.ps1 -Target gate-b -Ps4Ip 192.168.0.17
-
-# Build sem envio
-powershell -ExecutionPolicy Bypass -File _build_pkg.ps1 -Target gate-a2 -NoSend
-
-# Falha de envio ABORTA o build (CI/validação)
-powershell -ExecutionPolicy Bypass -File _build_pkg.ps1 -Target triangle -Strict
-```
-
-Alvos disponíveis (`-Target`): `gate-b` (probe RT64 device), `gate-a2`
-(probe RT64 instância/surface), `triangle` (rebuild completo da PoC Vulkan,
-requer o bundle `orbis-sdk-v1` em `~/stadiumPS4/orbis-sdk-v1`) e `custom`
-(passar `-EbootPath`).
-
-### Envio manual ou automático (`_send_pkg_to_ps4.ps1`)
-
-```powershell
-# Enviar um PKG específico
-powershell -ExecutionPolicy Bypass -File _send_pkg_to_ps4.ps1 -PkgPath output\RT64GateA2_BREW00083.pkg -Ps4Ip 192.168.0.17
-
-# Watch mode: qualquer .pkg novo/regenerado em output/ é enviado sozinho
-powershell -ExecutionPolicy Bypass -File _send_pkg_to_ps4.ps1 -Watch -Ps4Ip 192.168.0.17
-```
-
-O script nunca envia arquivo parcial: só despacha após tamanho + mtime
-estáveis por 3 s (`-StableMs`) **e** abertura exclusiva bem-sucedida —
-isso cobre também quando o gerador grava o PKG em outro disco e copia
-para `output/` depois. No watch mode, PKG regenerado com mesmo nome e
-tamanho diferente é reenviado.
-
-### Como descobrir o IP do console
-
-1. No PS4: **Configurações → Rede → Exibir estado da conexão** — o
-   endereço IP aparece em "Endereço IP".
-2. Ou via klog/FTP: com o GoldHEN ativo, o servidor FTP responde na
-   **porta 2121** (sem login/senha por padrão).
-3. Instalação: **Configurações → GoldHEN → Package Installer** (lê de
-   `/data/pkg/`, destino padrão do envio).
-
-> ⚠️ Console de teste atual: `192.168.0.17` (o `192.169.x.x` é faixa
-> pública — se o console não responder, confira o dígito).
-> O envio abre também uma conexão de ENTRADA no PC (canal passivo do
-> FTP) — permita a porta no firewall se o upload travar.
->
-> 💡 **Se o upload travar no meio** ("não é possível gravar dados na
-> conexão de transporte"): o FTP do GoldHEN às vezes fica com o canal
-> de dados emperrado após sessões repetidas. Aguarde ~1 minuto e
-> reenvie (o comando é idempotente). Persistindo, recarregue o GoldHEN
-> no console.
 
 ---
 

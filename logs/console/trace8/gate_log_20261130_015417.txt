@@ -1,0 +1,83 @@
+[thrw] first create: creator_affinity=0x7F default_stack=65536 asked_stack=0 floor=2097152 pin=1
+[sem] self-test: init=0 post=-1 trywait=-1(errno=22) trywait_empty=-1(errno=22, expect -1/EAGAIN) destroy=-1 => FAIL
+[thr] prio map first call: pri=1 -> 700 rc=0
+[ev] gfx+task threads created, waiting ready flags
+[ev] task thread entered (Normal)
+[ev] gfx thread entered (Normal)
+[ev] gfx+task ready, setup_result=0
+[ev] vi thread created
+[ev] vi thread entered (Critical)
+[timer] thread entered (VeryHigh)
+[timer] idle: no pending timers, sleeping on the command queue
+[tick] monitor on (voluntary preemption started)
+[ev] vi tick #120
+[boot] after on_init (mod_game_id='pokestadium')
+[boot] mods loaded (mod_ram_used=0)
+[boot] mods+heap+saving done (mod_ram_used=0) -> entrypoint
+[thr] create id=1 pri=100
+[thrw] handoff wait false: site=init attempt=0 errno=22 count=1 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=init attempt=1 errno=22 count=2 (baton NOT taken - retrying)
+[thr] host created id=1 pri=100
+[thrw] handoff wait false: site=init attempt=2 errno=22 count=3 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=0 errno=22 count=4 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=1 errno=22 count=5 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=2 errno=22 count=6 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=3 errno=22 count=7 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=4 errno=22 count=8 (baton NOT taken - retrying)
+[thr] start id=1 in_game=0
+[boot] entrypoint returned
+[thr] body enter id=1
+[thr] create id=2 pri=128
+[thr] host created id=2 pri=128
+[thrw] handoff wait false: site=init attempt=0 errno=22 count=9 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=0 errno=22 count=10 (baton NOT taken - retrying)
+[thr] start id=2 in_game=1
+[thrw] handoff wait false: site=resume attempt=1 errno=22 count=11 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=0 errno=22 count=12 (baton NOT taken - retrying)
+[thr] body enter id=2
+[thr] next=1
+[thrw] handoff wait false: site=resume attempt=1 errno=22 count=13 (baton NOT taken - retrying)
+[thr] create id=20 pri=90
+[thrw] handoff wait false: site=resume attempt=0 errno=22 count=14 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=1 errno=22 count=15 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=2 errno=22 count=16 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=3 errno=22 count=17 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=4 errno=22 count=18 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=5 errno=22 count=19 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=6 errno=22 count=20 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=7 errno=22 count=21 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=8 errno=22 count=22 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=init attempt=0 errno=22 count=23 (baton NOT taken - retrying)
+[thr] host created id=20 pri=90
+[thrw] handoff wait false: site=resume attempt=9 errno=22 count=24 (baton NOT taken - retrying)
+[thr] start id=20 in_game=1
+[thrw] handoff wait false: site=resume attempt=0 errno=22 count=25 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=10 errno=22 count=26 (baton NOT taken - retrying)
+[thr] create id=3 pri=100
+[thrw] handoff wait false: site=resume attempt=1 errno=22 count=27 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=11 errno=22 count=28 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=2 errno=22 count=29 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=12 errno=22 count=30 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=3 errno=22 count=31 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=13 errno=22 count=32 (baton NOT taken - retrying)
+[thr] host created id=3 pri=100
+[thr] start id=3 in_game=1
+[thr] create id=4 pri=80
+[thr] host created id=4 pri=80
+[thr] start id=4 in_game=1
+[thr] create id=5 pri=40
+[thr] host created id=5 pri=40
+[thr] start id=5 in_game=1
+[thr] next=3
+[thr] body enter id=3
+[thr] next=20
+[thr] body enter id=20
+[thrw] handoff wait false: site=resume attempt=230 errno=22 count=1024 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=360 errno=22 count=2048 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=555 errno=22 count=3072 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=842 errno=22 count=4096 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=974 errno=22 count=5120 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=1180 errno=22 count=6144 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=1381 errno=22 count=7168 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=1587 errno=22 count=8192 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=1817 errno=22 count=9216 (baton NOT taken - retrying)

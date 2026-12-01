@@ -1,0 +1,9 @@
+segmentVersion: 0x08
+formatVersion: 0x21
+numberOfFiles: 2
+file1.name: playgo-status.xml
+file1.attribute: 0xa0
+file1.size: 274
+file2.name: BREW00083_1795911401.orbisdmp
+file2.attribute: 0x00
+file2.size: 74570

@@ -1,0 +1,45 @@
+commit 90f539d526f0bd6549066bb52c15787e1d182866
+Author: Helio Joaquim <hjrcc@hcec.com.br>
+Date:   Mon Nov 30 11:59:33 2026 -0300
+
+    ps4: robust pipeline-cache load + per-frame phase timing
+    
+    T1 ÔÇö the runtime-cache load never showed "created; loaded" and the 2nd run stayed
+    at 5 fps. Two issues addressed:
+      (a) Observability: rt64's trace channel now writes each line to BOTH
+          /data/gate_log.txt AND /data/psr_boot_trace.log (the O_APPEND boot trace that
+          is never truncated). A line emitted at boot can no longer be erased when the
+          next process truncates gate_log (the reason "saved" survived but the boot
+          "created" line did not).
+      (b) The load itself: replaced stdio fopen/fread with POSIX open/fstat/read/close
+          (the primitive main_ps4 proves works early) and logged every outcome
+          explicitly:
+            [pipeline cache] load: file=<N> bytes read=<M>
+            [pipeline cache] load: ... not found (errno=E) ÔÇö first run
+            [pipeline cache] created; loaded <N> bytes (handle=<p>)
+          so the next run unambiguously shows whether the file was found/read and the
+          created cache handle.
+      (c) T1(c): one-time proof that creation uses the loaded cache:
+            [pipeline cache] first pipeline created WITH cache=<p> (device cache)
+          Orbis has a single VulkanDevice (createDevice() at rt64_application.cpp:187;
+          the 198/258 fallbacks are D3D12/force-Vulkan), so the create sites'
+          device->pipelineCache is the same handle created in the ctor.
+    
+    T2 ÔÇö per-frame phase timing in WorkloadQueue::threadRenderFrame (__ORBIS__), with
+    steady_clock, accumulated in atomics and emitted every 60 frames via rt64_trace_line
+    (rt64_vulkan.cpp, dual channel):
+      [rt64frame] rsp=<x>ms fbsetup=<x>ms record=<x>ms submit=<x>ms gpu=<x>ms (avg of 60 frames)
+      - rsp    = RSPProcessor::process + VertexProcessor::process (summed per workload)
+      - record = framebufferRenderer->recordFramebuffer (summed per fb pair)
+      - submit = workloadGraphicsWorker->execute()
+      - gpu    = workloadGraphicsWorker->wait()
+      - fbsetup= frame total minus the four above (target/texture-cache setup +
+                 interpolation processors + misc) ÔÇö shows where the 200 ms/frame goes.
+    
+    No new guards: rt64_vulkan.cpp.obj stays at 30, rt64_workload_queue.cpp.obj at 6
+    (pre-existing). The new statics (g_pipe_first_logged, g_rt64frame_*) are
+    constant-initialized.
+
+ src/hle/rt64_workload_queue.cpp |  86 +++++++++++++++++++++++++++++++++
+ src/vulkan/rt64_vulkan.cpp      | 102 +++++++++++++++++++++++++++++-----------
+ 2 files changed, 160 insertions(+), 28 deletions(-)

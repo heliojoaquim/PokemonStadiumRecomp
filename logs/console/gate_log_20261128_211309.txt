@@ -1,0 +1,33 @@
+=== gate_e run start 2026-11-28 20:18:18 ===
+================================================================
+  Pokemon Stadium PS4 - Phase 6.E Gates E1+E2: RT64 Application  
+  synthetic N64 core -> VI framebuffer -> VIRenderer -> TV      
+================================================================
+GATE_E_INIT file_log=/data/gate_log.txt
+GATE_E1_INIT hook ok (vk_icdGetInstanceProcAddr)
+GATE_E1_CORE ok rdram=8 MiB dmem=4096 imem=4096 pattern=0x200000 320x240 RGBA5551
+GATE_E1_CORE vi status=0x00000302 origin=0x00200280 width=320 hStartReg=0x006C01AC vStartReg=0x000001DC xScaleReg=0x00000400 yScaleReg=0x00000400
+GATE_E1_SETUP starting Application::setup (shaders + ubershaders may take a while)...
+GATE_E1_SETUP ok elapsed=0.817 s api=Vulkan
+GATE_F_ARMED submit-done hygiene armed (sceGnmSubmitDone on idle + while the system UI is over us)
+GATE_E1_FB ok pattern at 0x200000; VI origin=0x200280 fbAddress=0x200000 fbSize=320x240 siz=2 visible=1
+GATE_E1_FB decoded type=2 hStart=108 hEnd=428 vStart=0 vEnd=476 xScale=1.000 yScale=1.000 gamma=1.000
+GATE_E1_FB_VIS ok visible=1 fbSize=320x240 (a present will be queued on every frame whose storage hash changes)
+GATE_E1_UPDATE frame=0 updateScreen queued
+GATE_E1_PRESENT presents=1 swapchain=1920x1080 pickedVkFormat=37
+GATE_E1_PASS VI framebuffer presented through RT64's PresentQueue/VIRenderer
+GATE_E2_METRICS frames=100/100 presents=100 elapsed=1.738 s fps=57.54
+GATE_E2_METRICS swapchain=1920x1080 images=4 pattern=320x240 RGBA16 (4 bands + moving bar)
+GATE_E2_PASS 100 presents in 1.738 s
+GATE_E2 done
+GATE_E: idling with GPU submit-done hygiene; close via PS button (never returning from main)
+GATE_F_SUBMITDONE initial rc=0x00000000
+GATE_F_AWAY system UI overlaid=0 background=1; signalling submitDone while away
+GATE_F_SUBMITDONE away call #1 rc=0x00000000
+GATE_F_SUBMITDONE away call #2 rc=0x00000000
+GATE_F_SUBMITDONE away call #3 rc=0x00000000
+GATE_F_SUBMITDONE away call #10 rc=0x00000000
+GATE_F_SUBMITDONE away call #20 rc=0x00000000
+GATE_F_SUBMITDONE away call #30 rc=0x00000000
+GATE_F_SUBMITDONE away call #40 rc=0x00000000
+GATE_F_SUBMITDONE away call #50 rc=0x00000000

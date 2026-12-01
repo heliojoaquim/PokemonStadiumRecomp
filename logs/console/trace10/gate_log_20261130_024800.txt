@@ -1,0 +1,278 @@
+[thrw] first create: creator_affinity=0x7F default_stack=65536 asked_stack=0 floor=2097152 pin=1
+[sem] self-test: init=0 post=-1 trywait=-1(errno=22) trywait_empty=-1(errno=22, expect -1/EAGAIN) destroy=-1 => FAIL
+[thr] prio map first call: pri=1 -> 700 rc=0
+[ev] gfx+task threads created, waiting ready flags
+[ev] task thread entered (Normal)
+[ev] gfx thread entered (Normal)
+[ev] gfx+task ready, setup_result=0
+[ev] vi thread created
+[ev] vi thread entered (Critical)
+[timer] thread entered (VeryHigh)
+[timer] idle: no pending timers, sleeping on the command queue
+[tick] monitor on (voluntary preemption started)
+[ev] vi tick #120
+[boot] after on_init (mod_game_id='pokestadium')
+[boot] mods loaded (mod_ram_used=0)
+[boot] mods+heap+saving done (mod_ram_used=0) -> entrypoint
+[thr] create id=1 pri=100
+[thrw] handoff wait false: site=init attempt=0 errno=22 count=1 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=init attempt=1 errno=22 count=2 (baton NOT taken - retrying)
+[thr] host created id=1 pri=100
+[thrw] handoff wait false: site=init attempt=2 errno=22 count=3 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=0 errno=22 count=4 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=1 errno=22 count=5 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=2 errno=22 count=6 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=3 errno=22 count=7 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=4 errno=22 count=8 (baton NOT taken - retrying)
+[thr] start id=1 in_game=0
+[boot] entrypoint returned
+[thr] body enter id=1
+[thr] create id=2 pri=128
+[thr] host created id=2 pri=128
+[thrw] handoff wait false: site=init attempt=0 errno=22 count=9 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=0 errno=22 count=10 (baton NOT taken - retrying)
+[thr] start id=2 in_game=1
+[thrw] handoff wait false: site=resume attempt=1 errno=22 count=11 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=0 errno=22 count=12 (baton NOT taken - retrying)
+[thr] body enter id=2
+[thr] next=1
+[thrw] handoff wait false: site=resume attempt=1 errno=22 count=13 (baton NOT taken - retrying)
+[thr] create id=20 pri=90
+[thrw] handoff wait false: site=resume attempt=0 errno=22 count=14 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=1 errno=22 count=15 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=2 errno=22 count=16 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=3 errno=22 count=17 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=4 errno=22 count=18 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=5 errno=22 count=19 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=6 errno=22 count=20 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=7 errno=22 count=21 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=8 errno=22 count=22 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=init attempt=0 errno=22 count=23 (baton NOT taken - retrying)
+[thr] host created id=20 pri=90
+[thrw] handoff wait false: site=resume attempt=9 errno=22 count=24 (baton NOT taken - retrying)
+[thr] start id=20 in_game=1
+[thrw] handoff wait false: site=resume attempt=0 errno=22 count=25 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=10 errno=22 count=26 (baton NOT taken - retrying)
+[thr] create id=3 pri=100
+[thrw] handoff wait false: site=resume attempt=1 errno=22 count=27 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=11 errno=22 count=28 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=2 errno=22 count=29 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=12 errno=22 count=30 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=3 errno=22 count=31 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=13 errno=22 count=32 (baton NOT taken - retrying)
+[thr] host created id=3 pri=100
+[thr] start id=3 in_game=1
+[thr] create id=4 pri=80
+[thr] host created id=4 pri=80
+[thr] start id=4 in_game=1
+[thr] create id=5 pri=40
+[thr] host created id=5 pri=40
+[thr] start id=5 in_game=1
+[thr] next=3
+[thr] body enter id=3
+[thr] next=20
+[thr] body enter id=20
+[thrw] handoff wait false: site=resume attempt=230 errno=22 count=1024 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=360 errno=22 count=2048 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=555 errno=22 count=3072 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=842 errno=22 count=4096 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=974 errno=22 count=5120 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=1180 errno=22 count=6144 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=1381 errno=22 count=7168 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=1587 errno=22 count=8192 (baton NOT taken - retrying)
+[thrw] handoff wait false: site=resume attempt=1817 errno=22 count=9216 (baton NOT taken - retrying)
+[thrw] first create: creator_affinity=0x7F default_stack=65536 asked_stack=0 floor=2097152 pin=1
+[sem] self-test (raw sem_t, kernel object vs musl decl): init=0 post=-1 trywait=-1(errno=22) trywait_empty=-1(errno=22, expect -1/EAGAIN) destroy=-1 => FAIL
+[sem] patched-lightweight test: PASS (blocked=101ms tryWait=1)
+[sem] patched-lightweight expiry: PASS (returned=300ms, token=0)
+[sem] GATE: patched semaphore OK (blocked + expiry) - boot proceeds
+[thr] prio map first call: pri=1 -> 700 rc=0
+[ev] gfx thread entered (Normal)
+[ev] gfx+task threads created, waiting ready flags
+[ev] task thread entered (Normal)
+[ev] gfx+task ready, setup_result=0
+[ev] vi thread created
+[ev] vi thread entered (Critical)
+[timer] thread entered (VeryHigh)
+[timer] idle: no pending timers, sleeping on the command queue
+[tick] monitor on (voluntary preemption started)
+[boot] after on_init (mod_game_id='pokestadium')
+[boot] mods loaded (mod_ram_used=0)
+[boot] mods+heap+saving done (mod_ram_used=0) -> entrypoint
+[thr] create id=1 pri=100
+[thr] host created id=1 pri=100
+[thr] start id=1 in_game=0
+[boot] entrypoint returned
+[thr] body enter id=1
+[thr] create id=2 pri=128
+[thr] host created id=2 pri=128
+[thr] start id=2 in_game=1
+[thr] body enter id=2
+[thr] next=1
+[thr] create id=20 pri=90
+[thr] host created id=20 pri=90
+[thr] start id=20 in_game=1
+[thr] create id=3 pri=100
+[thr] host created id=3 pri=100
+[thr] start id=3 in_game=1
+[thr] create id=4 pri=80
+[thr] host created id=4 pri=80
+[thr] start id=4 in_game=1
+[thr] create id=5 pri=40
+[thr] host created id=5 pri=40
+[thr] start id=5 in_game=1
+[thr] next=3
+[thr] body enter id=3
+[thr] next=20
+[thr] body enter id=20
+[thrw] first create: creator_affinity=0x7F default_stack=65536 asked_stack=0 floor=2097152 pin=1
+[sem] self-test (raw sem_t, kernel object vs musl decl): init=0 post=-1 trywait=-1(errno=22) trywait_empty=-1(errno=22, expect -1/EAGAIN) destroy=-1 => FAIL
+[sem] patched-lightweight test: PASS (blocked=100ms tryWait=1)
+[sem] patched-lightweight expiry: PASS (returned=300ms, token=0)
+[sem] GATE: patched semaphore OK (blocked + expiry) - boot proceeds
+[thr] prio map first call: pri=1 -> 700 rc=0
+[ev] gfx thread entered (Normal)
+[ev] gfx+task threads created, waiting ready flags
+[ev] task thread entered (Normal)
+[ev] gfx+task ready, setup_result=0
+[ev] vi thread created
+[ev] vi thread entered (Critical)
+[timer] thread entered (VeryHigh)
+[timer] idle: no pending timers, sleeping on the command queue
+[tick] monitor on (voluntary preemption started)
+[boot] after on_init (mod_game_id='pokestadium')
+[boot] mods loaded (mod_ram_used=0)
+[boot] mods+heap+saving done (mod_ram_used=0) -> entrypoint
+[thr] create id=1 pri=100
+[thr] host created id=1 pri=100
+[thr] start id=1 in_game=0
+[boot] entrypoint returned
+[thr] body enter id=1
+[thr] create id=2 pri=128
+[thr] host created id=2 pri=128
+[thr] start id=2 in_game=1
+[thr] body enter id=2
+[thr] next=1
+[thr] create id=20 pri=90
+[thr] host created id=20 pri=90
+[thr] start id=20 in_game=1
+[thr] create id=3 pri=100
+[thr] host created id=3 pri=100
+[thr] start id=3 in_game=1
+[thr] create id=4 pri=80
+[thr] host created id=4 pri=80
+[thr] start id=4 in_game=1
+[thr] create id=5 pri=40
+[thr] host created id=5 pri=40
+[thr] start id=5 in_game=1
+[thr] next=3
+[thr] body enter id=3
+[thr] next=20
+[thr] body enter id=20
+[interp] failed: UNIMPLEMENTED op=0x00 funct=0x01 PC=0x00000300 insn=0x00000001
+[interp] tier could not run 0x00000000 (ra=0x00000000) — aborting
+[lookup] MISS addr=0x00000000 self_heal=0x00000000 caller_ra=0x00000000 discovery=1 class=no loaded code section contains it
+[lookup] MISS continuing (discovery): addr=0x00000000 caller=backtrace_via_ring caller_ra=0x00000000 self_heal=0x00000000
+[lookup] MISS ring tail 43..59 of 59
+[lookup] ring #43 6ms t1 ~osSendMesg.done pc=8000260c a0=800a6074 a1=00000000
+[lookup] ring #44 6ms t1 osWritebackDCache_recomp pc=80001b1c a0=805ffac0 a1=00000500
+[lookup] ring #45 6ms t1 osRecvMesg_recomp pc=80002b20 a0=80104bc4 a1=00000000
+[lookup] ring #46 6ms t1 ~osRecvMesg.done pc=80002b20 a0=80104bc4 a1=00000000
+[lookup] ring #47 6ms t1 osSendMesg_recomp pc=80002bbc a0=80104bc4 a1=00000000
+[lookup] ring #48 6ms t1 ~osSendMesg.done pc=80002bbc a0=80104bc4 a1=00000000
+[lookup] ring #49 6ms t1 osSendMesg_recomp pc=80000e70 a0=80083bec a1=80104bf0
+[lookup] ring #50 6ms t1 ~osSendMesg.done pc=80000e70 a0=80083bec a1=00000000
+[lookup] ring #51 6ms t1 osRecvMesg_recomp pc=80003bac a0=800a62c0 a1=00000000
+[lookup] ring #52 6ms t3 __osSetFpcCsr_recomp pc=800051b4 a0=01000c01 a1=00000000
+[lookup] ring #53 6ms t3 osCreateMesgQueue_recomp pc=800051d0 a0=800a6cd0 a1=800a6c90
+[lookup] ring #54 6ms t3 osViSetEvent_recomp pc=800051e0 a0=800a6cd0 a1=00000066
+[lookup] ring #55 6ms t3 osSetEventMesg_recomp pc=800051f0 a0=00000004 a1=800a6cd0
+[lookup] ring #56 6ms t3 osSetEventMesg_recomp pc=80005200 a0=00000009 a1=800a6cd0
+[lookup] ring #57 6ms t3 osSetEventMesg_recomp pc=80005210 a0=0000000e a1=800a6cd0
+[lookup] ring #58 6ms t3 osRecvMesg_recomp pc=80005224 a0=800a6cd0 a1=800a6c7c
+[thr] next=4
+[thr] body enter id=4
+[thr] next=4
+[thr] next=4
+[thr] next=4
+[thr] next=4
+[thr] next=4
+[thr] next=4
+[thr] next=4
+[thr] next=4
+[thr] next=4
+[thr] next=4
+[thr] next=4
+[thr] next=4
+[thr] next=5
+[thr] body enter id=5
+[thr] THROW NoRunnable #1 blocked_thread=5 pri=40 state=3 queue=8008468c queued=0 created=6 started=6 exited=1 destroyed_before_start=0 stop_self=0 parked_recv=5 self_parked=1 baton_owner=80083ca0 baton_violations=0 handoff_false=0
+[ring] ultra_trace: 411 events total, dumping 379..411
+[ring] #379 193ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b71d0 a1=800b71d0
+[ring] #380 193ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b7c70 a1=800b7c70
+[ring] #381 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7c70 a1=800b7c70
+[ring] #382 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b71d0 a1=800b71d0
+[ring] #383 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7c70 a1=800b7c70
+[ring] #384 193ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b8a30 a1=800b8a30
+[ring] #385 193ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b8030 a1=800b8030
+[ring] #386 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b8030 a1=800b8030
+[ring] #387 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b8a30 a1=800b8a30
+[ring] #388 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b8030 a1=800b8030
+[ring] #389 193ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b7c70 a1=800b7c70
+[ring] #390 193ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b74a0 a1=800b74a0
+[ring] #391 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b74a0 a1=800b74a0
+[ring] #392 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7c70 a1=800b7c70
+[ring] #393 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b74a0 a1=800b74a0
+[ring] #394 193ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b71d0 a1=800b71d0
+[ring] #395 193ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b73b0 a1=800b73b0
+[ring] #396 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b71d0 a1=800b71d0
+[ring] #397 193ms t4 osVirtualToPhysical_recomp pc=80050ab8 a0=800b8e38 a1=00000170
+[ring] #398 193ms t4 osVirtualToPhysical_recomp pc=80050b00 a0=800b8e60 a1=00000170
+[ring] #399 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b73b0 a1=800b73b0
+[ring] #400 193ms t4 osVirtualToPhysical_recomp pc=80050e74 a0=800d1ae0 a1=020007c0
+[ring] #401 193ms t4 osVirtualToPhysical_recomp pc=80050ea0 a0=800d1ae0 a1=020007c0
+[ring] #402 193ms t4 osVirtualToPhysical_recomp pc=80050e74 a0=800d5200 a1=020007c0
+[ring] #403 193ms t4 osVirtualToPhysical_recomp pc=80050ea0 a0=800d5200 a1=020007c0
+[ring] #404 193ms t4 osWritebackDCacheAll_recomp pc=80004990 a0=800a83a8 a1=00000000
+[ring] #405 193ms t4 osGetTime_recomp pc=80009254 a0=800a7ea0 a1=00000000
+[ring] #406 193ms t4 osRecvMesg_recomp pc=80004d0c a0=800a8640 a1=800aa61c
+[ring] #407 193ms t5 __osSetFpcCsr_recomp pc=80001870 a0=01000c01 a1=00000000
+[ring] #408 193ms t5 osCreateMesgQueue_recomp pc=80004ce4 a0=80083e60 a1=80083e50
+[ring] #409 193ms t5 osCreateMesgQueue_recomp pc=80001434 a0=800846c4 a1=800846c0
+[ring] #410 193ms t5 osRecvMesg_recomp pc=80001954 a0=8008468c a1=8008466c
+[crash] uncaught exception std::runtime_error: No runnable threads remain!
+
+[crash] signal=6 (ABRT) fault=0 code=65543
+[crash] RING ultra_trace 417 events, tail 385..417
+[crash] ring #385 193ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b8030
+[crash] ring #386 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b8030
+[crash] ring #387 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b8a30
+[crash] ring #388 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b8030
+[crash] ring #389 193ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b7c70
+[crash] ring #390 193ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b74a0
+[crash] ring #391 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b74a0
+[crash] ring #392 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7c70
+[crash] ring #393 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b74a0
+[crash] ring #394 193ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b71d0
+[crash] ring #395 193ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b73b0
+[crash] ring #396 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b71d0
+[crash] ring #397 193ms t4 osVirtualToPhysical_recomp pc=80050ab8 a0=800b8e38
+[crash] ring #398 193ms t4 osVirtualToPhysical_recomp pc=80050b00 a0=800b8e60
+[crash] ring #399 193ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b73b0
+[crash] ring #400 193ms t4 osVirtualToPhysical_recomp pc=80050e74 a0=800d1ae0
+[crash] ring #401 193ms t4 osVirtualToPhysical_recomp pc=80050ea0 a0=800d1ae0
+[crash] ring #402 193ms t4 osVirtualToPhysical_recomp pc=80050e74 a0=800d5200
+[crash] ring #403 193ms t4 osVirtualToPhysical_recomp pc=80050ea0 a0=800d5200
+[crash] ring #404 193ms t4 osWritebackDCacheAll_recomp pc=80004990 a0=800a83a8
+[crash] ring #405 193ms t4 osGetTime_recomp pc=80009254 a0=800a7ea0
+[crash] ring #406 193ms t4 osRecvMesg_recomp pc=80004d0c a0=800a8640
+[crash] ring #407 193ms t5 __osSetFpcCsr_recomp pc=80001870 a0=01000c01
+[crash] ring #408 193ms t5 osCreateMesgQueue_recomp pc=80004ce4 a0=80083e60
+[crash] ring #409 193ms t5 osCreateMesgQueue_recomp pc=80001434 a0=800846c4
+[crash] ring #410 193ms t5 osRecvMesg_recomp pc=80001954 a0=8008468c
+[crash] ring #411 209ms t0 ~vi_retrace pc=00000000 a0=800a6cd0
+[crash] ring #412 226ms t0 ~vi_retrace pc=00000000 a0=800a6cd0
+[crash] ring #413 242ms t0 ~vi_retrace pc=00000000 a0=800a6cd0
+[crash] ring #414 259ms t0 ~vi_retrace pc=00000000 a0=800a6cd0
+[crash] ring #415 276ms t0 ~vi_retrace pc=00000000 a0=800a6cd0
+[crash] ring #416 293ms t0 ~vi_retrace pc=00000000 a0=800a6cd0

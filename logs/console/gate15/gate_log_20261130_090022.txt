@@ -1,0 +1,307 @@
+=== game run start 1796039521 ===
+================================================================
+  Pokemon Stadium Recomp - PS4 (Orbis)
+================================================================
+[PSR] user id: 451149375
+[PSR] save data mount failed: sceSaveDataMount2 failed: -2137063416 (saves disabled)
+[PSR] game registered
+[PSR] overlays registered
+[PSR] rsp pre-task hooks registered
+[PSR] audio voice layouts registered
+[PSR] ROM ok
+[PSR] starting recomp::start
+[PSR] start_game fired
+[PSR] on_init: forced gExpansionRAMStart=1 (POOL_END_6MB)
+
+=== CRASH: signal=11 (SEGV) fault_addr=0xb0 code=1 ===
+=== RING: ultra_trace 882814 events, tail 882782..882814 ===
+=== RING: #882782 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7be0 ===
+=== RING: #882783 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7410 ===
+=== RING: #882784 56944ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b7140 ===
+=== RING: #882785 56944ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b7320 ===
+=== RING: #882786 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7140 ===
+=== RING: #882787 56944ms t4 osVirtualToPhysical_recomp pc=80050ab8 a0=800b8e38 ===
+=== RING: #882788 56944ms t4 osVirtualToPhysical_recomp pc=80050b00 a0=800b8e60 ===
+=== RING: #882789 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7320 ===
+=== RING: #882790 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b72b0 ===
+=== RING: #882791 56944ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b72b0 ===
+=== RING: #882792 56944ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b7d50 ===
+=== RING: #882793 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7d50 ===
+=== RING: #882794 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b72b0 ===
+=== RING: #882795 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7d50 ===
+=== RING: #882796 56944ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b8b10 ===
+=== RING: #882797 56944ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b8110 ===
+=== RING: #882798 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b8110 ===
+=== RING: #882799 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b8b10 ===
+=== RING: #882800 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b8110 ===
+=== RING: #882801 56944ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b7d50 ===
+=== RING: #882802 56944ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b7580 ===
+=== RING: #882803 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7580 ===
+=== RING: #882804 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7d50 ===
+=== RING: #882805 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7580 ===
+=== RING: #882806 56944ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b72b0 ===
+=== RING: #882807 56944ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b7490 ===
+=== RING: #882808 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b72b0 ===
+=== RING: #882809 56944ms t4 osVirtualToPhysical_recomp pc=80050ab8 a0=800b8e38 ===
+=== RING: #882810 56944ms t4 osVirtualToPhysical_recomp pc=80050b00 a0=800b8e60 ===
+=== RING: #882811 56944ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b7490 ===
+=== RING: #882812 56944ms t4 osWritebackDCacheAll_recomp pc=80004990 a0=800a83a8 ===
+=== RING: #882813 56944ms t4 osRecvMesg_recomp pc=80004d0c a0=800a8640 ===
+=== CRASH: anchor=0x40b200 rip=0000000000b8a5c4 rsp=00000007ec166db0 (mcontext at ctx[8]) ===
+=== CRASH: stk[000]=00000007ec166e30 ===
+=== CRASH: stk[001]=0000000000b4eb72 ===
+=== CRASH: stk[002]=0000000000000002 ===
+=== CRASH: stk[003]=0000000288400000 ===
+=== CRASH: stk[004]=00000007ec166df0 ===
+=== CRASH: stk[005]=00000000009b0080 ===
+=== CRASH: stk[006]=000000020042a0a0 ===
+=== CRASH: stk[007]=00000007ec166fe8 ===
+=== CRASH: stk[008]=00000007ec166e40 ===
+=== CRASH: stk[009]=0000000000000002 ===
+=== CRASH: stk[010]=0000000200000000 ===
+=== CRASH: stk[011]=00000002004a21e0 ===
+=== CRASH: stk[012]=0000000000000001 ===
+=== CRASH: stk[013]=0000000000000000 ===
+=== CRASH: stk[014]=00000000ffffffff ===
+=== CRASH: stk[015]=00000000ffffffff ===
+=== CRASH: stk[016]=00000007ec166f30 ===
+=== CRASH: stk[017]=0000000000b4976d ===
+=== CRASH: stk[018]=00000007ec166fe8 ===
+=== CRASH: stk[019]=0000000000000000 ===
+=== CRASH: stk[020]=0000000000000000 ===
+=== CRASH: stk[021]=0000000000000000 ===
+=== CRASH: stk[022]=0000000200445120 ===
+=== CRASH: stk[023]=0000000200443600 ===
+=== CRASH: stk[024]=0000000eec167340 ===
+=== CRASH: stk[025]=0000000000000000 ===
+=== CRASH: stk[026]=0000000000000000 ===
+=== CRASH: stk[027]=0000000000000001 ===
+=== CRASH: stk[028]=0000000100000000 ===
+=== CRASH: stk[029]=0000000000000000 ===
+=== CRASH: stk[030]=00000007ec167601 ===
+=== CRASH: stk[031]=0000000000000000 ===
+=== CRASH: stk[032]=00000007ec167678 ===
+=== CRASH: stk[033]=00000000000027ce ===
+=== CRASH: stk[034]=000000000b800000 ===
+=== CRASH: stk[035]=0000000000000001 ===
+=== CRASH: stk[036]=00000007ec166fe8 ===
+=== CRASH: stk[037]=000000020092e0c0 ===
+=== CRASH: stk[038]=0000000000000000 ===
+=== CRASH: stk[039]=00000007ec1676a8 ===
+=== CRASH: stk[040]=000003ee00429480 ===
+=== CRASH: stk[041]=00000002004a21e0 ===
+=== CRASH: stk[042]=00000000000017c0 ===
+=== CRASH: stk[043]=00000007ec166f40 ===
+=== CRASH: stk[044]=0000000000000002 ===
+=== CRASH: stk[045]=0000000000000010 ===
+=== CRASH: stk[046]=00000007ec1674c0 ===
+=== CRASH: stk[047]=00000007ec167240 ===
+=== CRASH: stk[048]=00000007ec167720 ===
+=== CRASH: stk[049]=00000000009b7c10 ===
+=== CRASH: stk[050]=000000023b9f9492 ===
+=== CRASH: stk[051]=0000000000000000 ===
+=== CRASH: stk[052]=0000000000000001 ===
+=== CRASH: stk[053]=0000000000018000 ===
+=== CRASH: stk[054]=00000000000027ce ===
+=== CRASH: stk[055]=0000000000018000 ===
+=== CRASH: stk[056]=0000000300000000 ===
+=== CRASH: stk[057]=ffffffffffffffff ===
+=== CRASH: stk[058]=000000020078a8a0 ===
+=== CRASH: stk[059]=0000000000000002 ===
+=== CRASH: stk[060]=0000000000000001 ===
+=== CRASH: stk[061]=0000004000000001 ===
+=== CRASH: stk[062]=000005c03b9f9492 ===
+=== CRASH: stk[063]=0000000000000000 ===
+=== CRASH: stk[064]=0000000000000001 ===
+=== CRASH: stk[065]=0000000000018000 ===
+=== CRASH: stk[066]=00000000000027ce ===
+=== CRASH: stk[067]=0000000000018000 ===
+=== CRASH: stk[068]=0000000200000000 ===
+=== CRASH: stk[069]=ffffffffffffffff ===
+=== CRASH: stk[070]=0000000000000000 ===
+=== CRASH: stk[071]=0000000000000001 ===
+=== CRASH: stk[072]=0000000000000001 ===
+=== CRASH: stk[073]=0000000000000001 ===
+=== CRASH: stk[074]=00000007ec1670d0 ===
+=== CRASH: stk[075]=0000000000000000 ===
+=== CRASH: stk[076]=0000000000000000 ===
+=== CRASH: stk[077]=0000000000000000 ===
+=== CRASH: stk[078]=0000000000000000 ===
+=== CRASH: stk[079]=0000000000000000 ===
+=== CRASH: stk[080]=0000000000000000 ===
+=== CRASH: stk[081]=0000000200000000 ===
+=== CRASH: stk[082]=000000023b9b75e1 ===
+=== CRASH: stk[083]=00000007ec1670e8 ===
+=== CRASH: stk[084]=0000000000000000 ===
+=== CRASH: stk[085]=0000000000000000 ===
+=== CRASH: stk[086]=0000000000000000 ===
+=== CRASH: stk[087]=0000000000000000 ===
+=== CRASH: stk[088]=0000000000000000 ===
+=== CRASH: stk[089]=0000000000000000 ===
+=== CRASH: stk[090]=ffffffff00000000 ===
+=== CRASH: stk[091]=000000023b9b75e0 ===
+=== CRASH: stk[092]=00000007ec167100 ===
+=== CRASH: stk[093]=0000000000000100 ===
+=== CRASH: stk[094]=0000400000000000 ===
+=== CRASH: stk[095]=00000001000005a0 ===
+=== CRASH: stk[096]=0000000100000000 ===
+=== CRASH: stk[097]=00000007ec166bf0 ===
+=== CRASH: stk[098]=00000007ec166ff8 ===
+=== CRASH: stk[099]=00000007ec167040 ===
+=== CRASH: stk[100]=000000073ba466f2 ===
+=== CRASH: stk[101]=0000000000000000 ===
+=== CRASH: stk[102]=0000000000000000 ===
+=== CRASH: stk[103]=000000003ba466f2 ===
+=== CRASH: stk[104]=0000000000000000 ===
+=== CRASH: stk[105]=0000000000000000 ===
+=== CRASH: stk[106]=000000003b9cf898 ===
+=== CRASH: stk[107]=0000000000000000 ===
+=== CRASH: stk[108]=0000000000000000 ===
+=== CRASH: stk[109]=0000000000000000 ===
+=== CRASH: stk[110]=00000007ec166ef0 ===
+=== CRASH: stk[111]=00000002004a21e0 ===
+=== CRASH: stk[112]=0000000000000000 ===
+=== CRASH: stk[113]=000000020078bbf8 ===
+=== CRASH: stk[114]=000000020078bb40 ===
+=== CRASH: stk[115]=0000000000000000 ===
+=== CRASH: stk[116]=00000007ec167170 ===
+=== CRASH: stk[117]=00000000009af7e1 ===
+=== CRASH: stk[118]=000000003ba43bfb ===
+=== CRASH: stk[119]=0000000000000000 ===
+=== CRASH: stk[120]=00000007ec167380 ===
+=== CRASH: stk[121]=00000000009b3a8e ===
+=== CRASH: stk[122]=0000000000000000 ===
+=== CRASH: stk[123]=0000000000000000 ===
+=== CRASH: stk[124]=0000000000000005 ===
+=== CRASH: stk[125]=00000007ec1672e0 ===
+=== CRASH: stk[126]=00000007ec167210 ===
+=== CRASH: stk[127]=00000000073649bf ===
+=== CRASH: stk[128]=000000f000000000 ===
+=== CRASH: stk[129]=0000000000000000 ===
+=== CRASH: stk[130]=4496000046800000 ===
+=== CRASH: stk[131]=0000000200495d68 ===
+=== CRASH: stk[132]=000000000b800000 ===
+=== CRASH: stk[133]=0000000000000000 ===
+=== CRASH: stk[134]=0100000200000005 ===
+=== CRASH: stk[135]=000000020078c0c0 ===
+=== CRASH: stk[136]=0000000000000000 ===
+=== CRASH: stk[137]=00000002004967c0 ===
+=== CRASH: stk[138]=0000000000495d40 ===
+=== CRASH: stk[139]=000000020092def0 ===
+=== CRASH: stk[140]=0000000000001980 ===
+=== CRASH: stk[141]=0000000000001980 ===
+=== CRASH: stk[142]=000000020092f870 ===
+=== CRASH: stk[143]=000000000bf481c8 ===
+=== CRASH: stk[144]=000000000000002a ===
+=== CRASH: stk[145]=ffffffffffc00000 ===
+=== CRASH: stk[146]=000000000000002b ===
+=== CRASH: stk[147]=0000000000000081 ===
+=== CRASH: stk[148]=000000020092dc10 ===
+=== CRASH: stk[149]=000000000bf481d8 ===
+=== CRASH: stk[150]=000000000bf47dc8 ===
+=== CRASH: stk[151]=0000000007678cba ===
+=== CRASH: stk[152]=000000003b9bb460 ===
+=== CRASH: stk[153]=00000000000002e0 ===
+=== CRASH: stk[154]=0000000000000000 ===
+=== CRASH: stk[155]=0000000000000016 ===
+=== CRASH: stk[156]=000000003b9e6bb1 ===
+=== CRASH: stk[157]=0000000000000012 ===
+=== CRASH: stk[158]=00000007ec167300 ===
+=== CRASH: stk[159]=0000000000000000 ===
+=== CRASH: stk[160]=0000000200445120 ===
+=== CRASH: stk[161]=0000000000000000 ===
+=== CRASH: stk[162]=00000007ec1672f0 ===
+=== CRASH: stk[163]=00000007ec1676f4 ===
+=== CRASH: stk[164]=00000007ec1672f0 ===
+=== CRASH: stk[165]=00000000009a9597 ===
+=== CRASH: stk[166]=000000020092deb0 ===
+=== CRASH: stk[167]=00000002004a21e0 ===
+=== CRASH: stk[168]=000000020078bb40 ===
+=== CRASH: stk[169]=00000002009063e0 ===
+=== CRASH: stk[170]=00000000000002c0 ===
+=== CRASH: stk[171]=0000000000000008 ===
+=== CRASH: stk[172]=0000000000000006 ===
+=== CRASH: stk[173]=00000007ec167450 ===
+=== CRASH: stk[174]=00000007ec1673a8 ===
+=== CRASH: stk[175]=00000007ec1673b0 ===
+=== CRASH: stk[176]=00000007ec1673d8 ===
+=== CRASH: stk[177]=00000007ec1673c0 ===
+=== CRASH: stk[178]=000000020078bc50 ===
+=== CRASH: stk[179]=0000000200445120 ===
+=== CRASH: stk[180]=000000020078bb40 ===
+=== CRASH: stk[181]=0000000000000030 ===
+=== CRASH: stk[182]=00000002004a21e0 ===
+=== CRASH: stk[183]=000000020078bb40 ===
+=== CRASH: stk[184]=00000007ec1673a0 ===
+=== CRASH: stk[185]=0000000000000000 ===
+=== CRASH: stk[186]=00000007ec167720 ===
+=== CRASH: stk[187]=00000000009b3fe3 ===
+=== CRASH: stk[188]=00000007ec1673a0 ===
+=== CRASH: stk[189]=0000000000000000 ===
+=== CRASH: stk[190]=0000000200a40338 ===
+=== CRASH: stk[191]=000000020092dca0 ===
+=== CRASH: stk[192]=000000020092dd10 ===
+=== CRASH: stk[193]=0000000000000000 ===
+=== CRASH: stk[194]=000000020092ded8 ===
+=== CRASH: stk[195]=000000020092dedc ===
+=== CRASH: stk[196]=0000000200445120 ===
+=== CRASH: stk[197]=000000020092de88 ===
+=== CRASH: stk[198]=000000020092dedc ===
+=== CRASH: stk[199]=000000020092dedc ===
+=== CRASH: stk[200]=0000000000000000 ===
+=== CRASH: stk[201]=000000020092dee0 ===
+=== CRASH: stk[202]=000000020092de04 ===
+=== CRASH: stk[203]=000000020000007e ===
+=== CRASH: stk[204]=000000020092de00 ===
+=== CRASH: stk[205]=0000000000000000 ===
+=== CRASH: stk[206]=000000020092ded8 ===
+=== CRASH: stk[207]=0000000000000000 ===
+=== CRASH: stk[208]=0000000000000000 ===
+=== CRASH: stk[209]=000000020092ded8 ===
+=== CRASH: stk[210]=000000020092daf0 ===
+=== CRASH: stk[211]=000000020092dd10 ===
+=== CRASH: stk[212]=000000000092dc20 ===
+=== CRASH: stk[213]=000000020092da90 ===
+=== CRASH: stk[214]=0000000000000180 ===
+=== CRASH: stk[215]=0000000000000180 ===
+=== CRASH: stk[216]=000000020092dc10 ===
+=== CRASH: stk[217]=000000000bf47ee0 ===
+=== CRASH: stk[218]=000000000000000b ===
+=== CRASH: stk[219]=0000000000000000 ===
+=== CRASH: stk[220]=0000000000000000 ===
+=== CRASH: stk[221]=0000000000000000 ===
+=== CRASH: stk[222]=0000000000000000 ===
+=== CRASH: stk[223]=0000000000000001 ===
+=== CRASH: stk[224]=00000007ec167600 ===
+=== CRASH: stk[225]=00000000009af706 ===
+=== CRASH: stk[226]=000000020092daa0 ===
+=== CRASH: stk[227]=0000000000000158 ===
+=== CRASH: stk[228]=0000000000000008 ===
+=== CRASH: stk[229]=0000000000000004 ===
+=== CRASH: stk[230]=00000007ec1675c8 ===
+=== CRASH: stk[231]=00000007ec1675d0 ===
+=== CRASH: stk[232]=00000007ec1675b0 ===
+=== CRASH: stk[233]=00000007ec167590 ===
+=== CRASH: stk[234]=0000000000000000 ===
+=== CRASH: stk[235]=0000000000000000 ===
+=== CRASH: stk[236]=0000000000000000 ===
+=== CRASH: stk[237]=0000000000000000 ===
+=== CRASH: stk[238]=0000000000000000 ===
+=== CRASH: stk[239]=0000000000000000 ===
+=== CRASH: stk[240]=0000000000000000 ===
+=== CRASH: stk[241]=0000000000000000 ===
+=== CRASH: stk[242]=0000000000000000 ===
+=== CRASH: stk[243]=0000000000000000 ===
+=== CRASH: stk[244]=0000000000000000 ===
+=== CRASH: stk[245]=0000000000000000 ===
+=== CRASH: stk[246]=0000000000000002 ===
+=== CRASH: stk[247]=0000000000000006 ===
+=== CRASH: stk[248]=00000002007f61b0 ===
+=== CRASH: stk[249]=0000000000000080 ===
+=== CRASH: stk[250]=0000000000445160 ===
+=== CRASH: stk[251]=0000000203ea7f90 ===
+=== CRASH: stk[252]=0000000000000060 ===
+=== CRASH: stk[253]=0000000000000060 ===
+=== CRASH: stk[254]=0000000203ea7ff0 ===
+=== CRASH: stk[255]=000000000bf47e08 ===
+=== CRASH: stack dumped (256 words from rsp) ===

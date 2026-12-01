@@ -1,0 +1,16 @@
+=== game run start 1795939054 ===
+================================================================
+  Pokemon Stadium Recomp - PS4 (Orbis)
+================================================================
+[PSR] user id: 451149375
+[PSR] save data mount failed: sceSaveDataMount2 failed: -2137063416 (saves disabled)
+[PSR] game registered
+[PSR] overlays registered
+[PSR] rsp pre-task hooks registered
+[PSR] audio voice layouts registered
+[PSR] ROM ok
+[PSR] starting recomp::start
+[PSR] start_game fired
+[PSR] on_init: forced gExpansionRAMStart=1 (POOL_END_6MB)
+
+=== CRASH: signal=6 (ABRT) fault_addr=0 code=65543 ===

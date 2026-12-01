@@ -1,0 +1,36 @@
+commit 6e57ce64e295289de3eeb670ffc5a46ce8f390c2
+Author: Helio Joaquim <hjrcc@hcec.com.br>
+Date:   Mon Nov 30 11:01:45 2026 -0300
+
+    ps4: make the lookup dump fire reliably + JIT runtime-copied RDRAM code
+    
+    T1: the [lookup] dump lines never appeared in trace24 even though the guest-ra
+    lines did ÔÇö and that trace ALSO lacks the (rl#N) suffix from ba1a8c7, while it
+    does contain a later commit (71f475b audio), so the installed overlays.o was
+    stale. To make the path immune to that and to any rate-table state, the dump no
+    longer keys off rl_n == 1: it has its own independent per-address latch
+    (g_dump_*), and the FIRST trampoline entry per boot logs
+      [lookup] TRAMPOLINE ENTERED (first this boot) miss=... ra=...
+    so a run proves the code is present. The dump itself is unchanged (64 bytes of
+    RDRAM at the miss via the MEM_W mapping, guarded to the committed kseg0 window).
+    
+    T2: extend the B3 runtime-JIT tier's eligibility to the dynamic RDRAM window
+    (0x80400000..0x811FFFFF) ÔÇö the region the game DMA-copies code into and calls by
+    function pointer (0x804FF060 / 0x80553100 in run #16, both above the static text
+    0x8007ED80 and below the first overlay section 0x81200000). The live recompiler
+    already compiles resident bytes LITERALLY (absolute addresses baked in) with
+    use_lookup_for_all_function_calls=true, so a JIT'd dynamic function calls other
+    dynamic functions through get_function and each is JIT'd on its first miss too.
+    jit_compile_function registers it in func_map, so the next call is NATIVE instead
+    of the interpreter floor (the 5-10 fps spin). Guards are unchanged from B3: jit
+    tier on, SEH worker + watchdog, discover_function_bounds validates the body; a
+    non-code address fails there, is cached in a 32-slot failed set (no retry, no
+    log spam), and stays on the interpreter. PSR_DYN_JIT=0 disables. Only the
+    dynamic window is added; overlay-arena addresses stay excluded.
+    
+    Traces: [dynjit] JIT 0x.. -> native / not possible via psr_trace_now.
+    
+    Constant-init latches; overlays.cpp.obj guards=0/refs=0.
+
+ librecomp/src/overlays.cpp | 132 +++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 121 insertions(+), 11 deletions(-)
