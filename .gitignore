@@ -10,7 +10,8 @@ build-*/
 *.user
 
 # Generated recompiler output (regen via N64Recomp)
-generated/
+# NOTE: previously ignored — unignored so Claude can inspect/verify it.
+# generated/
 
 # Ghidra project state (live DBs are machine-specific, large)
 ghidra/**/*.lock
@@ -30,7 +31,8 @@ ghidra/**/tmp*.ps
 ares-emulator/
 
 # N64Recomp engine checkout (cloned by setup.bat/sh, not committed)
-n64recomp/
+# NOTE: previously ignored — unignored so Claude can inspect/verify it.
+# n64recomp/
 
 # Editor / OS
 .vs/
@@ -87,7 +89,8 @@ __pycache__/
 # Build artifacts produced by tools/_decompress_*.py — regenerable from
 # baserom.z64 + the script. The script is the source of truth.
 tools/*_decompressed.bin
-lib/
+# NOTE: previously ignored — unignored so Claude can inspect/verify it.
+# lib/
 
 # Internal docs kept locally only — see the `internal` branch for
 # the full snapshot of these files at the point they were untracked.
