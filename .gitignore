@@ -109,12 +109,13 @@ _issue_logs/issue17_*.json
 *.self
 *.oelf
 
-# Local build scripts with personal IPs and paths (not for public repo)
-_build_pkg.ps1
-_send_pkg_to_ps4.ps1
-_listen_klog.ps1
-_fetch_console_log.ps1
-_race_coredump.ps1
+# Build scripts sanitizados (com placeholders <PS4_IP>, <OPENORBIS_TOOLCHAIN_PATH>, etc.)
+# Seguros para o repositório público — substitua os placeholders antes de usar.
+# _build_pkg.ps1
+# _send_pkg_to_ps4.ps1
+# _listen_klog.ps1
+# _fetch_console_log.ps1
+# _race_coredump.ps1
 
 # QA reports — contain personal email, name, and local file paths
 qa-reports/
