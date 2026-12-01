@@ -1,0 +1,826 @@
+=== klog session #1 start 2026-11-30 19:27:06 from 192.168.137.10:3232 -> \\wsl.localhost\Ubuntu\home\helio_coelho\stadiumPS4\PokemonStadiumRecomp\logs\klog\klog_20261130_192706.log ===
+=== previous disconnect: none (first session of this listener) ===
+[19:27:06.379] : SettingsBGScene : Scene
+[19:27:06.380] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: id_goldhen_menu : SettingPage
+[19:27:06.380] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: NormalStack : SettingPageNormalStack
+[19:27:06.381] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: Noname : FrameScene
+[19:27:06.381] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.02msec] : Noname : FrameScene
+[19:27:06.382] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: id_goldhen_servers_settings to QueueTop.
+[19:27:06.382] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : id_goldhen_servers_settings : SettingPage
+[19:27:06.382] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: SettingsBGScene to QueueTop.
+[19:27:06.383] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : SettingsBGScene : Scene
+[19:27:06.383] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: id_goldhen_menu to QueueTop.
+[19:27:06.384] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : id_goldhen_menu : SettingPage
+[19:27:06.384] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: NormalStack to QueueTop.
+[19:27:06.385] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : NormalStack : SettingPageNormalStack
+[19:27:06.385] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: Noname to QueueTop.
+[19:27:06.386] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : Noname : FrameScene
+[19:27:06.386] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : Noname : FrameScene
+[19:27:06.387] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.02msec] : SettingsPlugin : SettingsApplication
+[19:27:06.387] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [SystemArea : SystemAreaScene] -> [ContentAreaScene : ContentAreaScene]
+[19:27:06.388] <118>[SceShellUI] I/PSM.UI :      Scene [ContentAreaScene : ContentAreaScene] : Alive
+[19:27:06.388] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.389] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.389] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: SystemAreaPSPlus : SystemAreaPluginPSPlus
+[19:27:06.390] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.16msec] : SystemAreaPSPlus : SystemAreaPluginPSPlus
+[19:27:06.390] <118>[SceShellCore] Libc Heap Status: free 36%, in-use 3919.9 KB, trend -9.1 KB/min, peak 4473.5 KB, when 11955 [sec]
+[19:27:06.391] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [ContentAreaScene : ContentAreaScene] -> [SystemArea : SystemAreaScene]
+[19:27:06.392] <118>[SceShellUI] I/PSM.UI :      Scene [SystemArea : SystemAreaScene] : Alive
+[19:27:06.394] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.395] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.396] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : SystemAreaPSPlus : SystemAreaPluginPSPlus
+[19:27:06.397] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [SystemArea : SystemAreaScene] -> [ContentAreaScene : ContentAreaScene]
+[19:27:06.397] <118>[SceShellUI] I/PSM.UI :      Scene [ContentAreaScene : ContentAreaScene] : Alive
+[19:27:06.398] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.398] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.399] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: SystemAreaPSPlus : SystemAreaPluginPSPlus
+[19:27:06.399] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.19msec] : SystemAreaPSPlus : SystemAreaPluginPSPlus
+[19:27:06.400] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [ContentAreaScene : ContentAreaScene] -> [SystemArea : SystemAreaScene]
+[19:27:06.400] <118>[SceShellUI] I/PSM.UI :      Scene [SystemArea : SystemAreaScene] : Alive
+[19:27:06.401] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.402] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.402] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: SystemAreaPSPlus : SystemAreaPluginPSPlus
+[19:27:06.402] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : SystemAreaPSPlus : SystemAreaPluginPSPlus
+[19:27:06.402] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.05msec] : SystemAreaPSPlus : SystemAreaPluginPSPlus
+[19:27:06.403] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: SystemAreaTrophy : SystemAreaPluginTrophy
+[19:27:06.403] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.71msec/3widgets] : SystemAreaTrophy : SystemAreaPluginTrophy
+[19:27:06.403] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.17msec] : SystemAreaTrophy : SystemAreaPluginTrophy
+[19:27:06.404] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [SystemArea : SystemAreaScene] -> []
+[19:27:06.404] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.404] <118>[SceShellUI] W/PSM.UI : SystemSound called when there is no FocusActiveScene !
+[19:27:06.405] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : SettingsPlugin : SettingsApplication
+[19:27:06.405] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : Noname : FrameScene
+[19:27:06.406] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : NormalStack : SettingPageNormalStack
+[19:27:06.406] <118>sceRemoteplayInitialize: 0x80fc0003
+[19:27:06.406] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : SettingsBGScene : Scene
+[19:27:06.406] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [] -> [settings_root : SettingPage]
+[19:27:06.407] <118>[SceShellUI] I/PSM.UI :      Scene [settings_root : SettingPage] : Alive
+[19:27:06.407] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.408] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.409] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : settings_root : SettingPage
+[19:27:06.410] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [settings_root : SettingPage] -> [id_network : SettingPage]
+[19:27:06.411] <118>[SceShellUI] I/PSM.UI :      Scene [id_network : SettingPage] : Alive
+[19:27:06.411] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.411] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.412] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : id_network : SettingPage
+[19:27:06.412] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_network : SettingPage] -> [id_network_settings_and_connect_status : SettingPage]
+[19:27:06.413] <118>[SceShellUI] I/PSM.UI :      Scene [id_network_settings_and_connect_status : SettingPage] : Alive
+[19:27:06.413] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.414] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.414] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : id_network_settings_and_connect_status : SettingPage
+[19:27:06.415] <118>[SceShellCore] Libc Heap Status: free 36%, in-use 3921.1 KB, trend -8.3 KB/min, peak 4473.5 KB, when 11986 [sec]
+[19:27:06.415] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_network_settings_and_connect_status : SettingPage] -> [id_network : SettingPage]
+[19:27:06.415] <118>[SceShellUI] I/PSM.UI :      Scene [id_network : SettingPage] : Alive
+[19:27:06.415] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.416] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.416] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_network : SettingPage] -> [settings_root : SettingPage]
+[19:27:06.416] <118>[SceShellUI] I/PSM.UI :      Scene [settings_root : SettingPage] : Alive
+[19:27:06.416] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.417] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.417] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: id_network_settings_and_connect_status : SettingPage
+[19:27:06.417] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : id_network_settings_and_connect_status : SettingPage
+[19:27:06.417] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: id_network : SettingPage
+[19:27:06.418] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : id_network : SettingPage
+[19:27:06.418] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: SettingsPlugin : SettingsApplication
+[19:27:06.418] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [settings_root : SettingPage] -> [SystemArea : SystemAreaScene]
+[19:27:06.420] <118>[SceShellUI] I/PSM.UI :      Scene [SystemArea : SystemAreaScene] : Alive
+[19:27:06.420] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.421] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.421] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: SettingsBGScene : Scene
+[19:27:06.422] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: settings_root : SettingPage
+[19:27:06.422] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: NormalStack : SettingPageNormalStack
+[19:27:06.422] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: Noname : FrameScene
+[19:27:06.422] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.02msec] : Noname : FrameScene
+[19:27:06.422] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: SettingsBGScene to QueueTop.
+[19:27:06.422] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : SettingsBGScene : Scene
+[19:27:06.423] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: settings_root to QueueTop.
+[19:27:06.423] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : settings_root : SettingPage
+[19:27:06.424] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: NormalStack to QueueTop.
+[19:27:06.424] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : NormalStack : SettingPageNormalStack
+[19:27:06.424] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: Noname to QueueTop.
+[19:27:06.425] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : Noname : FrameScene
+[19:27:06.426] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : Noname : FrameScene
+[19:27:06.427] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.02msec] : SettingsPlugin : SettingsApplication
+[19:27:06.428] <118>[SceShellCore] Libc Heap Status: free 36%, in-use 3919.6 KB, trend -0.3 KB/min, peak 4473.5 KB, when 12017 [sec]
+[19:27:06.428] <118>[SceSystemStateMgr] Sending CEC OneTouchPlay command to HDMI device
+[19:27:06.428] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [SystemArea : SystemAreaScene] -> [ContentAreaScene : ContentAreaScene]
+[19:27:06.429] <118>[SceShellUI] I/PSM.UI :      Scene [ContentAreaScene : ContentAreaScene] : Alive
+[19:27:06.429] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.429] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.430] <118>D/88391:
+[19:27:06.430] <118>D/88391:000000006
+[19:27:06.430] <118>D/88391:
+[19:27:06.430] <118>D/88391:NPXS20108
+[19:27:06.431] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [ContentAreaScene : ContentAreaScene] -> [SystemArea : SystemAreaScene]
+[19:27:06.431] <118>[SceShellUI] I/PSM.UI :      Scene [SystemArea : SystemAreaScene] : Alive
+[19:27:06.431] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.432] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.432] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [SystemArea : SystemAreaScene] -> []
+[19:27:06.432] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.433] <118>[SceShellUI] W/PSM.UI : SystemSound called when there is no FocusActiveScene !
+[19:27:06.433] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : TrophyPlugin : TrophyPlugin
+[19:27:06.434] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : TrophyRootScene : RootScene
+[19:27:06.434] [PFS] mount [0x00006a611c819b13] finished 0 1 1 1 0 3 2
+[19:27:06.435] [PFS] umount[0x00006a611c819b13] finished 0
+[19:27:06.435] <118>[Sce.Vsh.Db.Shared.ConnectionManager] Open /user/home/1ae3fe3f/trophy/db/trophy_local.db, ReadOnly 
+[19:27:06.435] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.11msec/0widgets] : TrophyLocalNavigationScene : NavigationScene
+[19:27:06.436] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[11.17msec] Layout[0.11msec/0widgets] : TrophyLocalNavigationScene : NavigationScene
+[19:27:06.436] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [] -> [TrophyLocalTitleListScene : TitleListScene]
+[19:27:06.436] <118>[SceShellUI] I/PSM.UI :      Scene [TrophyLocalTitleListScene : TitleListScene] : Alive
+[19:27:06.437] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.437] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.438] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.60msec/1widgets] : TrophyLocalTitleListScene : TitleListScene
+[19:27:06.438] [PFS] mount [0x00006a611c81e91e] finished 0 1 1 1 0 3 2
+[19:27:06.438] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: TrophyPlugin : TrophyPlugin
+[19:27:06.438] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [TrophyLocalTitleListScene : TitleListScene] -> [SystemArea : SystemAreaScene]
+[19:27:06.439] <118>[SceShellUI] I/PSM.UI :      Scene [SystemArea : SystemAreaScene] : Alive
+[19:27:06.439] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.439] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.440] [PFS] umount[0x00006a611c81e91e] finished 0
+[19:27:06.440] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: TrophyLocalTitleListScene : TitleListScene
+[19:27:06.440] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: TrophyLocalNavigationScene : NavigationScene
+[19:27:06.441] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: TrophyRootScene : RootScene
+[19:27:06.441] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.02msec] : TrophyRootScene : RootScene
+[19:27:06.441] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: TrophyLocalTitleListScene to QueueTop.
+[19:27:06.442] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.06msec] : TrophyLocalTitleListScene : TitleListScene
+[19:27:06.443] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: TrophyLocalNavigationScene to QueueTop.
+[19:27:06.444] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.17msec] : TrophyLocalNavigationScene : NavigationScene
+[19:27:06.445] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: TrophyRootScene to QueueTop.
+[19:27:06.445] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: TrophyRootScene to QueueTop.
+[19:27:06.446] <118>[Sce.Vsh.Db.Shared.ConnectionManager] Close key[/user/home/1ae3fe3f/trophy/db/trophy_local.dbReadOnly]
+[19:27:06.446] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: TrophyRootScene to QueueTop.
+[19:27:06.446] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: TrophyRootScene to QueueTop.
+[19:27:06.447] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: TrophyRootScene to QueueTop.
+[19:27:06.447] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: TrophyRootScene to QueueTop.
+[19:27:06.447] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.06msec] : TrophyRootScene : RootScene
+[19:27:06.447] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : TrophyRootScene : RootScene
+[19:27:06.448] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.05msec] : TrophyPlugin : TrophyPlugin
+[19:27:06.448] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [SystemArea : SystemAreaScene] -> []
+[19:27:06.448] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.449] <118>[SceShellUI] W/PSM.UI : SystemSound called when there is no FocusActiveScene !
+[19:27:06.449] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : SettingsPlugin : SettingsApplication
+[19:27:06.449] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : Noname : FrameScene
+[19:27:06.449] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : NormalStack : SettingPageNormalStack
+[19:27:06.450] <118>sceRemoteplayInitialize: 0x80fc0003
+[19:27:06.450] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : SettingsBGScene : Scene
+[19:27:06.451] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [] -> [id_goldhen_menu : SettingPage]
+[19:27:06.451] <118>[SceShellUI] I/PSM.UI :      Scene [id_goldhen_menu : SettingPage] : Alive
+[19:27:06.451] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.451] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.451] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : id_goldhen_menu : SettingPage
+[19:27:06.453] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_goldhen_menu : SettingPage] -> [id_goldhen_debug_settings : SettingPage]
+[19:27:06.453] <118>[SceShellUI] I/PSM.UI :      Scene [id_goldhen_debug_settings : SettingPage] : Alive
+[19:27:06.453] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.454] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.454] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : id_goldhen_debug_settings : SettingPage
+[19:27:06.455] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_goldhen_debug_settings : SettingPage] -> [id_pkginstaller : SettingPage]
+[19:27:06.455] <118>[SceShellUI] I/PSM.UI :      Scene [id_pkginstaller : SettingPage] : Alive
+[19:27:06.456] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.456] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.457] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : id_pkginstaller : SettingPage
+[19:27:06.457] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_pkginstaller : SettingPage] -> [id_install : SettingPage]
+[19:27:06.458] <118>[SceShellUI] I/PSM.UI :      Scene [id_install : SettingPage] : Alive
+[19:27:06.459] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.461] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.463] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : id_install : SettingPage
+[19:27:06.463] <118>sync call performance warning tid:0x00018836 kid:0x000001fc name:SceAppInst method id:0x00020036 time:0000000000120033 micro sec
+[19:27:06.463] <118>sync call performance warning tid:0x00018836 kid:0x00000191 name:SceBgft method id:0x00030002 time:0000000000239084 micro sec
+[19:27:06.464] <118>[SceShellUI] W/PSM.UI : ** NOTICE: LoadSync : Parent_NormalStack : FrameModalScene
+[19:27:06.464] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_install : SettingPage] -> [Parent_NormalStack : FrameModalScene]
+[19:27:06.465] <118>[SceShellUI] I/PSM.UI :      Scene [Parent_NormalStack : FrameModalScene] : Alive
+[19:27:06.465] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.465] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.466] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [Parent_NormalStack : FrameModalScene] -> [id_pkginstaller : SettingPage]
+[19:27:06.466] <118>[SceShellUI] I/PSM.UI :      Scene [id_pkginstaller : SettingPage] : Alive
+[19:27:06.466] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.467] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.467] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: Parent_NormalStack : FrameModalScene
+[19:27:06.468] <118>[SceShellUI] I/PSM.UI : **** Ignored unload request because of unload is already enqueued : Parent_NormalStack
+[19:27:06.468] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : Parent_NormalStack : FrameModalScene
+[19:27:06.468] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: id_install : SettingPage
+[19:27:06.469] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : id_install : SettingPage
+[19:27:06.469] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_pkginstaller : SettingPage] -> [id_goldhen_debug_settings : SettingPage]
+[19:27:06.470] <118>[SceShellUI] I/PSM.UI :      Scene [id_goldhen_debug_settings : SettingPage] : Alive
+[19:27:06.470] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.471] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.471] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: id_pkginstaller : SettingPage
+[19:27:06.471] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : id_pkginstaller : SettingPage
+[19:27:06.471] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_goldhen_debug_settings : SettingPage] -> [id_pkginstaller : SettingPage]
+[19:27:06.472] <118>[SceShellUI] I/PSM.UI :      Scene [id_pkginstaller : SettingPage] : Alive
+[19:27:06.472] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.472] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.472] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : id_pkginstaller : SettingPage
+[19:27:06.473] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_pkginstaller : SettingPage] -> [id_goldhen_debug_settings : SettingPage]
+[19:27:06.473] <118>[SceShellUI] I/PSM.UI :      Scene [id_goldhen_debug_settings : SettingPage] : Alive
+[19:27:06.473] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.474] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.474] <118>#LOGIN MGR# Receive Event : SCE_MBUS_EVENT_DEVICE_STATUS_UPDATED [DeviceId:0x70300]
+[19:27:06.475] <118>#LOGIN MGR# Battery status changed.
+[19:27:06.476] <118>Battery status : 0
+[19:27:06.477] <118>Battery level : 55
+[19:27:06.478] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: id_pkginstaller : SettingPage
+[19:27:06.478] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_goldhen_debug_settings : SettingPage] -> [id_goldhen_menu : SettingPage]
+[19:27:06.478] <118>[SceShellUI] I/PSM.UI :      Scene [id_goldhen_menu : SettingPage] : Alive
+[19:27:06.479] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.479] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.479] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : id_pkginstaller : SettingPage
+[19:27:06.480] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: id_goldhen_debug_settings : SettingPage
+[19:27:06.480] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : id_goldhen_debug_settings : SettingPage
+[19:27:06.480] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: SettingsPlugin : SettingsApplication
+[19:27:06.481] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_goldhen_menu : SettingPage] -> [SystemArea : SystemAreaScene]
+[19:27:06.481] <118>[SceShellUI] I/PSM.UI :      Scene [SystemArea : SystemAreaScene] : Alive
+[19:27:06.481] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.481] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.481] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: SettingsBGScene : Scene
+[19:27:06.483] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: id_goldhen_menu : SettingPage
+[19:27:06.483] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: NormalStack : SettingPageNormalStack
+[19:27:06.483] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: Noname : FrameScene
+[19:27:06.484] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.02msec] : Noname : FrameScene
+[19:27:06.484] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: SettingsBGScene to QueueTop.
+[19:27:06.484] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : SettingsBGScene : Scene
+[19:27:06.485] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: id_goldhen_menu to QueueTop.
+[19:27:06.485] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : id_goldhen_menu : SettingPage
+[19:27:06.486] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: NormalStack to QueueTop.
+[19:27:06.486] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.02msec] : NormalStack : SettingPageNormalStack
+[19:27:06.486] <118>[SceShellUI] I/PSM.UI : **** SceneQueue Reordered : rule 1-A: Noname to QueueTop.
+[19:27:06.487] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : Noname : FrameScene
+[19:27:06.488] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : Noname : FrameScene
+[19:27:06.488] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.02msec] : SettingsPlugin : SettingsApplication
+[19:27:06.488] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : SystemAreaPSPlus : SystemAreaPluginPSPlus
+[19:27:06.489] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [SystemArea : SystemAreaScene] -> []
+[19:27:06.489] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.489] <118>[SceShellUI] W/PSM.UI : SystemSound called when there is no FocusActiveScene !
+[19:27:06.489] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : SettingsPlugin : SettingsApplication
+[19:27:06.490] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : Noname : FrameScene
+[19:27:06.490] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : NormalStack : SettingPageNormalStack
+[19:27:06.490] <118>sceRemoteplayInitialize: 0x80fc0003
+[19:27:06.491] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : SettingsBGScene : Scene
+[19:27:06.491] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [] -> [id_goldhen_menu : SettingPage]
+[19:27:06.491] <118>[SceShellUI] I/PSM.UI :      Scene [id_goldhen_menu : SettingPage] : Alive
+[19:27:06.492] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.494] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.495] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : id_goldhen_menu : SettingPage
+[19:27:06.495] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_goldhen_menu : SettingPage] -> [id_goldhen_debug_settings : SettingPage]
+[19:27:06.496] <118>[SceShellUI] I/PSM.UI :      Scene [id_goldhen_debug_settings : SettingPage] : Alive
+[19:27:06.496] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.496] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.496] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : id_goldhen_debug_settings : SettingPage
+[19:27:06.497] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_goldhen_debug_settings : SettingPage] -> [id_pkginstaller : SettingPage]
+[19:27:06.497] <118>[SceShellUI] I/PSM.UI :      Scene [id_pkginstaller : SettingPage] : Alive
+[19:27:06.497] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.498] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.498] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : id_pkginstaller : SettingPage
+[19:27:06.498] <118>[SceShellCore] Libc Heap Status: free 35%, in-use 3923.0 KB, trend +1.9 KB/min, peak 4473.5 KB, when 12048 [sec]
+[19:27:06.499] <118>#LOGIN MGR# Receive Event : SCE_MBUS_EVENT_DEVICE_STATUS_UPDATED [DeviceId:0x70300]
+[19:27:06.499] <118>#LOGIN MGR# Battery status changed.
+[19:27:06.499] <118>Battery status : 0
+[19:27:06.500] <118>Battery level : 65
+[19:27:06.500] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_pkginstaller : SettingPage] -> [id_install : SettingPage]
+[19:27:06.500] <118>[SceShellUI] I/PSM.UI :      Scene [id_install : SettingPage] : Alive
+[19:27:06.500] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.501] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.501] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : id_install : SettingPage
+[19:27:06.502] <118>sync call performance warning tid:0x00018836 kid:0x000001fc name:SceAppInst method id:0x00020036 time:0000000000105607 micro sec
+[19:27:06.502] <118>sync call performance warning tid:0x00018836 kid:0x00000191 name:SceBgft method id:0x00030002 time:0000000000234425 micro sec
+[19:27:06.502] <118>Task 0000078a : 0000012068378575 [type=1,subtype=6,slot=00] : started
+[19:27:06.502] <118>[BGFT] task(0000078a) prepare started
+[19:27:06.502] <118>[BGFT] task(0000078a) prepare ended
+[19:27:06.503] <118>[BGFT] task(0000078a) tx started (65536/168296448)
+[19:27:06.503] <118>[BGFT] task(0000078a) prepromote ready (BREW00083, /user/bgft/task/0000078a/app.pkg)
+[19:27:06.504] <118>begin AppPrePromotePkgExt(/user/bgft/task/0000078a/app.pkg)
+[19:27:06.504] <118>end AppPrePromotePkgExt(/user/bgft/task/0000078a/app.pkg)=0x00000000
+[19:27:06.504] <118>[BGFT] task(0000078a) tx started (524288/168296448)
+[19:27:06.505] <118>[UIProcess] malloc stats freeSize:41556288 (99%) inuseSize:386752 peakSize:387168 [pid:0x3b]
+[19:27:06.505] <118>[BGFT] task(0000078a) tx stopped (168296448/168296448)
+[19:27:06.505] <118>[BGFT] task(0000078a) tx stopped (168296448/168296448)
+[19:27:06.506] <118>begin sceAppInstaller::AppInstallApp(/user/bgft/task/0000078a, 0)
+[19:27:06.506] <118>[SceSystemStateMgr] Sending CEC OneTouchPlay command to HDMI device
+[19:27:06.506] <118>[SceShellUI] I/PSM.UI : UI system timer elapsed 03:21:00
+[19:27:06.506] <118>end sceAppInstaller::AppInstallApp(/user/bgft/task/0000078a)=0x00000000
+[19:27:06.507] <118>Task 0000078b : 0000012075223037 [type=3,subtype=6,slot=00] : started
+[19:27:06.507] <118>BD Copy : 0x0
+[19:27:06.507] <118>[BGFT] [576] task(0000078b) BREW00083
+[19:27:06.508] <118>[PKG Install Time]
+[19:27:06.509] <118>Truncate Process         0m00.008s
+[19:27:06.510] <118>Download/Copy Process    0m04.850s
+[19:27:06.510] <118>Install Process          0m01.613s
+[19:27:06.511] <118>Whole Process            0m07.007s
+[19:27:06.511] <118>Task 0000078a : 0000012075400152(7021 msec) [type=1,subtype=6,slot=00] : ended (state=3,runstate=4,error=0x0)
+[19:27:06.511] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_install : SettingPage] -> [id_pkginstaller : SettingPage]
+[19:27:06.511] <118>[SceShellUI] I/PSM.UI :      Scene [id_pkginstaller : SettingPage] : Alive
+[19:27:06.513] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.513] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.513] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: id_install : SettingPage
+[19:27:06.514] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : id_install : SettingPage
+[19:27:06.514] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [id_pkginstaller : SettingPage] -> [ContentAreaScene : ContentAreaScene]
+[19:27:06.514] <118>[SceShellUI] I/PSM.UI :      Scene [ContentAreaScene : ContentAreaScene] : Alive
+[19:27:06.514] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.515] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.515] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: SystemAreaPSPlus : SystemAreaPluginPSPlus
+[19:27:06.515] <118>D/88391:
+[19:27:06.516] <118>D/88391:BREW00083
+[19:27:06.516] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.18msec] : SystemAreaPSPlus : SystemAreaPluginPSPlus
+[19:27:06.518] <118>[PLAYGO] 0000078b : transfer started (168296448/168296448)
+[19:27:06.519] <118>[PLAYGO] 0000078b : transfer stopped (168296448/168296448)
+[19:27:06.519] <118>Task 0000078b : 0000012076756186(1533 msec) [type=3,subtype=6,slot=00] : ended (state=0,runstate=2,error=0x0)
+[19:27:06.521] <118>[SceLncService] launchApp(BREW00083)
+[19:27:06.522] <118>[SceLncService] category={gd} VRMode={0,0}
+[19:27:06.522] <118>[SceLncService] hnm,psnf,pc,tk,ns={0,0,0,0,0} appBootMode={0}
+[19:27:06.522] <118>[SceLncService] appType={SCE_LNC_APP_TYPE_BIG_APP} [] appVer={1.00}
+[19:27:06.522] <118>[SceLncService] Waiting for LoginMgr
+[19:27:06.523] <118>[SceLncService] Num. of logged-in users is 1
+[19:27:06.523] <118>[SceLncService] PrepareProcessLaunchDirCheck()
+[19:27:06.523] <118>[SceLncService] PrepareProcessLaunchDirCheck() returned
+[19:27:06.523] <118>[SceSystemStateMgr] Power Mode Change: FULL_GAME
+[19:27:06.524] <118>[ScePatchChecker] (*) check (title_id='BREW00083', app_version='1.00', check_option=0): status=0, trigger=1 userId=0xffffffff return 0x80412883
+[19:27:06.524] <118>[SceSystemStateMgr] CPU  HLT CP SE CU ACLK DCLK ECLK LCLK SCLK SAMCLK VCLK DispCLK NCLK MemCLK MemP GMC DPM VDD      VDDNB    SOC      
+[19:27:06.525] <118>[SceSystemStateMgr] 1600   0 NA  0 18  800  673  609  800  800    711  711     673 1400   1375   NA  NA   3 058/993  05f/950  00710f81
+[19:27:06.527] <118>[SceLncService] PrepareProcessLaunchDir()
+[19:27:06.528] <118>[ScePatchChecker] check (title_id='BREW00083', app_version='1.00', check_option=0): status=0, dl_status=0, trigger=1 userId=0xffffffff return 0x80412883
+[19:27:06.528] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [ContentAreaScene : ContentAreaScene] -> [AppScreen : ApplicationScreenScene]
+[19:27:06.529] <118>[SceShellUI] I/PSM.UI :      Scene [AppScreen : ApplicationScreenScene] : Alive
+[19:27:06.529] <118>SetDeviceIndexBehavior: mode=MergeAllConnectedDevice, param=null
+[19:27:06.529] <118>[Theme/I] : ActiveUserChanged : From : [BLUE(userId = 1ae3fe3f)]
+[19:27:06.530] <118>[Theme/I] : ActiveUserChanged : To   : [ANONYMOUS(userId = ffffffff)]
+[19:27:06.530] <118>[Theme/I] : Apply [ANONYMOUS] : [Option:101000]: with not preloaded user
+[19:27:06.530] <118>[BGFT] [571] GameStartBoot(BREW00083, 2) start
+[19:27:06.530] <118>[BGFT] [573] GameStartBoot(BREW00083, 2) end
+[19:27:06.531] [PFS] mount [0x00006a61464b50e2] finished 1 1 1 1 0 1 0
+[19:27:06.531] [PFS] mount [0x00006a611c819c6b] finished 1 0 0 1 0 1 0
+[19:27:06.531] <118>[BGFT] [606] GameWillStart(BREW00083, 2) start
+[19:27:06.532] <118>Task 0000078b : 0000012078450255 [type=3,subtype=6,slot=00] : started
+[19:27:06.532] <118>BD Copy : 0x0
+[19:27:06.532] <118>[BGFT] [576] task(0000078b) BREW00083
+[19:27:06.533] <118>[SceShellUI] I/PSM.UI : [NoDraw] : ClearFrameBuffer=False
+[19:27:06.533] <118>[SceShellCore] Libc Heap Status: free 34%, in-use 3988.8 KB, trend +70.4 KB/min, peak 4473.5 KB, when 12079 [sec]
+[19:27:06.534] <118>[PLAYGO] 0000078b : transfer started (168296448/168296448)
+[19:27:06.534] <118>[PLAYGO] 0000078b : transfer stopped (168296448/168296448)
+[19:27:06.534] <118>[BGFT] [608] GameWillStart(BREW00083, 2) end
+[19:27:06.535] <118>[SceLncService] PrepareProcessLaunchDir() returned
+[19:27:06.535] <118>[SceLncService] /av_contents/content_tmp is in the compatibility mode. (1000051)
+[19:27:06.535] <118>[VCS]checkCpuUsage() [LNC->VCS] ShellUI is Bg. Reduce cpu usage.
+[19:27:06.536] <118>[SceShellUI] I/PSM.UI : [FirstClear] : ClearFrameBuffer=False
+[19:27:06.536] <118>[SceLncService] spawnApp
+[19:27:06.536] <118>[Syscore App] createApp BREW00083
+[19:27:06.537] <118>[Syscore App]  ExpandCpuSetMode : disable
+[19:27:06.537] <118>[Syscore App] processSpawn(pid, 0x6000140c, 0x1140c1b0, appParam, processParam, 1, 1, 1, param, debug, 0)
+[19:27:06.537] <118>[Syscore App] appParam: appType = 0, rootPath = /mnt/sandbox/BREW00083_000, titleId = BREW00083
+[19:27:06.538] <118>[Syscore App] processParam: elfPath = /app0/eboot.bin, fullPath = /mnt/sandbox/pfsmnt/BREW00083-app0-patch0-union/eboot.bin
+[19:27:06.538] <118>[Syscore App] new pid=0x5e[Syscore App] attributeExe= 0
+[19:27:06.538] <118>[Syscore App] Ready to exec
+[19:27:06.538] <118>[Syscore App] wait for NOTE_EXIT|NOTE_EXEC
+[19:27:06.539] W:\Build\J02696091\sys\freebsd\sys\kern\kern_exec.c(534) do_execve
+[19:27:06.539] <118>[SceShellCore] Main thread has frozen in sceApplicationSignalShellCoreHeartBeat() for 1 seconds
+[19:27:06.539] [KERNEL] dmem_start_app_process pid: 94, map=0xffff935458364c58, app_maps_count[0], 0 -> 1
+[19:27:06.540] <118>[SceShellCore] Main thread has frozen in sceApplicationSignalShellCoreHeartBeat() for 2 seconds
+[19:27:06.540] <118>[SceShellCore] Main thread has frozen in sceApplicationSignalShellCoreHeartBeat() for 3 seconds
+[19:27:06.540] <118>[Syscore App] Add event : pid=0x5e
+[19:27:06.541] <118>[AppMgr Trace]: New Process, pid=0x5e, created.
+[19:27:06.541] <118>[AppMgr Trace]: New App, appId=0x6000140c, created
+[19:27:06.541] <118>[Syscore App]  ExpandCpuSetMode : disable
+[19:27:06.542] mDBG: Process 94 untraced!
+[19:27:06.544] <118>[UIProcess] malloc stats freeSize:41556544 (99%) inuseSize:386496 peakSize:387168 [pid:0x3b]
+[19:27:06.544] <94> EXEC /app0/eboot.bin [user], vm#1, dmem#1  <12096784 msec>
+[19:27:06.545]  +++ num clients 2
+[19:27:06.546] <118>**** Base Mode ****
+[19:27:06.546] <118>[VCS]checkFocusStatus() [LNC->VCS] Focus Change. appType = 5(BIG_APP). appId = 0x6000140c.
+[19:27:06.546] <118>[AppDb] openDb()[1063]: [File:Open] openDb() call dbutil::Connection::Open() path[/krutJQjNKH/priv/mms/app.db] flags[0x10000002] result[0x0, 0]
+[19:27:06.547] <118>[AppDb] AppInfoDbInitializeDaemon()[54]: [File:Open] AppInfoDbInitializeDaemon() call DbAccessor::Init() path[/krutJQjNKH/priv/mms/app.db] result[0x0, 0].
+[19:27:06.547] <118>[SL] AppFocusChanged [NPXS20001] -> [BREW00083]
+[19:27:06.547] <118>[AppDb] AppInfoDbTerminateDaemon()[67]: [File:Close] AppInfoDbTerminateDaemon() call DbAccessor::Terminate().
+[19:27:06.548] <118>[AppDb] Terminate()[768]: [File:Close] DbAccessor::Terminate() call dbutil::Connection::Close().
+[19:27:06.548] <118>[SceShellCore] Best effort threads use 2 CPU cores.
+[19:27:06.549] <118>[GoldHEN] <Plugins Loader> Started successfully
+[19:27:06.550] <118>Section [default] is default
+[19:27:06.550] <118>/data/GoldHEN/plugins/gs_resident_plugin.prx=true
+[19:27:06.551] <118>[GoldHEN] <Plugins Loader> Starting /data/GoldHEN/plugins/gs_resident_plugin.prx
+[19:27:06.551] <118>[GoldHEN] <Plugins Loader> Loaded Plugin /data/GoldHEN/plugins/gs_resident_plugin.prx
+[19:27:06.552] <118>[GoldHEN] <Plugins Loader> Plugin Handle 0x0000207e Dlsym 0x00000000
+[19:27:06.552] <118>[GoldHEN] <Plugins Loader> plugin_load Dlsym 0x00000000 @ 0x8008601a0
+[19:27:06.552] <118>[GoldHEN] <Plugins Loader> plugin_unload Dlsym 0x00000000 @ 0x800860680
+[19:27:06.553] <118>[GoldHEN] <Plugins Loader> Starting plugin...
+[19:27:06.553] <118>[GoldHEN] <Plugins Loader> plugin_load returned with 0x00000000
+[19:27:06.554] <118>[GoldHEN] <Plugins Loader> plugin_load exit successful 0x00000000
+[19:27:06.554] <118>[GoldHEN] <Plugins Loader> Loaded 1 plugin(s)
+[19:27:06.555] <118>(../game_patch/source/main.cpp:354) [GoldHEN] <game_patch\Ver.0x00000110> module_start
+[19:27:06.555] <118>(../game_patch/source/main.cpp:355) [GoldHEN] Plugin Author(s): illusion
+[19:27:06.555] <118>(../game_patch/source/main.cpp:356) Commit: caacf01174654235459d48ab9d0b9e00a588b300 Branch: main Build: 188 (Release)
+[19:27:06.555] <118>(../game_patch/source/main.cpp:356) Built: May 27 2023 @ 04:49:25
+[19:27:06.556] <118>(../game_patch/source/main.cpp:356) GoldHEN SDK Ver: 0x00000100
+[19:27:06.556] <118>(../game_patch/source/main.cpp:356) GoldHEN System SDK Ver: 0xffffffff
+[19:27:06.556] <118>(../game_patch/source/main.cpp:324) numModules: 33
+[19:27:06.557] <118>(../game_patch/source/main.cpp:328) ret 0x0
+[19:27:06.557] <118>(../game_patch/source/main.cpp:329) module 0
+[19:27:06.557] <118>(../game_patch/source/main.cpp:330) name: eboot.bin
+[19:27:06.557] <118>(../game_patch/source/main.cpp:331) start: 0x400000
+[19:27:06.559] <118>(../game_patch/source/main.cpp:332) size: 160055296 (0x98a4000)
+[19:27:06.560] <118>(../game_patch/source/main.cpp:365) Module start: 0x400000 0x98a4000
+[19:27:06.561] <118>(../game_patch/source/main.cpp:371) process info
+[19:27:06.562] <118>(../game_patch/source/main.cpp:371) pid: 94
+[19:27:06.562] <118>(../game_patch/source/main.cpp:371) name: eboot.bin
+[19:27:06.562] <118>(../game_patch/source/main.cpp:371) path: /app0/eboot.bin
+[19:27:06.562] <118>(../game_patch/source/main.cpp:371) titleid: BREW00083
+[19:27:06.563] <118>(../game_patch/source/main.cpp:371) contentid: IV0000-BREW00083_00-HELLOWORLD000000
+[19:27:06.563] <118>(../game_patch/source/main.cpp:371) version: 1.00
+[19:27:06.563] <118>(../game_patch/source/main.cpp:371) base_address: 0x400000
+[19:27:06.564] <118>(../game_patch/source/main.cpp:130) file /data/GoldHEN/patches/xml/BREW00083.xml not found
+[19:27:06.564] <118>error: 0x80020002(../aio_fix_505/source/main.c:311) [GoldHEN] <async_io_fix\Ver.0x00000100> module_start
+[19:27:06.564] <118>(../aio_fix_505/source/main.c:312) [GoldHEN] Plugin Author(s): jocover
+[19:27:06.565] <118>(../aio_fix_505/source/main.c:313) Commit: caacf01174654235459d48ab9d0b9e00a588b300 Branch: main Build: 188 (Release)
+[19:27:06.565] <118>(../aio_fix_505/source/main.c:313) Built: May 27 2023 @ 04:49:24
+[19:27:06.565] <118>(../aio_fix_505/source/main.c:313) GoldHEN SDK Ver: 0x00000100
+[19:27:06.566] <118>(../aio_fix_505/source/main.c:313) GoldHEN System SDK Ver: 0xffffffff
+[19:27:06.566] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 15
+[19:27:06.566] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015af0 - HookPtr: 8008a0080 - HookPtrTrampoline: 200368000 - StubPtr: 20036c000 - StubSize: 29)
+[19:27:06.567] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 16
+[19:27:06.567] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015b20 - HookPtr: 8008a0090 - HookPtrTrampoline: 200370000 - StubPtr: 200374000 - StubSize: 30)
+[19:27:06.568] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.568] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015ac0 - HookPtr: 8008a00c0 - HookPtrTrampoline: 200378000 - StubPtr: 20037c000 - StubSize: 28)
+[19:27:06.568] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 16
+[19:27:06.569] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015eb0 - HookPtr: 8008a0120 - HookPtrTrampoline: 200380000 - StubPtr: 200384000 - StubSize: 30)
+[19:27:06.569] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.569] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015f10 - HookPtr: 8008a0150 - HookPtrTrampoline: 200388000 - StubPtr: 20038c000 - StubSize: 28)
+[19:27:06.570] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 16
+[19:27:06.570] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015f70 - HookPtr: 8008a01b0 - HookPtrTrampoline: 200390000 - StubPtr: 200394000 - StubSize: 30)
+[19:27:06.571] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.571] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015f40 - HookPtr: 8008a0200 - HookPtrTrampoline: 200398000 - StubPtr: 20039c000 - StubSize: 28)
+[19:27:06.572] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 15
+[19:27:06.572] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015e20 - HookPtr: 8008a0290 - HookPtrTrampoline: 2003a0000 - StubPtr: 2003a4000 - StubSize: 29)
+[19:27:06.572] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 20
+[19:27:06.572] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015b80 - HookPtr: 8008a0350 - HookPtrTrampoline: 2003a8000 - StubPtr: 2003ac000 - StubSize: 34)
+[19:27:06.572] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.573] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015fd0 - HookPtr: 8008a04a0 - HookPtrTrampoline: 2003b0000 - StubPtr: 2003b4000 - StubSize: 28)
+[19:27:06.573] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.573] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800016010 - HookPtr: 8008a0620 - HookPtrTrampoline: 2003b8000 - StubPtr: 2003bc000 - StubSize: 28)
+[19:27:06.573] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.574] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800016050 - HookPtr: 8008a07c0 - HookPtrTrampoline: 2003c0000 - StubPtr: 2003c4000 - StubSize: 28)
+[19:27:06.574] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.575] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800016090 - HookPtr: 8008a0950 - HookPtrTrampoline: 2003c8000 - StubPtr: 2003cc000 - StubSize: 28)
+[19:27:06.576] <118>=== psr stdio capture alive (dup2 1+2 -> /data/psr_stdio.log, unbuffered) ===
+[19:27:06.576] === game run start 1796077421 ===
+[19:27:06.577] ================================================================
+[19:27:06.578] <118>================================================================
+[19:27:06.578]   Pokemon Stadium Recomp - PS4 (Orbis)
+[19:27:06.579] <118>  Pokemon Stadium Recomp - PS4 (Orbis)
+[19:27:06.579] ================================================================
+[19:27:06.579] <118>================================================================
+[19:27:06.580] [PSR] user id: 451149375
+[19:27:06.580] <118>[PSR] user id: 451149375
+[19:27:06.580] <118>[libSceSaveData] api_id: init, titleId=BREW00083, installDir=, compiledSdkVer=0x01000051
+[19:27:06.581] <118>[SceLncUtil] blockAppSuspend: name={SceSaveData}, appId={0x6000140c}, refCount={1}
+[19:27:06.581] <118>[libSceSaveData] mount info : userId=0x1ae3fe3f, titleId=, dirName=PokemonStadiumRecomp, mountMode=0x00000022, blocks=1024, fingerprint=not set
+[19:27:06.581] <118>[libSceSaveData] api_id: 60, userId=0x1ae3fe3f, titleId=, dirName=PokemonStadiumRecomp, mountMode=0x00000022(0x00000022), blocks=1024, fingerprint=not set
+[19:27:06.581] <118>[libSceSaveData] GetResult : ExecResult : 0x809f8022(api_id=60) 0 [60,56,68,71,72,2,8,10,1,47]
+[19:27:06.581] <118>[libSceSaveData] id=60 : 0x809f0008(0x809f8022, 0x01000051)
+[19:27:06.581] <118>[SceLncUtil] unblockAppSuspend: name={SceSaveData}, appId={0x6000140c}, refCount={0}
+[19:27:06.583] <118>[libSceSaveData] id=60 : 0x809f0008(0x809f8022, 0x01000051)
+[19:27:06.583] [PSR] save data mount failed: sceSaveDataMount2 failed: -2137063416 (saves disabled)
+[19:27:06.583] <118>[PSR] save data mount failed: sceSaveDataMount2 failed: -2137063416 (saves disabled)
+[19:27:06.584] [PSR] game registered
+[19:27:06.584] <118>[PSR] game registered
+[19:27:06.584] [PSR] overlays registered
+[19:27:06.585] <118>[PSR] overlays registered
+[19:27:06.585] [PSR] rsp pre-task hooks registered
+[19:27:06.585] <118>[PSR] rsp pre-task hooks registered
+[19:27:06.586] <118>[audio-uaf] voice layout registered: n_syn_var=0x80078584 alloc_list_off=0xC lame_list_off=0x14 em_motion_off=0x84 dc_table_off=0x20 stopped=0x0 max_voices=64
+[19:27:06.586] <118>[audio-uaf-2nd] secondary voice table registered: count@0x800FC7CC array@0x800FC7D0 size=336 max=64 chain_steps=2 silence_off=56 silence_val=0x0
+[19:27:06.586] [PSR] audio voice layouts registered
+[19:27:06.587] <118>[PSR] audio voice layouts registered
+[19:27:06.587] [PSR] FATAL: ROM not found at /app0/baserom.z64
+[19:27:06.587] <118>[PSR] FATAL: ROM not found at /app0/baserom.z64
+[19:27:06.588] <118>[SceShellCore] VM Stats: RSS 609.0, kernel 265.4, wire count 361.2, swap out 0.0, page table CPU 2363/6144 GPU 371/2048
+[19:27:06.588] <118>[SceShellCore] FMEM   1.3/   4.5 NPXS20977 SceSysAvControl.elf
+[19:27:06.588] <118>[SceShellCore] FMEM  10.9/  74.3 NPXS20991 SceSysCore.elf
+[19:27:06.589] <118>[SceShellCore] FMEM   9.5/  54.3 NPXS20973 orbis_audiod.elf
+[19:27:06.589] <118>[SceShellCore] FMEM   3.4/  11.2 NPXS20976 GnmCompositor.elf
+[19:27:06.589] <118>[SceShellCore] FMEM  30.9/ 344.9 NPXS20000 SceShellCore
+[19:27:06.590] <118>[SceShellCore] FMEM 390.4/ 908.3 NPXS20001 SceShellUI
+[19:27:06.590] <118>[SceShellCore] FMEM   7.7/  13.0 NPXS21003 SceAvCapture
+[19:27:06.590] <118>[SceShellCore] FMEM   9.4/  24.5 NPXS21000 SceGameLiveStreaming
+[19:27:06.590] <118>[SceShellCore] FMEM  14.8/  43.5 NPXS21002 ScePartyDaemon
+[19:27:06.591] <118>[SceShellCore] FMEM   4.6/  25.4 NPXS21004 SceVideoCoreServer
+[19:27:06.591] <118>[SceShellCore] FMEM  11.0/  51.3 NPXS21006 SceRemotePlay
+[19:27:06.592] <118>[SceShellCore] FMEM   8.2/  49.2 NPXS21010 SceCloudClientDaemon
+[19:27:06.593] <118>[SceShellCore] FMEM   3.5/  10.8 NPXS21016 SceSpZeroConf
+[19:27:06.594] <118>[SceShellCore] FMEM   9.0/ 156.0 NPXS21002 webrtc_daemon.self
+[19:27:06.595] <118>[SceShellCore] FMEM   7.4/  18.1 NPXS21019 SceSocialScreenMgr
+[19:27:06.595] <118>[SceShellCore] FMEM   5.5/   9.8 NPXS21007 SceMusicCoreServer
+[19:27:06.595] <118>[SceShellCore] FMEM   7.7/  14.4 NPXS21020 SceVoiceAndAgent
+[19:27:06.597] <118>[SceShellCore] FMEM   2.3/   5.1 NPXS20967 fs_cleaner.elf
+[19:27:06.597] <118>[SceShellCore] FMEM   2.3/  10.2 NPXS20974 SceVdecProxy.elf
+[19:27:06.597] <118>[SceShellCore] FMEM   2.3/  10.3 NPXS20975 SceVencProxy.elf
+[19:27:06.598] <118>[SceShellCore] FMEM  24.3/ 263.9 NPXS20001 SecureUIProcess.self
+[19:27:06.598] <118>[SceShellCore] FMEM  32.0/ 526.2 NPXS20001 SecureWebProcess.self
+[19:27:06.598] <118>[SceShellCore] FMEM  10.7/ 358.8 NPXS20001 orbis-jsc-compiler.self
+[19:27:06.599] <118>[SceSystemStateMgr] Sending CEC OneTouchPlay command to HDMI device
+[19:27:06.599] <118>[SL] AppFocusChanged [BREW00083] -> [NPXS20001]
+[19:27:06.599] <118>[VCS]checkFocusStatus() [LNC->VCS] Focus Change. appType = 1(SHELL_UI). appId = 0x60000201.
+[19:27:06.600] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [AppScreen : ApplicationScreenScene] -> [ContentAreaScene : ContentAreaScene]
+[19:27:06.600] <118>[SceShellUI] I/PSM.UI :      Scene [ContentAreaScene : ContentAreaScene] : Alive
+[19:27:06.601] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.601] <118>[Theme/I] : ActiveUserChanged : From : [ANONYMOUS(userId = ffffffff)]
+[19:27:06.601] <118>[Theme/I] : ActiveUserChanged : To   : [BLUE(userId = 1ae3fe3f)]
+[19:27:06.602] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.602] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: Noname : DefocusGameLayerDelayScene
+[19:27:06.602] <118>[VCS]checkCpuUsage() [LNC->VCS] ShellUI is Fg. Recover cpu usage.
+[19:27:06.602] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : Noname : DefocusGameLayerDelayScene
+[19:27:06.602] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : Noname : DefocusGameLayerDelayScene
+[19:27:06.603] <118>GetPlusInfoJob : Run(Start)
+[19:27:06.603] <118>GetPlusInfoJob : Run(End)
+[19:27:06.604] <118>GetPlusInfoJob : Finish / Cancelled False / Result True
+[19:27:06.604] <118>[UpdateUserInfoforPlus] upd_userId : 451149375 / type : None
+[19:27:06.604] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [ContentAreaScene : ContentAreaScene] -> [OptionMenu : ContentAreaScene : OptionMenuScene]
+[19:27:06.605] <118>[SceShellUI] I/PSM.UI :      Scene [OptionMenu : ContentAreaScene : OptionMenuScene] : Alive
+[19:27:06.605] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.605] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.606] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : OptionMenuContainer : ContentAreaScene : OptionMenuContainerScene
+[19:27:06.606] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : OptionMenu : ContentAreaScene : OptionMenuScene
+[19:27:06.606] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : Noname : StackFrameScene
+[19:27:06.607] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [OptionMenu : ContentAreaScene : OptionMenuScene] -> [ApplicationExitScene : ApplicationExitScene]
+[19:27:06.607] <118>[SceShellUI] I/PSM.UI :      Scene [ApplicationExitScene : ApplicationExitScene] : Alive
+[19:27:06.607] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.608] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.609] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.66msec/5widgets] : ApplicationExitScene : ApplicationExitScene
+[19:27:06.611] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: OptionMenu : ContentAreaScene : OptionMenuScene
+[19:27:06.611] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: OptionMenuContainer : ContentAreaScene : OptionMenuContainerScene
+[19:27:06.612] <118>[SceShellUI] I/PSM.UI : **** Ignored unload request because of unload is already enqueued : OptionMenuContainer : ContentAreaScene
+[19:27:06.612] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : OptionMenu : ContentAreaScene : OptionMenuScene
+[19:27:06.613] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : OptionMenuContainer : ContentAreaScene : OptionMenuContainerScene
+[19:27:06.614] <118>[SceLncService] KillApp() appId={0x6000140c}, withSuspend={1}, forceKill={0} killReason={0}
+[19:27:06.614] <118>[SceLncService] suspendApp appId={0x6000140c} before kill.
+[19:27:06.614] <118>[SceLncService] suspendApp() appId={0x6000140c}, causeCode={0x00000006}
+[19:27:06.615] <118>[SceLncService] Start suspending BREW00083
+[19:27:06.615] <118>[SceLncService] 0012111158 (time trace)
+[19:27:06.615] <118>[SceLncService] lockSuspendBlock(0x6000140c)
+[19:27:06.615] <118>[SceLncService] lockSuspendBlock: appId={0x6000140c}
+[19:27:06.616] <118>[SceLncService] sceApplicationSuspend(0x6000140c)
+[19:27:06.616] <118>[Syscore App] Suspend App : 0x6000140c BREW00083
+[19:27:06.616] <118>[Syscore App] Suspend process : 0x5e
+[19:27:06.617] gbase_free_vm_space_2 has mapped memory vmid:1
+[19:27:06.617] <118>[Syscore App] Suspend process : 0x5e => 0
+[19:27:06.617] <118>[AppMgr Trace]: AppId=0x6000140c suspended
+[19:27:06.618] <118>[Syscore App] Suspend App : 0x6000140c BREW00083 => SCE_OK
+[19:27:06.618] <118>[Syscore App]  ExpandCpuSetMode : enable
+[19:27:06.618] <118>[SceLncService] sceApplicationSuspend(0x6000140c) returned
+[19:27:06.619] <118>[SceLncService] Completed suspending BREW00083 (55 msec)
+[19:27:06.619] <118>[SceLncService] 0012111213 (time trace)
+[19:27:06.619] <118>[SceShellCore] Best effort threads use 8 CPU cores.
+[19:27:06.620] <118>[SceSystemStateMgr] Power Mode Change: NAVIGATION
+[19:27:06.620] <118>[SceSystemStateMgr] CPU  HLT CP SE CU ACLK DCLK ECLK LCLK SCLK SAMCLK VCLK DispCLK NCLK MemCLK MemP GMC DPM VDD      VDDNB    SOC      
+[19:27:06.620] <118>[SceSystemStateMgr] 1600   1 NA  0  8  711  673  533  711  711    609  711     673 1400   1375   NA  NA   2 058/987  069/881  00710f81
+[19:27:06.621] <118>[SceLncUtil] blockAppSuspend: name={SceSaveData}, appId={0x60000100}, refCount={1}
+[19:27:06.621] <118>[SceLncUtil] unblockAppSuspend: name={SceSaveData}, appId={0x60000100}, refCount={0}
+[19:27:06.621] <118>MSG AutoMounter(int32_t AppIdManager::getPidWithIndex(SceApplicationId, int, pid_t *) 174):
+[19:27:06.621] <118>	appId(0x6000140c) with index(0) is not registered.
+[19:27:06.622] <118>MSG AutoMounter(int32_t AutoMount::UsbMass::fakeEjection(SceApplicationId) 716):
+[19:27:06.622] <118>	getPidWithIndex(0x6000140c, 0) returned 0x80f40002.
+[19:27:06.622] <118>[SceLncService] unlockSuspendBlock: appId={0x6000140c}
+[19:27:06.623] <118>[SceLncService] BlockingKill() appId={0x6000140c}, titleId={BREW00083}, is_coredumpFinished={0}, forceKill={0}
+[19:27:06.641] <118>[SceLncService] convertToSysCoreKillReason: {0x00000000}->{0x00000000}
+[19:27:06.643] <118>[Syscore App] Kill App : 0x6000140c BREW00083
+[19:27:06.644] <118>[Syscore App] Kill process: 0x5e
+[19:27:06.644] <118>[libSceSaveData] api_id: term, titleId=BREW00083
+[19:27:06.646] <118>[UIProcess] malloc stats freeSize:41556352 (99%) inuseSize:386688 peakSize:387168 [pid:0x3b]
+[19:27:06.647] [KERNEL] dmem_handle_vmspace_exited map #0 0xffff935458364c58
+[19:27:06.647] <118>Game Close detected
+[19:27:06.647] <118>GnmCompositor Reset Sequence Start
+[19:27:06.648]  +++ num clients 1
+[19:27:06.648] <118>[BGFT] [5156] GameSuspended(BREW00083, 2)
+[19:27:06.649] <118>[VCS]checkApplicationStatus() [LNC->VCS] App was Suspended. appId = 0x6000140c.
+[19:27:06.649] <118>GnmCompositor set reset flag
+[19:27:06.650] [KERNEL] dmem_handle_vmspace_exited pid: 94, app_maps_count[0], 1 -> 0
+[19:27:06.650] gbase_free_vm_space_2 no vm space. vmid:1
+[19:27:06.650] gbase_gvmsw_close free_vm_space error:-2142502907. vmid:1
+[19:27:06.651] <118>[Syscore App] EVFILT_PROC NOTE_EXIT received : pid=0x5e
+[19:27:06.651] <118>[Syscore App] Kill process: 0x5e => 0
+[19:27:06.652] <118>[Syscore App] process delete event : pid=0x5e
+[19:27:06.652] <118>[AppMgr Trace]: pid=0x5e, deleted.
+[19:27:06.653] <118>[Syscore App] Syscore Event Queue Push : SCE_SYSCORE_EVENT_ON_PROCESS_UNLOADED
+[19:27:06.653] <118>[AppMgr] All processes exited
+[19:27:06.654] <118>[Syscore App] Syscore Event Queue Push : SCE_SYSCORE_EVENT_ON_APP_UNLOADED
+[19:27:06.654] <118>[AppMgr Trace]: AppId=0x6000140c  deleted
+[19:27:06.655] <118>[Syscore App] Kill App : 0xffffffff  => 0
+[19:27:06.655] <118>[Syscore App] blockingKill(0x6000140c, 0) complete
+[19:27:06.655] <118>[AppMgr] checkAppTerminated invalid app.
+[19:27:06.656] <118>[Syscore App] Syscore Event Queue Pop : SCE_SYSCORE_EVENT_ON_PROCESS_UNLOADED
+[19:27:06.657] <118>[Syscore App]  ExpandCpuSetMode : enable
+[19:27:06.657] <118>[Syscore App] Syscore Event Queue Pop : SCE_SYSCORE_EVENT_ON_APP_UNLOADED
+[19:27:06.659] <118>[SceLncService] start unmountAllForShellCoreInternal()
+[19:27:06.660] <118>[SceLncService] end unmountAllForShellCoreInternal()
+[19:27:06.662] <118>[libSceSaveData] wait 0 msec for session killed
+[19:27:06.663] <118>[SceRnpsAppMgr] UnblockAllAppInstall(): BREW00083(appId=0x6000140c)
+[19:27:06.664] <118>[SceLncService] Cleaning /av_contents/content_tmp
+[19:27:06.664] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [ApplicationExitScene : ApplicationExitScene] -> [ContentAreaScene : ContentAreaScene]
+[19:27:06.665] <118>[SceShellUI] I/PSM.UI :      Scene [ContentAreaScene : ContentAreaScene] : Alive
+[19:27:06.665] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:27:06.665] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:27:06.666] <118>[SceLncService] ProcessTerm()
+[19:27:06.666] <118>[sceProcessStarter] ProcessTerm() big/mini app title_id = [BREW00083] root_dir = [/mnt/sandbox/BREW00083_000]
+[19:27:06.667] [PFS] umount[0x00006a611c819c6b] finished 0
+[19:27:06.667] [PFS] umount[0x00006a61464b50e2] finished 0
+[19:27:06.667] <118>[SceLncService] onAppExit() appId={0x6000140c}
+[19:27:06.668] <118>[BGFT] [641] GameStopped(BREW00083, 2) start
+[19:27:06.668] <118>[BGFT] [643] GameStopped(BREW00083, 2) end
+[19:27:06.669] <118>[SceLncService] ProcessTerm() returned
+[19:27:06.669] <118>[SceLncService] convertToSysCoreKillReason: {0x00000000}->{0x00000000}
+[19:27:06.670] <118>Task 0000078b : 0000012102024760(23574 msec) [type=3,subtype=6,slot=00] : ended (state=0,runstate=2,error=0x0)
+[19:27:06.670] <118>[VCS]checkApplicationStatus() [LNC->VCS] App was Killed. appId = 0x6000140c.
+[19:27:06.671] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: ApplicationExitScene : ApplicationExitScene
+[19:27:06.671] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: Noname : StackFrameScene
+[19:27:06.671] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : ApplicationExitScene : ApplicationExitScene
+[19:27:06.671] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : Noname : StackFrameScene
+[19:27:06.673] <118>[SceLncService] launchApp(BREW00083)
+[19:27:06.673] <118>[SceLncService] category={gd} VRMode={0,0}
+[19:27:06.674] <118>[SceLncService] hnm,psnf,pc,tk,ns={0,0,0,0,0} appBootMode={0}
+[19:27:06.674] <118>[SceLncService] appType={SCE_LNC_APP_TYPE_BIG_APP} [] appVer={1.00}
+[19:27:06.675] <118>[SceLncService] Waiting for LoginMgr
+[19:27:06.677] <118>[SceLncService] Num. of logged-in users is 1
+[19:27:06.677] <118>[SceLncService] PrepareProcessLaunchDirCheck()
+[19:27:06.678] <118>[SceLncService] PrepareProcessLaunchDirCheck() returned
+[19:27:06.678] <118>[SceSystemStateMgr] Power Mode Change: FULL_GAME
+[19:27:06.679] <118>[ScePatchChecker] (*) check (title_id='BREW00083', app_version='1.00', check_option=0): status=0, trigger=1 userId=0xffffffff return 0x80412883
+[19:27:06.679] <118>[SceSystemStateMgr] CPU  HLT CP SE CU ACLK DCLK ECLK LCLK SCLK SAMCLK VCLK DispCLK NCLK MemCLK MemP GMC DPM VDD      VDDNB    SOC      
+[19:27:06.680] <118>[SceSystemStateMgr] 1600   0 NA  0 18  800  673  609  800  800    711  711     673 1400   1375   NA  NA   3 058/993  05f/943  00710f81
+[19:27:06.680] <118>[SceLncService] PrepareProcessLaunchDir()
+[19:27:06.680] <118>[ScePatchChecker] check (title_id='BREW00083', app_version='1.00', check_option=0): status=0, dl_status=0, trigger=1 userId=0xffffffff return 0x80412883
+[19:27:06.681] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [ContentAreaScene : ContentAreaScene] -> [AppScreen : ApplicationScreenScene]
+[19:27:06.681] <118>[SceShellUI] I/PSM.UI :      Scene [AppScreen : ApplicationScreenScene] : Alive
+[19:27:06.681] <118>SetDeviceIndexBehavior: mode=MergeAllConnectedDevice, param=null
+[19:27:06.682] <118>[Theme/I] : ActiveUserChanged : From : [BLUE(userId = 1ae3fe3f)]
+[19:27:06.682] <118>[Theme/I] : ActiveUserChanged : To   : [ANONYMOUS(userId = ffffffff)]
+[19:27:06.682] <118>[Theme/I] : Apply [ANONYMOUS] : [Option:101000]: with not preloaded user
+[19:27:06.683] <118>[BGFT] [571] GameStartBoot(BREW00083, 2) start
+[19:27:06.683] <118>[BGFT] [573] GameStartBoot(BREW00083, 2) end
+[19:27:06.684] [PFS] mount [0x00006a611d012201] finished 1 1 1 1 0 1 0
+[19:27:06.684] [PFS] mount [0x00006a611d012b88] finished 1 0 0 1 0 1 0
+[19:27:06.684] <118>[BGFT] [606] GameWillStart(BREW00083, 2) start
+[19:27:06.685] <118>Task 0000078b : 0000012103684735 [type=3,subtype=6,slot=00] : started
+[19:27:06.685] <118>BD Copy : 0x0
+[19:27:06.685] <118>[BGFT] [576] task(0000078b) BREW00083
+[19:27:06.686] <118>[SceShellUI] I/PSM.UI : [NoDraw] : ClearFrameBuffer=False
+[19:27:06.686] <118>[PLAYGO] 0000078b : transfer started (168296448/168296448)
+[19:27:06.687] <118>[PLAYGO] 0000078b : transfer stopped (168296448/168296448)
+[19:27:06.687] <118>[BGFT] [608] GameWillStart(BREW00083, 2) end
+[19:27:06.687] <118>[SceLncService] PrepareProcessLaunchDir() returned
+[19:27:06.688] <118>[SceLncService] /av_contents/content_tmp is in the compatibility mode. (1000051)
+[19:27:06.688] <118>[SceLncService] spawnApp
+[19:27:06.689] <118>[Syscore App] createApp BREW00083
+[19:27:06.707] <118>[Syscore App]  ExpandCpuSetMode : disable
+[19:27:06.712] <118>[Syscore App] processSpawn(pid, 0x6000150c, 0x1150c1c0, appParam, processParam, 1, 1, 1, param, debug, 0)
+[19:27:06.719] <118>[Syscore App] appParam: appType = 0, rootPath = /mnt/sandbox/BREW00083_000, titleId = BREW00083
+[19:27:06.722] <118>[Syscore App] processParam: elfPath = /app0/eboot.bin, fullPath = /mnt/sandbox/pfsmnt/BREW00083-app0-patch0-union/eboot.bin
+[19:27:06.733] <118>[Syscore App] new pid=0x61[Syscore App] attributeExe= 0
+[19:27:06.736] <118>[VCS]checkCpuUsage() [LNC->VCS] ShellUI is Bg. Reduce cpu usage.
+[19:27:06.745] <118>[Syscore App] Ready to exec
+[19:27:06.755] <118>[Syscore App] wait for NOTE_EXIT|NOTE_EXEC
+[19:27:06.757] W:\Build\J02696091\sys\freebsd\sys\kern\kern_exec.c(534) do_execve
+[19:27:06.757] <118>[SceShellCore] Main thread has frozen in sceApplicationSignalShellCoreHeartBeat() for 1 seconds
+[19:27:06.758] [KERNEL] dmem_start_app_process pid: 97, map=0xffff9354583649e0, app_maps_count[0], 0 -> 1
+[19:27:06.760] <118>[SceShellCore] Main thread has frozen in sceApplicationSignalShellCoreHeartBeat() for 2 seconds
+[19:27:06.761] <118>[SceShellCore] Main thread has frozen in sceApplicationSignalShellCoreHeartBeat() for 3 seconds
+[19:27:06.762] <118>[Syscore App] Add event : pid=0x61
+[19:27:06.762] <118>[AppMgr Trace]: New Process, pid=0x61, created.
+[19:27:06.762] <118>[AppMgr Trace]: New App, appId=0x6000150c, created
+[19:27:06.763] <118>[Syscore App]  ExpandCpuSetMode : disable
+[19:27:06.763] mDBG: Process 97 untraced!
+[19:27:06.764] <118>[VCS]checkFocusStatus() [LNC->VCS] Focus Change. appType = 5(BIG_APP). appId = 0x6000150c.
+[19:27:06.764] <118>[SceShellUI] I/PSM.UI : [FirstClear] : ClearFrameBuffer=False
+[19:27:06.765] <97> EXEC /app0/eboot.bin [user], vm#1, dmem#1  <12121895 msec>
+[19:27:06.765]  +++ num clients 2
+[19:27:06.766] <118>**** Base Mode ****
+[19:27:06.766] <118>sync call performance warning tid:0x00018836 kid:0x000001d0 name:ScePartyIpcService method id:0x00210059 time:0000000000058620 micro sec
+[19:27:06.767] <118>[AppDb] openDb()[1063]: [File:Open] openDb() call dbutil::Connection::Open() path[/krutJQjNKH/priv/mms/app.db] flags[0x10000002] result[0x0, 0]
+[19:27:06.767] <118>[AppDb] AppInfoDbInitializeDaemon()[54]: [File:Open] AppInfoDbInitializeDaemon() call DbAccessor::Init() path[/krutJQjNKH/priv/mms/app.db] result[0x0, 0].
+[19:27:06.768] <118>[SL] AppFocusChanged [NPXS20001] -> [BREW00083]
+[19:27:06.769] <118>[AppDb] AppInfoDbTerminateDaemon()[67]: [File:Close] AppInfoDbTerminateDaemon() call DbAccessor::Terminate().
+[19:27:06.773] <118>[AppDb] Terminate()[768]: [File:Close] DbAccessor::Terminate() call dbutil::Connection::Close().
+[19:27:06.780] <118>[SceShellCore] Best effort threads use 2 CPU cores.
+[19:27:06.782] <118>[GoldHEN] <Plugins Loader> Started successfully
+[19:27:06.783] <118>Section [default] is default
+[19:27:06.783] <118>/data/GoldHEN/plugins/gs_resident_plugin.prx=true
+[19:27:06.784] <118>[GoldHEN] <Plugins Loader> Starting /data/GoldHEN/plugins/gs_resident_plugin.prx
+[19:27:06.784] <118>[GoldHEN] <Plugins Loader> Loaded Plugin /data/GoldHEN/plugins/gs_resident_plugin.prx
+[19:27:06.785] <118>[GoldHEN] <Plugins Loader> Plugin Handle 0x0000207e Dlsym 0x00000000
+[19:27:06.785] <118>[GoldHEN] <Plugins Loader> plugin_load Dlsym 0x00000000 @ 0x8008601a0
+[19:27:06.786] <118>[GoldHEN] <Plugins Loader> plugin_unload Dlsym 0x00000000 @ 0x800860680
+[19:27:06.787] <118>[GoldHEN] <Plugins Loader> Starting plugin...
+[19:27:06.787] <118>[GoldHEN] <Plugins Loader> plugin_load returned with 0x00000000
+[19:27:06.788] <118>[GoldHEN] <Plugins Loader> plugin_load exit successful 0x00000000
+[19:27:06.788] <118>[GoldHEN] <Plugins Loader> Loaded 1 plugin(s)
+[19:27:06.789] <118>(../game_patch/source/main.cpp:354) [GoldHEN] <game_patch\Ver.0x00000110> module_start
+[19:27:06.789] <118>(../game_patch/source/main.cpp:355) [GoldHEN] Plugin Author(s): illusion
+[19:27:06.790] <118>(../game_patch/source/main.cpp:356) Commit: caacf01174654235459d48ab9d0b9e00a588b300 Branch: main Build: 188 (Release)
+[19:27:06.790] <118>(../game_patch/source/main.cpp:356) Built: May 27 2023 @ 04:49:25
+[19:27:06.791] <118>(../game_patch/source/main.cpp:356) GoldHEN SDK Ver: 0x00000100
+[19:27:06.791] <118>(../game_patch/source/main.cpp:356) GoldHEN System SDK Ver: 0xffffffff
+[19:27:06.792] <118>(../game_patch/source/main.cpp:324) numModules: 33
+[19:27:06.794] <118>(../game_patch/source/main.cpp:328) ret 0x0
+[19:27:06.795] <118>(../game_patch/source/main.cpp:329) module 0
+[19:27:06.796] <118>(../game_patch/source/main.cpp:330) name: eboot.bin
+[19:27:06.796] <118>(../game_patch/source/main.cpp:331) start: 0x400000
+[19:27:06.797] <118>(../game_patch/source/main.cpp:332) size: 160055296 (0x98a4000)
+[19:27:06.797] <118>(../game_patch/source/main.cpp:365) Module start: 0x400000 0x98a4000
+[19:27:06.798] <118>(../game_patch/source/main.cpp:371) process info
+[19:27:06.798] <118>(../game_patch/source/main.cpp:371) pid: 97
+[19:27:06.799] <118>(../game_patch/source/main.cpp:371) name: eboot.bin
+[19:27:06.799] <118>(../game_patch/source/main.cpp:371) path: /app0/eboot.bin
+[19:27:06.800] <118>(../game_patch/source/main.cpp:371) titleid: BREW00083
+[19:27:06.800] <118>(../game_patch/source/main.cpp:371) contentid: IV0000-BREW00083_00-HELLOWORLD000000
+[19:27:06.800] <118>(../game_patch/source/main.cpp:371) version: 1.00
+[19:27:06.801] <118>(../game_patch/source/main.cpp:371) base_address: 0x400000
+[19:27:06.801] <118>(../game_patch/source/main.cpp:130) file /data/GoldHEN/patches/xml/BREW00083.xml not found
+[19:27:06.801] <118>error: 0x80020002(../aio_fix_505/source/main.c:311) [GoldHEN] <async_io_fix\Ver.0x00000100> module_start
+[19:27:06.802] <118>(../aio_fix_505/source/main.c:312) [GoldHEN] Plugin Author(s): jocover
+[19:27:06.802] <118>(../aio_fix_505/source/main.c:313) Commit: caacf01174654235459d48ab9d0b9e00a588b300 Branch: main Build: 188 (Release)
+[19:27:06.803] <118>(../aio_fix_505/source/main.c:313) Built: May 27 2023 @ 04:49:24
+[19:27:06.803] <118>(../aio_fix_505/source/main.c:313) GoldHEN SDK Ver: 0x00000100
+[19:27:06.804] <118>(../aio_fix_505/source/main.c:313) GoldHEN System SDK Ver: 0xffffffff
+[19:27:06.804] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 15
+[19:27:06.805] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015af0 - HookPtr: 8008a0080 - HookPtrTrampoline: 200368000 - StubPtr: 20036c000 - StubSize: 29)
+[19:27:06.805] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 16
+[19:27:06.805] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015b20 - HookPtr: 8008a0090 - HookPtrTrampoline: 200370000 - StubPtr: 200374000 - StubSize: 30)
+[19:27:06.806] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.806] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015ac0 - HookPtr: 8008a00c0 - HookPtrTrampoline: 200378000 - StubPtr: 20037c000 - StubSize: 28)
+[19:27:06.806] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 16
+[19:27:06.807] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015eb0 - HookPtr: 8008a0120 - HookPtrTrampoline: 200380000 - StubPtr: 200384000 - StubSize: 30)
+[19:27:06.807] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.807] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015f10 - HookPtr: 8008a0150 - HookPtrTrampoline: 200388000 - StubPtr: 20038c000 - StubSize: 28)
+[19:27:06.807] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 16
+[19:27:06.808] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015f70 - HookPtr: 8008a01b0 - HookPtrTrampoline: 200390000 - StubPtr: 200394000 - StubSize: 30)
+[19:27:06.808] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.809] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015f40 - HookPtr: 8008a0200 - HookPtrTrampoline: 200398000 - StubPtr: 20039c000 - StubSize: 28)
+[19:27:06.810] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 15
+[19:27:06.811] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015e20 - HookPtr: 8008a0290 - HookPtrTrampoline: 2003a0000 - StubPtr: 2003a4000 - StubSize: 29)
+[19:27:06.812] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 20
+[19:27:06.812] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015b80 - HookPtr: 8008a0350 - HookPtrTrampoline: 2003a8000 - StubPtr: 2003ac000 - StubSize: 34)
+[19:27:06.812] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.812] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800015fd0 - HookPtr: 8008a04a0 - HookPtrTrampoline: 2003b0000 - StubPtr: 2003b4000 - StubSize: 28)
+[19:27:06.812] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.813] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800016010 - HookPtr: 8008a0620 - HookPtrTrampoline: 2003b8000 - StubPtr: 2003bc000 - StubSize: 28)
+[19:27:06.813] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.813] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800016050 - HookPtr: 8008a07c0 - HookPtrTrampoline: 2003c0000 - StubPtr: 2003c4000 - StubSize: 28)
+[19:27:06.814] <118>[Detour] Detour_DetourFunction64: - InstructionSize: 14
+[19:27:06.814] <118>[Detour] Detour_DetourFunction64: Detour Written Successfully! (FunctionPtr: 800016090 - HookPtr: 8008a0950 - HookPtrTrampoline: 2003c8000 - StubPtr: 2003cc000 - StubSize: 28)
+[19:27:06.814] <118>=== psr stdio capture alive (dup2 1+2 -> /data/psr_stdio.log, unbuffered) ===
+[19:27:06.814] === game run start 1796077446 ===
+[19:27:06.815] ================================================================
+[19:27:06.815] <118>================================================================
+[19:27:06.815]   Pokemon Stadium Recomp - PS4 (Orbis)
+[19:27:06.816] <118>  Pokemon Stadium Recomp - PS4 (Orbis)
+[19:27:06.816] ================================================================
+[19:27:06.816] <118>================================================================
+[19:27:06.817] [PSR] user id: 451149375
+[19:27:06.817] <118>[PSR] user id: 451149375
+[19:27:06.817] <118>[libSceSaveData] api_id: init, titleId=BREW00083, installDir=, compiledSdkVer=0x01000051
+[19:27:06.817] <118>[SceLncUtil] blockAppSuspend: name={SceSaveData}, appId={0x6000150c}, refCount={1}
+[19:27:06.818] <118>[libSceSaveData] mount info : userId=0x1ae3fe3f, titleId=, dirName=PokemonStadiumRecomp, mountMode=0x00000022, blocks=1024, fingerprint=not set
+[19:27:06.818] <118>[libSceSaveData] api_id: 60, userId=0x1ae3fe3f, titleId=, dirName=PokemonStadiumRecomp, mountMode=0x00000022(0x00000022), blocks=1024, fingerprint=not set
+[19:27:06.818] <118>[libSceSaveData] GetResult : ExecResult : 0x809f8022(api_id=60) 0 [60,56,68,71,60,56,68,71,72,2]
+[19:27:06.819] <118>[libSceSaveData] id=60 : 0x809f0008(0x809f8022, 0x01000051)
+[19:27:06.819] <118>[SceLncUtil] unblockAppSuspend: name={SceSaveData}, appId={0x6000150c}, refCount={0}
+[19:27:06.819] <118>[libSceSaveData] id=60 : 0x809f0008(0x809f8022, 0x01000051)
+[19:27:06.820] [PSR] save data mount failed: sceSaveDataMount2 failed: -2137063416 (saves disabled)
+[19:27:06.820] <118>[PSR] save data mount failed: sceSaveDataMount2 failed: -2137063416 (saves disabled)
+[19:27:06.821] [PSR] game registered
+[19:27:06.821] <118>[PSR] game registered
+[19:27:06.821] [PSR] overlays registered
+[19:27:06.821] <118>[PSR] overlays registered
+[19:27:06.823] [PSR] rsp pre-task hooks registered
+[19:27:06.823] <118>[PSR] rsp pre-task hooks registered
+[19:27:06.823] <118>[audio-uaf] voice layout registered: n_syn_var=0x80078584 alloc_list_off=0xC lame_list_off=0x14 em_motion_off=0x84 dc_table_off=0x20 stopped=0x0 max_voices=64
+[19:27:06.824] <118>[audio-uaf-2nd] secondary voice table registered: count@0x800FC7CC array@0x800FC7D0 size=336 max=64 chain_steps=2 silence_off=56 silence_val=0x0
+[19:27:06.824] [PSR] audio voice layouts registered
+[19:27:06.824] <118>[PSR] audio voice layouts registered
+[19:27:06.825] [PSR] FATAL: ROM not found at /app0/baserom.z64
+[19:27:06.826] <118>[PSR] FATAL: ROM not found at /app0/baserom.z64
+[19:27:06.827] <118>[SceShellCore] Libc Heap Status: free 35%, in-use 3960.4 KB, trend +36.2 KB/min, peak 4473.5 KB, when 12110 [sec]
+[19:27:06.828] <118>[SceShellCore] Libc Heap Status: free 35%, in-use 3960.5 KB, trend +26.1 KB/min, peak 4473.5 KB, when 12141 [sec]
+[19:27:06.828] <118>[SceShellCore] Libc Heap Status: free 35%, in-use 3952.6 KB, trend -7.9 KB/min, peak 4473.5 KB, when 12172 [sec]
+[19:27:06.829] <118>#LOGIN MGR# Receive Event : SCE_MBUS_EVENT_DEVICE_STATUS_UPDATED [DeviceId:0x70300]
+[19:27:06.829] <118>#LOGIN MGR# Battery status changed.
+[19:27:06.829] <118>Battery status : 0
+[19:27:06.830] <118>Battery level : 55
+[19:27:06.830] <118>[SceShellCore] Libc Heap Status: free 35%, in-use 3959.9 KB, trend -0.6 KB/min, peak 4473.5 KB, when 12203 [sec]
+[19:27:06.830] <118>[SL][22:29:25:346][Thread 0x00018849][INFO][TRACE][ALWAYS][MAIN STREAM][BEGIN][Heap]sanity OK, free 2170976 (35%), in-use 4054944 (65%), peak 4580864 (74%), when 12223 [sec]
+[19:27:06.831] <118>[SL][22:29:25:827][Thread 0x00018849][INFO][TRACE][ALWAYS][MAIN STREAM][END  ][Heap]sanity OK, free 2170976 (35%), in-use 4054944 (65%), peak 4580864 (74%), when 12223 [sec]
+[19:27:06.831] <118>#LOGIN MGR# Receive Event : SCE_MBUS_EVENT_DEVICE_STATUS_UPDATED [DeviceId:0x70300]
+[19:27:06.831] <118>#LOGIN MGR# Battery status changed.
+[19:27:06.831] <118>Battery status : 0
+[19:27:06.832] <118>Battery level : 65
+[19:27:06.832] <118>[SceSystemStateMgr] No user input for 60 seconds
+[19:27:06.832] <118>[SceShellCore] Libc Heap Status: free 35%, in-use 3951.3 KB, trend -1.3 KB/min, peak 4473.5 KB, when 12234 [sec]
+[19:27:06.833] <118>#LOGIN MGR# Receive Event : SCE_MBUS_EVENT_DEVICE_STATUS_UPDATED [DeviceId:0x70300]
+[19:27:06.833] <118>#LOGIN MGR# Battery status changed.
+[19:27:06.833] <118>Battery status : 0
+[19:27:06.833] <118>Battery level : 55
+[19:27:06.833] <118>#LOGIN MGR# Receive Event : SCE_MBUS_EVENT_DEVICE_STATUS_UPDATED [DeviceId:0x70300]
+[19:27:06.834] <118>#LOGIN MGR# Battery status changed.
+[19:27:06.834] <118>Battery status : 0
+[19:27:06.834] <118>Battery level : 65
+[19:27:06.835] <118>[SceShellCore] Libc Heap Status: free 35%, in-use 3959.9 KB, trend +0.0 KB/min, peak 4473.5 KB, when 12265 [sec]
+[19:27:17.548] <118>[SceShellCore] Libc Heap Status: free 35%, in-use 3951.8 KB, trend +0.5 KB/min, peak 4473.5 KB, when 12296 [sec]
+[19:27:22.392] <118>[SceNetEv] PERIODIC_DOWNLOAD_INTERVAL_SEC={86400} contentId={8}, serviceName={netev}
+[19:27:22.394] <118>[SceNetEv] start DownloadFile, contentId={8}, serviceName={netev}
+[19:27:22.397] <118>[SceNetEv] ifModifiedSince={Tue, 02 Mar 2021 16:11:59 +0000}
+[19:27:48.360] <118>[SceShellCore] Libc Heap Status: free 35%, in-use 3953.6 KB, trend -6.4 KB/min, peak 4473.5 KB, when 12327 [sec]
+=== klog session #1 end 2026-11-30 19:27:51 ===

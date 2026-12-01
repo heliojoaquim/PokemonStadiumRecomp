@@ -1,0 +1,100 @@
+=== game run start 1796079045 ===
+================================================================
+  Pokemon Stadium Recomp - PS4 (Orbis)
+================================================================
+[PSR] user id: 451149375
+[PSR] save data mount failed: sceSaveDataMount2 failed: -2137063416 (saves disabled)
+[PSR] game registered
+[PSR] overlays registered
+[PSR] rsp pre-task hooks registered
+[PSR] audio voice layouts registered
+[PSR] ROM ok
+[PSR] starting recomp::start
+[PSR] start_game fired
+[PSR] on_init: forced gExpansionRAMStart=1 (POOL_END_6MB)
+[PSR] error: Failed to write to the save file. Check your file permissions and whether the save folder has been moved to Dropbox or similar, as this can cause issues.
+[PSR] error: Failed to write to the save file. Check your file permissions and whether the save folder has been moved to Dropbox or similar, as this can cause issues.
+t64frame] rsp=0.02ms fbsetup=0.58ms record=0.32ms submit=0.18ms gpu=7.43ms (avg of 60 frames)
+[pipeline cache] saved 418000 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.79ms record=0.19ms submit=0.13ms gpu=7.59ms (avg of 60 frames)
+[pipeline cache] saved 421288 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.61ms record=0.42ms submit=0.22ms gpu=10.34ms (avg of 60 frames)
+[pipeline cache] saved 428656 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.84ms record=0.49ms submit=0.25ms gpu=7.19ms (avg of 60 frames)
+[pipeline cache] saved 432184 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.50ms record=0.44ms submit=0.22ms gpu=7.22ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.52ms record=0.57ms submit=0.25ms gpu=7.55ms (avg of 60 frames)
+[pipeline cache] saved 442024 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.52ms record=0.59ms submit=0.25ms gpu=5.70ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.63ms record=0.64ms submit=0.23ms gpu=4.24ms (avg of 60 frames)
+[pipeline cache] saved 445792 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.73ms record=0.72ms submit=0.26ms gpu=5.40ms (avg of 60 frames)
+[pipeline cache] saved 445792 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.69ms record=0.82ms submit=0.30ms gpu=6.64ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.56ms record=0.23ms submit=0.12ms gpu=4.80ms (avg of 60 frames)
+[pipeline cache] saved 460524 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.22ms record=0.16ms submit=0.08ms gpu=8.68ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.45ms record=0.16ms submit=0.09ms gpu=7.04ms (avg of 60 frames)
+[pipeline cache] saved 460524 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.71ms record=0.15ms submit=0.12ms gpu=8.41ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.64ms record=0.27ms submit=0.15ms gpu=7.28ms (avg of 60 frames)
+[pipeline cache] saved 460524 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.44ms record=0.47ms submit=0.21ms gpu=4.35ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.45ms record=0.28ms submit=0.10ms gpu=4.19ms (avg of 60 frames)
+[pipeline cache] saved 467468 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.35ms record=0.31ms submit=0.12ms gpu=21.00ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.32ms record=0.28ms submit=0.11ms gpu=7.59ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.40ms record=0.32ms submit=0.12ms gpu=16.59ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.36ms record=0.26ms submit=0.11ms gpu=4.61ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.59ms record=0.61ms submit=0.20ms gpu=11.37ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.70ms record=0.79ms submit=0.26ms gpu=8.51ms (avg of 60 frames)
+[pipeline cache] saved 467468 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.52ms record=0.50ms submit=0.17ms gpu=10.09ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.48ms record=0.45ms submit=0.16ms gpu=7.33ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.49ms record=0.46ms submit=0.17ms gpu=12.92ms (avg of 60 frames)
+[pipeline cache] saved 478356 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.56ms record=0.52ms submit=0.20ms gpu=22.70ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.51ms record=0.53ms submit=0.18ms gpu=7.50ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.46ms record=0.43ms submit=0.16ms gpu=6.69ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.45ms record=0.40ms submit=0.15ms gpu=12.26ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.47ms record=0.46ms submit=0.16ms gpu=5.25ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.45ms record=0.41ms submit=0.15ms gpu=11.98ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.50ms record=0.47ms submit=0.18ms gpu=16.61ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.46ms record=0.44ms submit=0.15ms gpu=13.87ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.45ms record=0.40ms submit=0.16ms gpu=5.97ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.45ms record=0.40ms submit=0.15ms gpu=5.94ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.49ms record=0.48ms submit=0.17ms gpu=6.62ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.49ms record=0.43ms submit=0.17ms gpu=6.05ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.46ms record=0.39ms submit=0.15ms gpu=9.87ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.45ms record=0.38ms submit=0.14ms gpu=8.47ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.53ms record=0.52ms submit=0.19ms gpu=10.17ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.68ms record=0.76ms submit=0.26ms gpu=10.84ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.47ms record=0.43ms submit=0.15ms gpu=9.91ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.48ms record=0.43ms submit=0.16ms gpu=7.68ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.54ms record=0.52ms submit=0.19ms gpu=15.80ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.53ms record=0.49ms submit=0.18ms gpu=19.51ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.51ms record=0.51ms submit=0.18ms gpu=6.80ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.48ms record=0.47ms submit=0.16ms gpu=8.77ms (avg of 60 frames)
+[pipeline cache] saved 483196 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.48ms record=0.41ms submit=0.16ms gpu=12.19ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.46ms record=0.46ms submit=0.16ms gpu=13.16ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.45ms record=0.40ms submit=0.15ms gpu=18.00ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.52ms record=0.48ms submit=0.19ms gpu=22.88ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.48ms record=0.45ms submit=0.16ms gpu=20.98ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.49ms record=0.42ms submit=0.17ms gpu=10.38ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.49ms record=0.45ms submit=0.18ms gpu=14.26ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.56ms record=0.49ms submit=0.19ms gpu=16.57ms (avg of 60 frames)
+[pipeline cache] saved 488316 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.47ms record=0.35ms submit=0.14ms gpu=14.82ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.49ms record=0.45ms submit=0.17ms gpu=16.34ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.45ms record=0.38ms submit=0.15ms gpu=17.76ms (avg of 60 frames)
+[pipeline cache] saved 493044 bytes
+[rt64frame] rsp=0.02ms fbsetup=0.48ms record=0.43ms submit=0.17ms gpu=21.83ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.48ms record=0.36ms submit=0.16ms gpu=11.49ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.45ms record=0.35ms submit=0.15ms gpu=11.63ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.66ms record=0.71ms submit=0.26ms gpu=16.98ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.64ms record=0.66ms submit=0.25ms gpu=22.75ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.62ms record=0.62ms submit=0.24ms gpu=23.64ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.64ms record=0.65ms submit=0.23ms gpu=8.11ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.64ms record=0.64ms submit=0.24ms gpu=7.73ms (avg of 60 frames)
+[rt64frame] rsp=0.02ms fbsetup=0.61ms record=0.58ms submit=0.23ms gpu=12.20ms (avg of 60 frames)

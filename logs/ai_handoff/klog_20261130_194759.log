@@ -1,0 +1,1077 @@
+=== klog session #1 start 2026-11-30 19:47:59 from 192.168.137.10:3232 -> \\wsl.localhost\Ubuntu\home\helio_coelho\stadiumPS4\PokemonStadiumRecomp\logs\klog\klog_20261130_194759.log ===
+=== previous disconnect: none (first session of this listener) ===
+[19:47:59.577] 0898000
+[19:47:59.578] <118>[persload] enter archive=0x80114C30 file_ent=0x80114E10
+[19:47:59.579] <118>[pers] func_80003DC4(rom=0x008B2310..0x008B2780) -> 0x80115030 magic='....BLUE'
+[19:47:59.580] <118>[persload] exit  -> 0x80115030
+[19:47:59.581] <118>[aload] exit  archive=0x80114C30 file_number=29 -> 0x80115030
+[19:47:59.582] <118>[aload] enter archive=0x80114C30 file=29 depth=1 unk_00=0x0002 unk_02=0x0000 num_files=62 unk_04=0x00898000
+[19:47:59.582] <118>[aload] exit  archive=0x80114C30 file_number=29 -> 0x80115030
+[19:47:59.583] <118>[pool-pop] arg=0x5249564C caller=0x8002C528 gs=0x00000028 avail=0x4EA5E0 live(L=0x801154A0 R=0x805FFA90) pop_to(state=0x80114C10 free=0x4EAE80 L=0x80114C00 R=0x805FFA90)
+[19:47:59.583] <118>[pool] ok size=0x1AD50 result=0x80114C10 avail=0x4D00F0 (total alloc'd: 0x35222EC)
+[19:47:59.584] <118>[pers] func_80003DC4(rom=0x00394100..0x003AEE50) -> 0x80114C10 magic='.,.e....'
+[19:47:59.584] <118>[reg-frag] id=0x3B bucket=0x4B link=0x84B00000 runtime=0x80114C10 size=0x19910
+[19:47:59.585] <118>[pool] ok size=0x25850 result=0x805DA240 avail=0x467000 (total alloc'd: 0x3547B60)
+[19:47:59.585] <118>[pool] ok size=0x25850 result=0x805B49E0 avail=0x4417A0 (total alloc'd: 0x356D3B0)
+[19:47:59.586] <118>[pool] ok size=0x25850 result=0x8058F180 avail=0x41BF40 (total alloc'd: 0x3592C00)
+[19:47:59.587] <118>[pool] ok size=0x25850 result=0x80173230 avail=0x3F66E0 (total alloc'd: 0x35B8450)
+[19:47:59.588] <118>[load2] enter rom=0x003BA190..0x003CB130 arg2=1 arg3=1 depth=1
+[19:47:59.588] <118>[pers] func_80003DC4(rom=0x003BA190..0x003BA1B0) -> 0x80198B00 magic='........'
+[19:47:59.589] <118>[pers] func_80003DC4(rom=0x003BA190..0x003BA200) -> 0x80198B00 magic='........'
+[19:47:59.589] <118>[load2] exit  rom=0x003BA190..0x003CB130 arg2=1 arg3=1 -> 0x80198B00
+[19:47:59.590] <118>[aload] enter archive=0x80198B00 file=4 depth=1 unk_00=0x0006 unk_02=0x0000 num_files=6 unk_04=0x003BA190
+[19:47:59.590] <118>[persload] enter archive=0x80198B00 file_ent=0x80198B50
+[19:47:59.591] <118>[pool] ok size=0x146D0 result=0x80198B80 avail=0x3DDE80 (total alloc'd: 0x35D0C48)
+[19:47:59.591] <118>[pers] func_80003DC4(rom=0x003C0E50..0x003C4EA0) -> 0x80198B80 magic='........'
+[19:47:59.591] <118>[persload] exit  -> 0x80198B80
+[19:47:59.592] <118>[aload] exit  archive=0x80198B00 file_number=4 -> 0x80198B80
+[19:47:59.592] <118>[aload] enter archive=0x80198B00 file=2 depth=1 unk_00=0x0006 unk_02=0x0000 num_files=6 unk_04=0x003BA190
+[19:47:59.592] <118>[persload] enter archive=0x80198B00 file_ent=0x80198B30
+[19:47:59.593] <118>[pool] ok size=0x9190 result=0x801AD260 avail=0x3D6BF0 (total alloc'd: 0x35DBF30)
+[19:47:59.593] <118>[pers] func_80003DC4(rom=0x003BAF90..0x003BD0D0) -> 0x801AD260 magic='........'
+[19:47:59.593] <118>[persload] exit  -> 0x801AD260
+[19:47:59.594] <118>[aload] exit  archive=0x80198B00 file_number=2 -> 0x801AD260
+[19:47:59.595] <118>[aload] enter archive=0x80198B00 file=1 depth=1 unk_00=0x0006 unk_02=0x0000 num_files=6 unk_04=0x003BA190
+[19:47:59.595] <118>[persload] enter archive=0x80198B00 file_ent=0x80198B20
+[19:47:59.596] <118>[pers] func_80003DC4(rom=0x003BA880..0x003BAF90) -> 0x801B6400 magic='........'
+[19:47:59.597] <118>[persload] exit  -> 0x801B6400
+[19:47:59.597] <118>[aload] exit  archive=0x80198B00 file_number=1 -> 0x801B6400
+[19:47:59.598] <118>[aload] enter archive=0x80198B00 file=0 depth=1 unk_00=0x0006 unk_02=0x0000 num_files=6 unk_04=0x003BA190
+[19:47:59.598] <118>[persload] enter archive=0x80198B00 file_ent=0x80198B10
+[19:47:59.599] <118>[pool] ok size=0x5B30 result=0x801BD160 avail=0x3CBE10 (total alloc'd: 0x35E9570)
+[19:47:59.599] <118>[pers] func_80003DC4(rom=0x003BA200..0x003BA880) -> 0x801BD160 magic='........'
+[19:47:59.599] <118>[persload] exit  -> 0x801BD160
+[19:47:59.600] <118>[aload] exit  archive=0x80198B00 file_number=0 -> 0x801BD160
+[19:47:59.600] <118>[asset-load] #9 id=1 rom=0x004BD6B0..0x004BE810 arg3=0x0 gs=0x00000028
+[19:47:59.600] <118>[pers] func_80003DC4(rom=0x004BD6B0..0x004BE810) -> 0x801C2CA0 magic='........'
+[19:47:59.601] <118>[segmap-set] #309 id=1 vaddr=0x801C2CA0 size=0x3F20 gs=0x00000028
+[19:47:59.601] <118>[asset-load] #10 id=2 rom=0x006ECE80..0x00701E50 arg3=0x0 gs=0x00000028
+[19:47:59.601] <118>[pool] ok size=0x14FD0 result=0x8057A170 avail=0x3B3590 (total alloc'd: 0x36035F0)
+[19:47:59.601] <118>[pool] ok size=0x23260 result=0x801C6BD0 avail=0x390320 (total alloc'd: 0x3626850)
+[19:47:59.603] <118>[pers] func_80003DC4(rom=0x006ECE80..0x00701E50) -> 0x801C6BD0 magic='........'
+[19:47:59.603] <118>[segmap-set] #310 id=2 vaddr=0x801C6BD0 size=0x23260 gs=0x00000028
+[19:47:59.604] <118>[asset-load] #11 id=3 rom=0x004A21C0..0x004BD6B0 arg3=0x0 gs=0x00000028
+[19:47:59.604] <118>[pool] ok size=0x1B4F0 result=0x80573C50 avail=0x389E00 (total alloc'd: 0x3641D58)
+[19:47:59.605] <118>[pool] ok size=0x4ADD0 result=0x801E9E40 avail=0x33F020 (total alloc'd: 0x368CB28)
+[19:47:59.605] [PSR] error: Failed to write to the save file. Check your file permissions and whether the save folder has been moved to Dropbox or similar, as this can cause issues.
+[19:47:59.605] <118>[PSR] error: Failed to write to the save file. Check your file permissions and whether the save folder has been moved to Dropbox or similar, as this can cause issues.
+[19:47:59.606] <118>[save] cannot open for writing: saves/pokestadium.us.1.0.bin
+[19:47:59.606] <118>Failed to write to the save file. Check your file permissions and whether the save folder has been moved to Dropbox or similar, as this can cause issues.
+[19:47:59.606] [PSR] error: Failed to write to the save file. Check your file permissions and whether the save folder has been moved to Dropbox or similar, as this can cause issues.
+[19:47:59.607] <118>[PSR] error: Failed to write to the save file. Check your file permissions and whether the save folder has been moved to Dropbox or similar, as this can cause issues.
+[19:47:59.607] <118>[pers] func_80003DC4(rom=0x004A21C0..0x004BD6B0) -> 0x801E9E40 magic='1...{.s.'
+[19:47:59.607] <118>[segmap-set] #311 id=3 vaddr=0x801E9E40 size=0x4ADD0 gs=0x00000028
+[19:47:59.608] <118>[load2] enter rom=0x00783760..0x00000000 arg2=1 arg3=0 depth=1
+[19:47:59.608] <118>[pers] func_80003DC4(rom=0x00783760..0x00783780) -> 0x80234C20 magic='........'
+[19:47:59.608] <118>[pers] func_80003DC4(rom=0x00783760..0x00783A50) -> 0x80234C20 magic='........'
+[19:47:59.609] <118>[load2] exit  rom=0x00783760..0x00000000 arg2=1 arg3=0 -> 0x80234C20
+[19:47:59.609] <118>[aload] enter archive=0x80234C20 file=27 depth=1 unk_00=0x0002 unk_02=0x0000 num_files=46 unk_04=0x00783760
+[19:47:59.609] <118>[persload] enter archive=0x80234C20 file_ent=0x80234DE0
+[19:47:59.610] <118>[pers] func_80003DC4(rom=0x007912D0..0x007916B0) -> 0x80234FE0 magic='...@....'
+[19:47:59.610] <118>[persload] exit  -> 0x80234FE0
+[19:47:59.610] <118>[aload] exit  archive=0x80234C20 file_number=27 -> 0x80234FE0
+[19:47:59.611] <118>[load2] enter rom=0x00820000..0x00000000 arg2=1 arg3=1 depth=1
+[19:47:59.611] <118>[pers] func_80003DC4(rom=0x00820000..0x00820020) -> 0x802353D0 magic='........'
+[19:47:59.611] <118>[pers] func_80003DC4(rom=0x00820000..0x00820990) -> 0x802353D0 magic='........'
+[19:47:59.612] <118>[load2] exit  rom=0x00820000..0x00000000 arg2=1 arg3=1 -> 0x802353D0
+[19:47:59.612] <118>[load2] enter rom=0x00898000..0x00000000 arg2=1 arg3=1 depth=1
+[19:47:59.613] <118>[pers] func_80003DC4(rom=0x00898000..0x00898020) -> 0x80235D70 magic='........'
+[19:47:59.613] <118>[pers] func_80003DC4(rom=0x00898000..0x008983F0) -> 0x80235D70 magic='........'
+[19:47:59.614] <118>[load2] exit  rom=0x00898000..0x00000000 arg2=1 arg3=1 -> 0x80235D70
+[19:47:59.614] <118>[load2] enter rom=0x00533B20..0x0056E7D0 arg2=1 arg3=1 depth=1
+[19:47:59.614] <118>[pers] func_80003DC4(rom=0x00533B20..0x00533B40) -> 0x80236170 magic='........'
+[19:47:59.615] <118>[pers] func_80003DC4(rom=0x00533B20..0x00533E90) -> 0x80236170 magic='........'
+[19:47:59.615] <118>[load2] exit  rom=0x00533B20..0x0056E7D0 arg2=1 arg3=1 -> 0x80236170
+[19:47:59.615] <118>[pool] ok size=0x358C70 result=0x802364F0 avail=0x0 (total alloc'd: 0x39E7158)
+[19:47:59.616] <118>[geo-entry] #22 pool=0x802364F0 segptr=0x80124730
+[19:47:59.616] <118>[geo-render] #15 node=0x8023664C arg1(seg)=0x80114FE4 arg2=0x8012E520
+[19:47:59.616] <118>[load2] enter rom=0x00898000..0x00000000 arg2=1 arg3=0 depth=1
+[19:47:59.617] <118>[pers] func_80003DC4(rom=0x00898000..0x00898020) -> 0x80236880 magic='........'
+[19:47:59.617] <118>[pers] func_80003DC4(rom=0x00898000..0x008983F0) -> 0x80236880 magic='........'
+[19:47:59.617] <118>[load2] exit  rom=0x00898000..0x00000000 arg2=1 arg3=0 -> 0x80236880
+[19:47:59.618] <118>[pool-pop] arg=0x5249564C caller=0x8002C380 gs=0x00000028 avail=0x3584F0 live(L=0x80236C70 R=0x8058F170) pop_to(state=0x80236860 free=0x358910 L=0x80236850 R=0x8058F170)
+[19:47:59.618] <118>[pool] ok size=0x6050 result=0x8023CA80 avail=0x34C690 (total alloc'd: 0x39F37C4)
+[19:47:59.618] <118>[pool] ok size=0x6050 result=0x80248B40 avail=0x3405D0 (total alloc'd: 0x39FF864)
+[19:47:59.619] <118>[pool] ok size=0x6050 result=0x80254C00 avail=0x334510 (total alloc'd: 0x3A0B904)
+[19:47:59.619] <118>[pool] ok size=0x6050 result=0x80260CC0 avail=0x328450 (total alloc'd: 0x3A179A4)
+[19:47:59.619] <118>[pool] ok size=0x6050 result=0x8026CD80 avail=0x31C390 (total alloc'd: 0x3A23A44)
+[19:47:59.620] <118>[pool] ok size=0x6050 result=0x80278E40 avail=0x3102D0 (total alloc'd: 0x3A2FAE4)
+[19:47:59.620] <118>[pool] ok size=0x30A260 result=0x80284F00 avail=0x0 (total alloc'd: 0x3D3FD94)
+[19:47:59.620] <118>[geo-entry] #23 pool=0x80284F00 segptr=0x8006F350
+[19:47:59.620] <118>[geo-render] #16 node=0x802850B8 arg1(seg)=0x80019F70 arg2=0x00000000
+[19:47:59.621] <118>[pool] ok size=0x309F30 result=0x80285230 avail=0x0 (total alloc'd: 0x4049CC4)
+[19:47:59.621] <118>[geo-entry] #24 pool=0x80285230 segptr=0x801292D0
+[19:47:59.621] <118>[geo-entry] #25 pool=0x80285230 segptr=0x8012935C
+[19:47:59.622] <118>[geo-entry] #26 pool=0x80285230 segptr=0x80128DF8
+[19:47:59.622] <118>[geo-entry] #27 pool=0x80285230 segptr=0x80128E44
+[19:47:59.622] <118>[geo-entry] #28 pool=0x80285230 segptr=0x80128BD8
+[19:47:59.623] <118>[aload] enter archive=0x80236170 file=1 depth=1 unk_00=0x0006 unk_02=0x0000 num_files=54 unk_04=0x00533B20
+[19:47:59.623] <118>[pers] func_80003DC4(rom=0x00534C80..0x00535B40) -> 0x80285600 magic='.9.9.9.9'
+[19:47:59.623] <118>[aload] exit  archive=0x80236170 file_number=1 -> 0x80285600
+[19:47:59.624] <118>[aload] enter archive=0x80236170 file=1 depth=1 unk_00=0x0006 unk_02=0x0000 num_files=54 unk_04=0x00533B20
+[19:47:59.624] <118>[pers] func_80003DC4(rom=0x00534C80..0x00535B40) -> 0x80287610 magic='.9.9.9.9'
+[19:47:59.624] <118>[aload] exit  archive=0x80236170 file_number=1 -> 0x80287610
+[19:47:59.624] <118>[load2] enter rom=0x00920000..0x00000000 arg2=1 arg3=1 depth=1
+[19:47:59.625] <118>[pers] func_80003DC4(rom=0x00920000..0x00920020) -> 0x80289620 magic='........'
+[19:47:59.625] <118>[pers] func_80003DC4(rom=0x00920000..0x00920D80) -> 0x80289620 magic='........'
+[19:47:59.625] <118>[load2] exit  rom=0x00920000..0x00000000 arg2=1 arg3=1 -> 0x80289620
+[19:47:59.626] <118>[load2] enter rom=0x008CC000..0x00000000 arg2=1 arg3=1 depth=1
+[19:47:59.626] <118>[pers] func_80003DC4(rom=0x008CC000..0x008CC020) -> 0x8028A3B0 magic='........'
+[19:47:59.626] <118>[pers] func_80003DC4(rom=0x008CC000..0x008CC400) -> 0x8028A3B0 magic='........'
+[19:47:59.627] <118>[load2] exit  rom=0x008CC000..0x00000000 arg2=1 arg3=1 -> 0x8028A3B0
+[19:47:59.627] <118>[pool] ok size=0x28000 result=0x80567170 avail=0x2DC9A0 (total alloc'd: 0x4078C94)
+[19:47:59.627] <118>[pers] func_80003DC4(rom=0x002552C0..0x0025A740) -> 0x8028A7C0 magic='.@......'
+[19:47:59.628] <118>[reg-frag] id=0x0 bucket=0x10 link=0x81000000 runtime=0x8028A7C0 size=0x47E0
+[19:47:59.628] <118>[pool] ok size=0x3C000 result=0x8052B0E0 avail=0x29BD20 (total alloc'd: 0x40BA19C)
+[19:47:59.629] <118>[pool] ok size=0x3C000 result=0x804EF0D0 avail=0x25FD10 (total alloc'd: 0x40F619C)
+[19:47:59.630] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.630] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.630] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.631] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.631] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.631] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.632] <118>MESA: warning: radv/orbis: a command buffer binds sets from more descriptor pools than the audit records (5 dropped) - the check below covers a subset
+[19:47:59.632] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.632] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.633] <118>[reg-frag] id=0xEF bucket=0xFF link=0xC6600000 runtime=0x804EF0E0 size=0x36B30
+[19:47:59.633] <118>[frag-unreg] id=239 superseded 0x80270790(size0x2E990): erased 287 stale func_map entries (new base 0x804EF0E0)
+[19:47:59.633] <118>[synth-frag] registered slot 102 (link 0xC6600000) → runtime 0x804EF0E0 size 0x36B30 (section index 179)
+[19:47:59.634] <118>[geo-entry] #29 pool=0x804EF0D0 segptr=0x8050AEE8
+[19:47:59.634] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.634] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.635] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.635] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.635] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.636] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.636] <118>MESA: warning: radv/orbis: a command buffer binds sets from more descriptor pools than the audit records (1 dropped) - the check below covers a subset
+[19:47:59.636] <118>[reg-frag] id=0xEF bucket=0xFF link=0xC4E00000 runtime=0x8052B0F0 size=0x183B0
+[19:47:59.637] <118>[frag-unreg] id=239 superseded 0x804EF0E0(size0x36B30): erased 2 stale func_map entries (new base 0x8052B0F0)
+[19:47:59.637] <118>[synth-frag] registered slot 78 (link 0xC4E00000) → runtime 0x8052B0F0 size 0x183B0 (section index 155)
+[19:47:59.637] <118>[geo-entry] #30 pool=0x8052B0E0 segptr=0x8053716C
+[19:47:59.638] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.638] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.638] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.639] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.639] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.639] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.640] <118>MESA: warning: radv/orbis: a command buffer binds sets from more descriptor pools than the audit records (1 dropped) - the check below covers a subset
+[19:47:59.640] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.640] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.640] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.641] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.641] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.642] <118>[PS4] scePadClose failed: 0x80920003
+[19:47:59.642] <118>[reg-frag] id=0xEF bucket=0xFF link=0xC5100000 runtime=0x804EF0E0 size=0x29CF0
+[19:47:59.642] <118>[reg-frag] EVICTING old section index=179 (ram_addr=0xC6600000 size=0x36B30) from runtime=0x804EF0E0 (installing index=158)
+[19:47:59.642] <118>[frag-unreg] id=239 superseded 0x8052B0F0(size0x183B0): erased 2 stale func_map entries (new base 0x804EF0E0)
+[19:47:59.643] <118>[synth-frag] registered slot 81 (link 0xC5100000) → runtime 0x804EF0E0 size 0x29CF0 (section index 158)
+[19:47:59.643] <118>[geo-entry] #31 pool=0x804EF0D0 segptr=0x804FFEE4
+[19:47:59.643] <118>[recomp] 0x8028A898 is not in a resident static section — B3 not eligible (overlay/fragment gap), skipping JIT
+[19:47:59.644] <118>[recomp] 0x00000000 is not in a resident static section — B3 not eligible (overlay/fragment gap), skipping JIT
+[19:47:59.645] <118>[interp] UNIMPLEMENTED opcode 0x00 (funct 0x01) at PC 0x00000300 (insn 0x00000001)
+[19:47:59.646] <118>[recomp] interpreter could not run 0x00000000 (unimplemented op above) — aborting
+[19:47:59.646] <118>[discovery] lookup-miss 0x00000000 — dumping backtrace, continuing (non-fatal)
+[19:47:59.647] 
+[19:47:59.648] === CRASH: signal=11 (SEGV) fault_addr=0x203fffffe0 code=2 ===
+[19:47:59.648] <118>
+[19:47:59.648] <118>=== CRASH: signal=11 (SEGV) fault_addr=0x203fffffe0 code=2 ===
+[19:47:59.649] <118>=== RING: ultra_trace 1059267 events, tail 1059235..1059267 ===
+[19:47:59.649] <118>=== RING: #1059235 57355ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b8c90 ===
+[19:47:59.650] <118>=== RING: #1059236 57355ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b84c0 ===
+[19:47:59.650] <118>=== RING: #1059237 57355ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b81f0 ===
+[19:47:59.650] <118>=== RING: #1059238 57355ms t4 osVirtualToPhysical_recomp pc=80050944 a0=800b83d0 ===
+[19:47:59.651] <118>=== RING: #1059239 57355ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b81f0 ===
+[19:47:59.651] <118>=== RING: #1059240 57355ms t4 osVirtualToPhysical_recomp pc=80050ab8 a0=800b8e38 ===
+[19:47:59.651] <118>=== RING: #1059241 57355ms t4 osVirtualToPhysical_recomp pc=80050b00 a0=800b8e60 ===
+[19:47:59.652] <118>=== RING: #1059242 57355ms t4 osVirtualToPhysical_recomp pc=80050a70 a0=800b83d0 ===
+[19:47:59.652] <118>=== RING: #1059243 57355ms t4 osVirtualToPhysical_recomp pc=80050e74 a0=800d1800 ===
+[19:47:59.652] <118>=== RING: #1059244 57355ms t4 osVirtualToPhysical_recomp pc=80050ea0 a0=800d1800 ===
+[19:47:59.652] <118>=== RING: #1059245 57355ms t4 osVirtualToPhysical_recomp pc=80050e74 a0=800d4f20 ===
+[19:47:59.652] <118>=== RING: #1059246 57355ms t4 osVirtualToPhysical_recomp pc=80050ea0 a0=800d4f20 ===
+[19:47:59.654] <118>=== RING: #1059247 57355ms t4 osWritebackDCacheAll_recomp pc=80004990 a0=800a8410 ===
+[19:47:59.654] <118>=== RING: #1059248 57355ms t4 osGetTime_recomp pc=80009254 a0=800a7ea0 ===
+[19:47:59.654] <118>=== RING: #1059249 57355ms t4 osRecvMesg_recomp pc=80004d0c a0=800a8640 ===
+[19:47:59.655] <118>=== RING: #1059250 57356ms t7 osWritebackDCache_recomp pc=80003950 a0=804ef0e0 ===
+[19:47:59.655] <118>=== RING: #1059251 57357ms t7 osInvalICache_recomp pc=80001ea4 a0=804ef0e0 ===
+[19:47:59.655] <118>=== RING: #1059252 57357ms t7 osInvalDCache_recomp pc=80001eb0 a0=804ef0e0 ===
+[19:47:59.656] <118>=== RING: #1059253 57358ms t7 osWritebackDCache_recomp pc=80002080 a0=804ef0e0 ===
+[19:47:59.656] <118>=== RING: #1059254 57359ms t0 rsp_run_task_exit pc=00000001 a0=00000002 ===
+[19:47:59.656] <118>=== RING: #1059255 57359ms t0 ~sp_done pc=00000000 a0=800a6cd0 ===
+[19:47:59.656] <118>=== RING: #1059256 57359ms t3 ~osRecvMesg.done pc=80005224 a0=800a6cd0 ===
+[19:47:59.657] <118>=== RING: #1059257 57359ms t3 osGetTime_recomp pc=80009370 a0=800a8030 ===
+[19:47:59.657] <118>=== RING: #1059258 57359ms t3 osSendMesg_recomp pc=80004c04 a0=800a83ac ===
+[19:47:59.657] <118>=== RING: #1059259 57359ms t3 ~osSendMesg.done pc=80004c04 a0=800a83ac ===
+[19:47:59.658] <118>=== RING: #1059260 57359ms t3 osRecvMesg_recomp pc=80005224 a0=800a6cd0 ===
+[19:47:59.658] <118>=== RING: #1059261 57370ms t0 ~vi_retrace pc=00000000 a0=800a6cd0 ===
+[19:47:59.658] <118>=== RING: #1059262 57386ms t0 ~vi_retrace pc=00000000 a0=800a6cd0 ===
+[19:47:59.659] <118>=== RING: #1059263 57397ms t0 ~dp_done pc=00000000 a0=800a6cd0 ===
+[19:47:59.659] <118>=== RING: #1059264 57403ms t0 ~vi_retrace pc=00000000 a0=800a6cd0 ===
+[19:47:59.659] <118>=== RING: #1059265 57419ms t0 ~vi_retrace pc=00000000 a0=800a6cd0 ===
+[19:47:59.660] <118>=== RING: #1059266 57437ms t0 ~vi_retrace pc=00000000 a0=800a6cd0 ===
+[19:47:59.660] <118>=== CRASH: anchor=0x40b570 rip=00000000071dd3d9 rsp=00000007e8efb540 (mcontext at ctx[8]) ===
+[19:47:59.661] <118>=== CRASH: stk[000]=000000000000004b ===
+[19:47:59.662] <118>=== CRASH: stk[001]=0000000000000000 ===
+[19:47:59.662] <118>=== CRASH: stk[002]=0000000203d60880 ===
+[19:47:59.663] <118>=== CRASH: stk[003]=0000002000000000 ===
+[19:47:59.663] <118>=== CRASH: stk[004]=0000000000000000 ===
+[19:47:59.663] <118>=== CRASH: stk[005]=00000007e8efbb48 ===
+[19:47:59.664] <118>=== CRASH: stk[006]=00000007e8efb7c0 ===
+[19:47:59.664] <118>=== CRASH: stk[007]=00000000071dc4ac ===
+[19:47:59.665] <118>=== CRASH: stk[008]=00000007e8efb710 ===
+[19:47:59.665] <118>=== CRASH: stk[009]=0000000000000000 ===
+[19:47:59.666] <118>=== CRASH: stk[010]=0000000000000000 ===
+[19:47:59.666] <118>=== CRASH: stk[011]=0000000000000000 ===
+[19:47:59.667] <118>=== CRASH: stk[012]=0000000000000000 ===
+[19:47:59.667] <118>=== CRASH: stk[013]=0000000000000000 ===
+[19:47:59.668] <118>=== CRASH: stk[014]=0000000000000000 ===
+[19:47:59.668] <118>=== CRASH: stk[015]=0000000000000000 ===
+[19:47:59.668] <118>=== CRASH: stk[016]=0000000000000000 ===
+[19:47:59.669] <118>=== CRASH: stk[017]=0000000000000000 ===
+[19:47:59.669] <118>=== CRASH: stk[018]=0000000000000000 ===
+[19:47:59.669] <118>=== CRASH: stk[019]=0000000000000000 ===
+[19:47:59.670] <118>=== CRASH: stk[020]=0000000000000000 ===
+[19:47:59.670] <118>=== CRASH: stk[021]=0000000000000000 ===
+[19:47:59.670] <118>=== CRASH: stk[022]=0000000000000000 ===
+[19:47:59.671] <118>=== CRASH: stk[023]=0000000000000000 ===
+[19:47:59.671] <118>=== CRASH: stk[024]=0000000000000000 ===
+[19:47:59.671] <118>=== CRASH: stk[025]=0000000000000000 ===
+[19:47:59.671] <118>=== CRASH: stk[026]=0000000000000000 ===
+[19:47:59.672] <118>=== CRASH: stk[027]=0000000000000000 ===
+[19:47:59.672] <118>=== CRASH: stk[028]=0000000000000000 ===
+[19:47:59.672] <118>=== CRASH: stk[029]=0000000000000000 ===
+[19:47:59.673] <118>=== CRASH: stk[030]=0000000000000000 ===
+[19:47:59.673] <118>=== CRASH: stk[031]=0000000000000000 ===
+[19:47:59.673] <118>=== CRASH: stk[032]=0000000000000000 ===
+[19:47:59.673] <118>=== CRASH: stk[033]=0000000000000000 ===
+[19:47:59.674] <118>=== CRASH: stk[034]=0000000000000000 ===
+[19:47:59.674] <118>=== CRASH: stk[035]=000000000767b75f ===
+[19:47:59.674] <118>=== CRASH: stk[036]=0000000000000013 ===
+[19:47:59.675] <118>=== CRASH: stk[037]=0000000203d60880 ===
+[19:47:59.675] <118>=== CRASH: stk[038]=000000000b791480 ===
+[19:47:59.675] <118>=== CRASH: stk[039]=0000002000000000 ===
+[19:47:59.676] <118>=== CRASH: stk[040]=0000000203d60880 ===
+[19:47:59.676] <118>=== CRASH: stk[041]=ffffffff804ef0e0 ===
+[19:47:59.676] <118>=== CRASH: stk[042]=ffffffff8006f2b0 ===
+[19:47:59.677] <118>=== CRASH: stk[043]=ffffffff800abe00 ===
+[19:47:59.677] <118>=== CRASH: stk[044]=ffffffff80514d08 ===
+[19:47:59.677] <118>=== CRASH: stk[045]=ffffffff80518db0 ===
+[19:47:59.678] <118>=== CRASH: stk[046]=000000003f333300 ===
+[19:47:59.678] <118>=== CRASH: stk[047]=ffffffff804ff6c4 ===
+[19:47:59.679] <118>=== CRASH: stk[048]=ffffffff80018c08 ===
+[19:47:59.679] <118>=== CRASH: stk[049]=000000003f333300 ===
+[19:47:59.680] <118>=== CRASH: stk[050]=ffffffff80000000 ===
+[19:47:59.680] <118>=== CRASH: stk[051]=ffffffff800a5870 ===
+[19:47:59.681] <118>=== CRASH: stk[052]=ffffffff80519830 ===
+[19:47:59.681] <118>=== CRASH: stk[053]=0000000000000000 ===
+[19:47:59.681] <118>=== CRASH: stk[054]=ffffffff800a5870 ===
+[19:47:59.682] <118>=== CRASH: stk[055]=00000000000000a6 ===
+[19:47:59.682] <118>=== CRASH: stk[056]=ffffffff8028a898 ===
+[19:47:59.682] <118>=== CRASH: stk[057]=ffffffff800000a6 ===
+[19:47:59.683] <118>=== CRASH: stk[058]=ffffffff80518db0 ===
+[19:47:59.683] <118>=== CRASH: stk[059]=0000000000000000 ===
+[19:47:59.683] <118>=== CRASH: stk[060]=0000002000000000 ===
+[19:47:59.684] <118>=== CRASH: stk[061]=0000000203d60880 ===
+[19:47:59.684] <118>=== CRASH: stk[062]=0000000000000000 ===
+[19:47:59.684] <118>=== CRASH: stk[063]=000000000772b075 ===
+[19:47:59.684] <118>=== CRASH: stk[064]=00000000000053cc ===
+[19:47:59.685] <118>=== CRASH: stk[065]=00000000800ac780 ===
+[19:47:59.685] <118>=== CRASH: stk[066]=0000000000000000 ===
+[19:47:59.685] <118>=== CRASH: stk[067]=00000000000053c8 ===
+[19:47:59.686] <118>=== CRASH: stk[068]=000000000c001260 ===
+[19:47:59.686] <118>=== CRASH: stk[069]=00000000afa70018 ===
+[19:47:59.686] <118>=== CRASH: stk[070]=000000000c001260 ===
+[19:47:59.687] <118>=== CRASH: stk[071]=00000000800ac784 ===
+[19:47:59.687] <118>=== CRASH: stk[072]=00000000afa70018 ===
+[19:47:59.687] <118>=== CRASH: stk[073]=000000002ca10010 ===
+[19:47:59.688] <118>=== CRASH: stk[074]=0000000000000000 ===
+[19:47:59.688] <118>=== CRASH: stk[075]=000000000a03a840 ===
+[19:47:59.688] <118>=== CRASH: stk[076]=000000000b791480 ===
+[19:47:59.689] <118>=== CRASH: stk[077]=0000002000000000 ===
+[19:47:59.689] <118>=== CRASH: stk[078]=0000000203d60880 ===
+[19:47:59.689] <118>=== CRASH: stk[079]=00000007e8efbb48 ===
+[19:47:59.689] <118>=== CRASH: stk[080]=00000007e8efb970 ===
+[19:47:59.690] <118>=== CRASH: stk[081]=00000000071d643a ===
+[19:47:59.690] <118>=== CRASH: stk[082]=0000000200000000 ===
+[19:47:59.690] <118>=== CRASH: stk[083]=0000000200000000 ===
+[19:47:59.691] <118>=== CRASH: stk[084]=0000000200000000 ===
+[19:47:59.691] <118>=== CRASH: stk[085]=0000000200000000 ===
+[19:47:59.691] <118>=== CRASH: stk[086]=0000000700000000 ===
+[19:47:59.692] <118>=== CRASH: stk[087]=000000000768b5e0 ===
+[19:47:59.692] <118>=== CRASH: stk[088]=0000003000000010 ===
+[19:47:59.692] <118>=== CRASH: stk[089]=00000007e8efb8e0 ===
+[19:47:59.693] <118>=== CRASH: stk[090]=00000007e8efb820 ===
+[19:47:59.693] <118>=== CRASH: stk[091]=0000000000000000 ===
+[19:47:59.693] <118>=== CRASH: stk[092]=0000000202e584e0 ===
+[19:47:59.693] <118>=== CRASH: stk[093]=0000000202e584e0 ===
+[19:47:59.694] <118>=== CRASH: stk[094]=0000000000000000 ===
+[19:47:59.694] <118>=== CRASH: stk[095]=0000000000000000 ===
+[19:47:59.695] <118>=== CRASH: stk[096]=0000000000000005 ===
+[19:47:59.695] <118>=== CRASH: stk[097]=000000080003270a ===
+[19:47:59.696] <118>=== CRASH: stk[098]=000000000b791480 ===
+[19:47:59.696] <118>=== CRASH: stk[099]=732065646f632001 ===
+[19:47:59.697] <118>=== CRASH: stk[100]=63206e6f69746365 ===
+[19:47:59.697] <118>=== CRASH: stk[101]=20736e6961746e6f ===
+[19:47:59.698] <118>=== CRASH: stk[102]=0000000203007469 ===
+[19:47:59.698] <118>=== CRASH: stk[103]=0000000203d607e8 ===
+[19:47:59.698] <118>=== CRASH: stk[104]=00000007e8efb8a0 ===
+[19:47:59.698] <118>=== CRASH: stk[105]=00000000076cbb75 ===
+[19:47:59.700] <118>=== CRASH: stk[106]=00000007e8efb8b0 ===
+[19:47:59.700] <118>=== CRASH: stk[107]=000000000b791480 ===
+[19:47:59.700] <118>=== CRASH: stk[108]=00000007e8efb8d0 ===
+[19:47:59.701] <118>=== CRASH: stk[109]=000000000772b075 ===
+[19:47:59.701] <118>=== CRASH: stk[110]=00000007e8efb8d0 ===
+[19:47:59.701] <118>=== CRASH: stk[111]=000000000772aff5 ===
+[19:47:59.702] <118>=== CRASH: stk[112]=0000000000000000 ===
+[19:47:59.702] <118>=== CRASH: stk[113]=000000000b791480 ===
+[19:47:59.702] <118>=== CRASH: stk[114]=00000007e8efb8f0 ===
+[19:47:59.703] <118>=== CRASH: stk[115]=000000000772bc08 ===
+[19:47:59.703] <118>=== CRASH: stk[116]=000000000b791480 ===
+[19:47:59.703] <118>=== CRASH: stk[117]=00000007e8efb910 ===
+[19:47:59.703] <118>=== CRASH: stk[118]=000000000b791480 ===
+[19:47:59.703] <118>=== CRASH: stk[119]=000000000772c901 ===
+[19:47:59.704] <118>=== CRASH: stk[120]=000000000b791480 ===
+[19:47:59.704] <118>=== CRASH: stk[121]=0000000000000000 ===
+[19:47:59.704] <118>=== CRASH: stk[122]=0000000880e6ce74 ===
+[19:47:59.705] <118>=== CRASH: stk[123]=0000000000000000 ===
+[19:47:59.705] <118>=== CRASH: stk[124]=00000007e8efbb48 ===
+[19:47:59.705] <118>=== CRASH: stk[125]=0000000880e6fb20 ===
+[19:47:59.706] <118>=== CRASH: stk[126]=0000000000000000 ===
+[19:47:59.706] <118>=== CRASH: stk[127]=000000000a03a840 ===
+[19:47:59.706] <118>=== CRASH: stk[128]=0000000000000001 ===
+[19:47:59.706] <118>=== CRASH: stk[129]=00000007e8efbb48 ===
+[19:47:59.707] <118>=== CRASH: stk[130]=0000000880e6d0f0 ===
+[19:47:59.707] <118>=== CRASH: stk[131]=00000000071d49e0 ===
+[19:47:59.707] <118>=== CRASH: stk[132]=0000000000000003 ===
+[19:47:59.708] <118>=== CRASH: stk[133]=0000000000000000 ===
+[19:47:59.708] <118>=== CRASH: stk[134]=00000007e8efb9c0 ===
+[19:47:59.708] <118>=== CRASH: stk[135]=00000000071fd596 ===
+[19:47:59.709] <118>=== CRASH: stk[136]=8028a89800000000 ===
+[19:47:59.709] <118>=== CRASH: stk[137]=0000002000000000 ===
+[19:47:59.709] <118>=== CRASH: stk[138]=0000000880e6d0e4 ===
+[19:47:59.710] <118>=== CRASH: stk[139]=00000007e8efbb48 ===
+[19:47:59.710] <118>=== CRASH: stk[140]=ffffffff800ac6b8 ===
+[19:47:59.710] <118>=== CRASH: stk[141]=0000000080018bb4 ===
+[19:47:59.711] <118>=== CRASH: stk[142]=0000002000000000 ===
+[19:47:59.712] <118>=== CRASH: stk[143]=0000000080017b9c ===
+[19:47:59.713] <118>=== CRASH: stk[144]=00000007e8efb9f0 ===
+[19:47:59.713] <118>=== CRASH: stk[145]=000000000448c2dd ===
+[19:47:59.714] <118>=== CRASH: stk[146]=00000007e8efbb48 ===
+[19:47:59.714] <118>=== CRASH: stk[147]=0000002000000000 ===
+[19:47:59.715] <118>=== CRASH: stk[148]=0000000080018c08 ===
+[19:47:59.716] <118>=== CRASH: stk[149]=ffffffff800ac6d0 ===
+[19:47:59.716] <118>=== CRASH: stk[150]=00000007e8efba20 ===
+[19:47:59.716] <118>=== CRASH: stk[151]=0000000002c4d7e7 ===
+[19:47:59.717] <118>=== CRASH: stk[152]=00000007e8efbb48 ===
+[19:47:59.717] <118>=== CRASH: stk[153]=ffffffff800ac6e8 ===
+[19:47:59.717] <118>=== CRASH: stk[154]=0000002000000000 ===
+[19:47:59.718] <118>=== CRASH: stk[155]=000000008001939c ===
+[19:47:59.718] <118>=== CRASH: stk[156]=00000007e8efba60 ===
+[19:47:59.718] <118>=== CRASH: stk[157]=00000000067ed3e7 ===
+[19:47:59.719] <118>=== CRASH: stk[158]=ffffffff804ffee4 ===
+[19:47:59.719] <118>=== CRASH: stk[159]=00000007e8efbb48 ===
+[19:47:59.720] <118>=== CRASH: stk[160]=00000000800194e4 ===
+[19:47:59.720] <118>=== CRASH: stk[161]=0000000080019368 ===
+[19:47:59.720] <118>=== CRASH: stk[162]=0000002000000000 ===
+[19:47:59.721] <118>=== CRASH: stk[163]=ffffffff800ac710 ===
+[19:47:59.721] <118>=== CRASH: stk[164]=00000007e8efbaa0 ===
+[19:47:59.721] <118>=== CRASH: stk[165]=00000000070df1f3 ===
+[19:47:59.721] <118>=== CRASH: stk[166]=0000000000000000 ===
+[19:47:59.722] <118>=== CRASH: stk[167]=00000007e8efbb48 ===
+[19:47:59.722] <118>=== CRASH: stk[168]=0000000080019674 ===
+[19:47:59.722] <118>=== CRASH: stk[169]=00000000800194e4 ===
+[19:47:59.723] <118>=== CRASH: stk[170]=0000002000000000 ===
+[19:47:59.723] <118>=== CRASH: stk[171]=ffffffff800ac748 ===
+[19:47:59.723] <118>=== CRASH: stk[172]=00000007e8efbae0 ===
+[19:47:59.724] <118>=== CRASH: stk[173]=00000000026aaa3d ===
+[19:47:59.725] <118>=== CRASH: stk[174]=00000000800194e4 ===
+[19:47:59.725] <118>=== CRASH: stk[175]=00000007e8efbb48 ===
+[19:47:59.725] <118>=== CRASH: stk[176]=0000000000000000 ===
+[19:47:59.726] <118>=== CRASH: stk[177]=ffffffff800ac778 ===
+[19:47:59.726] <118>=== CRASH: stk[178]=ffffffff800ac778 ===
+[19:47:59.726] <118>=== CRASH: stk[179]=00000020000ac7ac ===
+[19:47:59.726] <118>=== CRASH: stk[180]=00000007e8efbb30 ===
+[19:47:59.727] <118>=== CRASH: stk[181]=0000000004f1d215 ===
+[19:47:59.727] <118>=== CRASH: stk[182]=0000000080019674 ===
+[19:47:59.727] <118>=== CRASH: stk[183]=0000000080019684 ===
+[19:47:59.728] <118>=== CRASH: stk[184]=0000002000000000 ===
+[19:47:59.729] <118>=== CRASH: stk[185]=0000002000000000 ===
+[19:47:59.730] <118>=== CRASH: stk[186]=ffffffff800ac7b0 ===
+[19:47:59.731] <118>=== CRASH: stk[187]=00000002004117c0 ===
+[19:47:59.731] <118>=== CRASH: stk[188]=0000000000000000 ===
+[19:47:59.731] <118>=== CRASH: stk[189]=ffffffff80019600 ===
+[19:47:59.732] <118>=== CRASH: stk[190]=00000007e8efbe60 ===
+[19:47:59.732] <118>=== CRASH: stk[191]=00000000071fd75e ===
+[19:47:59.733] <118>=== CRASH: stk[192]=00000007e8efbb70 ===
+[19:47:59.733] <118>=== CRASH: stk[193]=0000000000000000 ===
+[19:47:59.733] <118>=== CRASH: stk[194]=ffffffff800b0000 ===
+[19:47:59.734] <118>=== CRASH: stk[195]=ffffffff80518db0 ===
+[19:47:59.734] <118>=== CRASH: stk[196]=0000000000000000 ===
+[19:47:59.734] <118>=== CRASH: stk[197]=ffffffff800000a6 ===
+[19:47:59.735] <118>=== CRASH: stk[198]=00000000000000a6 ===
+[19:47:59.735] <118>=== CRASH: stk[199]=ffffffff800a5870 ===
+[19:47:59.735] <118>=== CRASH: stk[200]=ffffffff8028a898 ===
+[19:47:59.736] <118>=== CRASH: stk[201]=0000000000000000 ===
+[19:47:59.736] <118>=== CRASH: stk[202]=ffffffff800a5870 ===
+[19:47:59.736] <118>=== CRASH: stk[203]=ffffffff80000000 ===
+[19:47:59.737] <118>=== CRASH: stk[204]=ffffffff80519830 ===
+[19:47:59.737] <118>=== CRASH: stk[205]=000000003f333300 ===
+[19:47:59.737] <118>=== CRASH: stk[206]=ffffffff804ff6c4 ===
+[19:47:59.738] <118>=== CRASH: stk[207]=000000003f333300 ===
+[19:47:59.738] <118>=== CRASH: stk[208]=ffffffff80018c08 ===
+[19:47:59.738] <118>=== CRASH: stk[209]=ffffffff80518db0 ===
+[19:47:59.739] <118>=== CRASH: stk[210]=ffffffff800abe00 ===
+[19:47:59.739] <118>=== CRASH: stk[211]=ffffffff8006f2b0 ===
+[19:47:59.739] <118>=== CRASH: stk[212]=ffffffff80514d08 ===
+[19:47:59.740] <118>=== CRASH: stk[213]=ffffffff804ef0e0 ===
+[19:47:59.740] <118>=== CRASH: stk[214]=ffffffff804ef0d0 ===
+[19:47:59.740] <118>=== CRASH: stk[215]=000000000000000e ===
+[19:47:59.741] <118>=== CRASH: stk[216]=ffffffff800ac750 ===
+[19:47:59.741] <118>=== CRASH: stk[217]=ffffffff80518dbc ===
+[19:47:59.741] <118>=== CRASH: stk[218]=ffffffff80000000 ===
+[19:47:59.742] <118>=== CRASH: stk[219]=0000000000000000 ===
+[19:47:59.742] <118>=== CRASH: stk[220]=0000000000000000 ===
+[19:47:59.742] <118>=== CRASH: stk[221]=0000000000000000 ===
+[19:47:59.743] <118>=== CRASH: stk[222]=ffffffff800ac6f8 ===
+[19:47:59.743] <118>=== CRASH: stk[223]=0000000000000000 ===
+[19:47:59.743] <118>=== CRASH: stk[224]=0000000000000000 ===
+[19:47:59.743] <118>=== CRASH: stk[225]=0000000047800000 ===
+[19:47:59.744] <118>=== CRASH: stk[226]=0000000000000000 ===
+[19:47:59.744] <118>=== CRASH: stk[227]=0000000000000000 ===
+[19:47:59.745] <118>=== CRASH: stk[228]=0000000000000000 ===
+[19:47:59.746] <118>=== CRASH: stk[229]=000000003f333300 ===
+[19:47:59.746] <118>=== CRASH: stk[230]=0000000000000000 ===
+[19:47:59.747] <118>=== CRASH: stk[231]=000000000000b333 ===
+[19:47:59.747] <118>=== CRASH: stk[232]=0000000000000000 ===
+[19:47:59.748] <118>=== CRASH: stk[233]=000000003f333300 ===
+[19:47:59.748] <118>=== CRASH: stk[234]=0000000000000000 ===
+[19:47:59.749] <118>=== CRASH: stk[235]=0000000047333300 ===
+[19:47:59.749] <118>=== CRASH: stk[236]=0000000000000000 ===
+[19:47:59.749] <118>=== CRASH: stk[237]=0000000000000000 ===
+[19:47:59.749] <118>=== CRASH: stk[238]=0000000000000000 ===
+[19:47:59.750] <118>=== CRASH: stk[239]=0000000000000000 ===
+[19:47:59.750] <118>=== CRASH: stk[240]=0000000000000000 ===
+[19:47:59.750] <118>=== CRASH: stk[241]=000000000000b333 ===
+[19:47:59.750] <118>=== CRASH: stk[242]=0000000000000000 ===
+[19:47:59.751] <118>=== CRASH: stk[243]=0000000047333300 ===
+[19:47:59.751] <118>=== CRASH: stk[244]=0000000000000000 ===
+[19:47:59.751] <118>=== CRASH: stk[245]=0000000000000000 ===
+[19:47:59.752] <118>=== CRASH: stk[246]=0000000000000000 ===
+[19:47:59.752] <118>=== CRASH: stk[247]=0000000000000000 ===
+[19:47:59.752] <118>=== CRASH: stk[248]=0000000000000000 ===
+[19:47:59.752] <118>=== CRASH: stk[249]=0000000000000000 ===
+[19:47:59.753] <118>=== CRASH: stk[250]=0000000000000000 ===
+[19:47:59.753] <118>=== CRASH: stk[251]=0000000000000000 ===
+[19:47:59.753] <118>=== CRASH: stk[252]=0000000000000000 ===
+[19:47:59.754] <118>=== CRASH: stk[253]=0000000000000000 ===
+[19:47:59.754] <118>=== CRASH: stk[254]=0000000000000000 ===
+[19:47:59.754] <118>=== CRASH: stk[255]=0000000000000000 ===
+[19:47:59.755] <118>=== CRASH: stack dumped (256 words from rsp) ===
+[19:47:59.755] #
+[19:47:59.755] # A user thread receives a fatal signal
+[19:47:59.755] #
+[19:47:59.756] # signal: 12 (SIGSYS)
+[19:47:59.756] # thread ID: 101861
+[19:47:59.756] # thread name: Game
+[19:47:59.756] # proc ID: 103
+[19:47:59.757] # proc name: eboot.bin
+[19:47:59.757] #
+[19:47:59.758] # registers:
+[19:47:59.758] # rax: 0000000000000000  rbx: 00000007e8efa7e1
+[19:47:59.758] # rcx: 0000000000000000  rdx: 0000000000000000
+[19:47:59.759] # rsi: 00000007e8efa590  rdi: 000000000000008b
+[19:47:59.759] # rbp: 00000007e8efa950  rsp: 00000007e8efa688
+[19:47:59.759] # r8 : 0000000000000000  r9 : 0000000000000000
+[19:47:59.760] # r10: 000000000515ca11  r11: 0000000000000246
+[19:47:59.760] # r12: 0000000000000100  r13: 0000000000000000
+[19:47:59.760] # r14: 0000000000000000  r15: 000000000000008b
+[19:47:59.760] # rip: 00000008000028bc  eflags: 00000207
+[19:47:59.761] # BrF: 000000000775a5f0  BrT: 00000008000028b0
+[19:47:59.761] #
+[19:47:59.762] # backtrace:
+[19:47:59.762] copyin: Game has nonsleeping lock
+[19:47:59.763] # 000000080000ca83
+[19:47:59.764] # 000000080000c53d
+[19:47:59.764] # 00000007eeffc003
+[19:47:59.764] # 00000000071dc4ac
+[19:47:59.765] # 00000000071d643a
+[19:47:59.765] # 00000000071fd596
+[19:47:59.765] # 000000000448c2dd
+[19:47:59.766] # 0000000002c4d7e7
+[19:47:59.766] # 00000000067ed3e7
+[19:47:59.766] # 00000000070df1f3
+[19:47:59.767] # 00000000026aaa3d
+[19:47:59.767] # 0000000004f1d215
+[19:47:59.767] # 00000000071fd75e
+[19:47:59.767] # 0000000007250ecd
+[19:47:59.768] # 000000000725176c
+[19:47:59.768] # 000000000040cae4
+[19:47:59.768] # 0000000000409844
+[19:47:59.769] # 00000008000074d3
+[19:47:59.769] # 0000000000000000
+[19:47:59.769] #
+[19:47:59.770] # dynamic libraries:
+[19:47:59.770] # /app0/eboot.bin
+[19:47:59.770] #  text: 0000000000400000:0000000009ca4000 r-x
+[19:47:59.771] #  data: 0000000009d34000:000000000bf58000 rw-
+[19:47:59.771] #  fingerprint: 4f50454e4f524249532d484f4d45425245570000
+[19:47:59.771] # /poCjKRNeNg/common/lib/libkernel.sprx
+[19:47:59.772] #  text: 0000000800000000:0000000800054000 r-x
+[19:47:59.772] #  data: 0000000800058000:0000000800090000 rw-
+[19:47:59.772] #  fingerprint: c3c745fe643d7b3db0e667553a9dc18b00000000
+[19:47:59.772] # /poCjKRNeNg/common/lib/libSceLibcInternal.sprx
+[19:47:59.773] #  text: 0000000800090000:00000008001c4000 r-x
+[19:47:59.773] #  data: 00000008001cc000:00000008001e8000 rw-
+[19:47:59.774] #  fingerprint: a5235318ed80c45aec2150602fa4b34f00000000
+[19:47:59.774] # /poCjKRNeNg/common/lib/libSceSysmodule.sprx
+[19:47:59.774] #  text: 00000008001e8000:00000008001f4000 r-x
+[19:47:59.775] #  data: 00000008001f8000:0000000800204000 rw-
+[19:47:59.775] #  fingerprint: ad7a227ae9aead859dfc18ba13eb1b0000000000
+[19:47:59.776] # /poCjKRNeNg/common/lib/libSceDiscMap.sprx
+[19:47:59.776] #  text: 0000000800288000:000000080028c000 r-x
+[19:47:59.776] #  data: 0000000800290000:0000000800294000 rw-
+[19:47:59.776] #  fingerprint: 36fe0bbc7a466b017186b638c7587a2900000000
+[19:47:59.777] # /app0/sce_module/libSceFios2.prx
+[19:47:59.777] #  text: 0000000800294000:0000000800298000 r-x
+[19:47:59.777] #  data: 00000008002a0000:00000008002a4000 rw-
+[19:47:59.778] #  fingerprint: 4f50454e4f524249532d484f4d45425245570000
+[19:47:59.778] # /app0/sce_module/libc.prx
+[19:47:59.779] #  text: 00000008002a4000:00000008002a8000 r-x
+[19:47:59.779] #  data: 00000008002b0000:00000008002b4000 rw-
+[19:47:59.780] #  fingerprint: 4f50454e4f524249532d484f4d45425245570000
+[19:47:59.780] # /poCjKRNeNg/common/lib/libSceNet.sprx
+[19:47:59.781] #  text: 00000008002b4000:00000008002ec000 r-x
+[19:47:59.781] #  data: 00000008002f0000:0000000800404000 rw-
+[19:47:59.782] #  fingerprint: d29154631c3f6da9a436e9d2bc81c24400000000
+[19:47:59.782] # /poCjKRNeNg/common/lib/libSceIpmi.sprx
+[19:47:59.782] #  text: 0000000800404000:0000000800410000 r-x
+[19:47:59.783] #  data: 0000000800414000:0000000800428000 rw-
+[19:47:59.783] #  fingerprint: aae5ff852598eddafe0e23f6b97b28a100000000
+[19:47:59.783] # /poCjKRNeNg/common/lib/libSceMbus.sprx
+[19:47:59.784] #  text: 0000000800428000:0000000800434000 r-x
+[19:47:59.784] #  data: 0000000800438000:000000080043c000 rw-
+[19:47:59.784] #  fingerprint: 622d54ccbf531aa0357de52a2f440c7c00000000
+[19:47:59.784] # /poCjKRNeNg/common/lib/libSceRegMgr.sprx
+[19:47:59.785] #  text: 000000080043c000:0000000800440000 r-x
+[19:47:59.785] #  data: 0000000800444000:0000000800448000 rw-
+[19:47:59.785] #  fingerprint: f6080807a517e1a823c8ad160b04aaf800000000
+[19:47:59.786] # /poCjKRNeNg/common/lib/libSceRtc.sprx
+[19:47:59.786] #  text: 0000000800448000:0000000800450000 r-x
+[19:47:59.786] #  data: 0000000800454000:0000000800458000 rw-
+[19:47:59.787] #  fingerprint: e55f876837a25dab55f5ca41f22c820400000000
+[19:47:59.787] # /poCjKRNeNg/common/lib/libSceAvSetting.sprx
+[19:47:59.787] #  text: 0000000800458000:0000000800464000 r-x
+[19:47:59.788] #  data: 0000000800468000:000000080046c000 rw-
+[19:47:59.788] #  fingerprint: fa3070699c6aa651249d0b8206a22dc700000000
+[19:47:59.788] # /poCjKRNeNg/common/lib/libSceVideoOut.sprx
+[19:47:59.789] #  text: 000000080046c000:0000000800484000 r-x
+[19:47:59.789] #  data: 0000000800488000:000000080048c000 rw-
+[19:47:59.789] #  fingerprint: ca32a09656a4d88e3314ab94bfa88b6c00000000
+[19:47:59.790] # /poCjKRNeNg/common/lib/libSceGnmDriver.sprx
+[19:47:59.790] #  text: 000000080048c000:0000000800498000 r-x
+[19:47:59.790] #  data: 000000080049c000:00000008004a0000 rw-
+[19:47:59.791] #  fingerprint: 4d2cf97a4f9b49b4acd989e2bd99f40400000000
+[19:47:59.791] # /poCjKRNeNg/common/lib/libSceAudioOut.sprx
+[19:47:59.791] #  text: 00000008004a0000:00000008004b8000 r-x
+[19:47:59.791] #  data: 00000008004bc000:00000008004c0000 rw-
+[19:47:59.792] #  fingerprint: ee86ebe493c625005d738bb71cff559200000000
+[19:47:59.792] # /poCjKRNeNg/common/lib/libSceAudioIn.sprx
+[19:47:59.792] #  text: 00000008004c0000:00000008004c8000 r-x
+[19:47:59.792] #  data: 00000008004cc000:00000008004d0000 rw-
+[19:47:59.793] #  fingerprint: 63ebbec2dc56531546dcf0328f39a26a00000000
+[19:47:59.793] # /poCjKRNeNg/common/lib/libSceAjm.sprx
+[19:47:59.793] #  text: 00000008004d0000:00000008004d4000 r-x
+[19:47:59.794] #  data: 00000008004d8000:00000008004dc000 rw-
+[19:47:59.815] #  fingerprint: 210d15ff7182efc8b9dbd9418b33114700000000
+[19:47:59.816] # /poCjKRNeNg/common/lib/libScePad.sprx
+[19:47:59.817] #  text: 00000008004dc000:00000008004e8000 r-x
+[19:47:59.817] #  data: 00000008004ec000:00000008004f4000 rw-
+[19:47:59.818] #  fingerprint: 8178fdbf5a11fe19e11033e57612a48f00000000
+[19:47:59.818] # /poCjKRNeNg/common/lib/libSceCamera.sprx
+[19:47:59.819] #  text: 00000008004f4000:0000000800508000 r-x
+[19:47:59.819] #  data: 000000080050c000:0000000800510000 rw-
+[19:47:59.819] #  fingerprint: d69fc1051550cd94363140db1438b9e600000000
+[19:47:59.820] # /poCjKRNeNg/common/lib/libSceNetCtl.sprx
+[19:47:59.820] #  text: 0000000800510000:0000000800518000 r-x
+[19:47:59.820] #  data: 000000080051c000:0000000800520000 rw-
+[19:47:59.821] #  fingerprint: f3a753e5e17fedb89de8681f8cd6803600000000
+[19:47:59.821] # /poCjKRNeNg/common/lib/libSceHttp.sprx
+[19:47:59.822] #  text: 0000000800520000:0000000800558000 r-x
+[19:47:59.822] #  data: 000000080055c000:0000000800564000 rw-
+[19:47:59.822] #  fingerprint: b9b1c60019acd0bdb96fb8b027f1ef8300000000
+[19:47:59.823] # /poCjKRNeNg/common/lib/libSceSsl2.sprx
+[19:47:59.823] #  text: 0000000800564000:00000008006ac000 r-x
+[19:47:59.823] #  data: 00000008006c8000:00000008006cc000 rw-
+[19:47:59.824] #  fingerprint: c56cf93e333e0bfa37492f2eb7d6bced00000000
+[19:47:59.824] # /poCjKRNeNg/common/lib/libSceNpCommon.sprx
+[19:47:59.824] #  text: 00000008006cc000:0000000800710000 r-x
+[19:47:59.824] #  data: 0000000800714000:0000000800718000 rw-
+[19:47:59.825] #  fingerprint: 99a38cea1fd5ea8671ee76a6ef5204f500000000
+[19:47:59.825] # /poCjKRNeNg/common/lib/libSceNpManager.sprx
+[19:47:59.825] #  text: 0000000800718000:000000080076c000 r-x
+[19:47:59.825] #  data: 0000000800770000:0000000800774000 rw-
+[19:47:59.826] #  fingerprint: 0c4e8a2529a9e5dcfa1be69e6a849c2400000000
+[19:47:59.826] # /poCjKRNeNg/common/lib/libSceNpWebApi.sprx
+[19:47:59.826] #  text: 0000000800774000:000000080078c000 r-x
+[19:47:59.826] #  data: 0000000800790000:0000000800794000 rw-
+[19:47:59.826] #  fingerprint: 076861bbbe56f7a9f116842e5ba0f7b600000000
+[19:47:59.827] # /poCjKRNeNg/common/lib/libSceSaveData.sprx
+[19:47:59.827] #  text: 0000000800794000:00000008007dc000 r-x
+[19:47:59.828] #  data: 00000008007e0000:00000008007e4000 rw-
+[19:47:59.828] #  fingerprint: a074525dc8a7c1d28812e025ee4f7ee600000000
+[19:47:59.829] # /poCjKRNeNg/common/lib/libSceSystemService.sprx
+[19:47:59.829] #  text: 00000008007e4000:0000000800820000 r-x
+[19:47:59.829] #  data: 0000000800824000:0000000800830000 rw-
+[19:47:59.829] #  fingerprint: 0896b42ed4c44902088bd475de9eaebf00000000
+[19:47:59.831] # /poCjKRNeNg/common/lib/libSceUserService.sprx
+[19:47:59.831] #  text: 0000000800830000:0000000800840000 r-x
+[19:47:59.832] #  data: 0000000800844000:0000000800848000 rw-
+[19:47:59.832] #  fingerprint: 647b8e8b1fe25c01715c141716af4e1700000000
+[19:47:59.833] # /poCjKRNeNg/common/lib/libSceCommonDialog.sprx
+[19:47:59.833] #  text: 0000000800848000:000000080084c000 r-x
+[19:47:59.833] #  data: 0000000800850000:0000000800854000 rw-
+[19:47:59.834] #  fingerprint: 378296f8f79b29a927911c9a4742ea0500000000
+[19:47:59.834] # /poCjKRNeNg/common/lib/libSceSysUtil.sprx
+[19:47:59.834] #  text: 0000000800854000:0000000800858000 r-x
+[19:47:59.835] #  data: 000000080085c000:0000000800860000 rw-
+[19:47:59.835] #  fingerprint: d9261c908e97c23edd4e7446e042b05700000000
+[19:47:59.835] # /data/GoldHEN/plugins/gs_resident_plugin.prx
+[19:47:59.836] #  text: 0000000800860000:0000000800870000 r-x
+[19:47:59.836] #  data: 000000080087c000:0000000800880000 rw-
+[19:47:59.836] #  fingerprint: 4f50454e4f524249532d484f4d45425245570000
+[19:47:59.837] # /data/GoldHEN/plugins/game_patch.prx
+[19:47:59.837] #  text: 0000000800880000:0000000800890000 r-x
+[19:47:59.837] #  data: 000000080089c000:00000008008a0000 rw-
+[19:47:59.837] #  fingerprint: 4f50454e4f524249532d484f4d45425245570000
+[19:47:59.838] # /data/GoldHEN/plugins/aio_fix_505.prx
+[19:47:59.838] #  text: 00000008008a0000:00000008008a4000 r-x
+[19:47:59.838] #  data: 00000008008ac000:00000008008b0000 rw-
+[19:47:59.839] #  fingerprint: 4f50454e4f524249532d484f4d45425245570000
+[19:47:59.839] <118>[Syscore App] App Crash : PID=0x67, reason=0xc
+[19:47:59.839] <118>[Syscore App] Syscore Event Queue Push : SCE_SYSCORE_EVENT_APP_CRASH
+[19:47:59.839] <118>[Syscore App] Syscore Event Queue Pop : SCE_SYSCORE_EVENT_APP_CRASH
+[19:47:59.840] <118>[SceLncService] AppCrash: pid={0x00000067} appId={0x6000170c} appLocalPid={0x1170c1e0}
+[19:47:59.840] <118>[SceLncService] getCoredumpSequence() isDebuggable={0} isKeepProcess={1} isUserDebugRequest={0} isLimitKeepProcess={0} enableCrashReport={1}
+[19:47:59.840] <118>[SceLncService] CoredumpSequence = {DUMP_PROCESS}
+[19:47:59.841] <118>[SceLncService] getCoredumpMode() isSystem={0x00000000}, reason={0x0000000c}
+[19:47:59.841] <118>[SceLncService] notifyAppCrash() pid={0x00000067}, appId={0x6000170c}, appLocalPid={0x1170c1e0}, coredump.path,name,mode={/user/data/sce_coredumps/BREW00083_1796078833/,BREW00083_1796078833.sorbisdmp,1}, enableCrashReport={1}, skipVshDump={0}
+[19:47:59.841] <118>[SceLncService] enableCrashReport={1}, crashReportMode={0}, isAllowed={1}
+[19:47:59.842] <118>[SceLncService] kick coredump start.
+[19:47:59.842] <118>[SceLncService] notifyAppCrash() titleId={BREW00083}, crashReportMode={0}
+[19:47:59.842] <118>[SceLncService] suspendblock is not blocked.
+[19:47:59.842] <118>[Crash Reporter] API: CreateReportLogFile. Reason[1]
+[19:47:59.843] <118>[SceLncService] sceApplicationKickCoredump2()
+[19:47:59.843] <118>[playGoSnapshot] title_id=[BREW00083], filename=[/user/data/sce_coredumps/BREW00083_1796078833/playgo-status.xml]
+[19:47:59.843] <118>[playGoSnapshot] task_id=[0x0000078f]
+[19:47:59.844] <118>[playGoSnapshot] extractor.open=[0x00000000]
+[19:47:59.844] mDBG: Process 104 untraced!
+[19:47:59.844] <104> EXEC /system/sys/coredump.elf [system], vm#0, dmem#0  <13509355 msec>
+[19:47:59.845] <118>[coredump] start: /user/data/sce_coredumps/BREW00083_1796078833/BREW00083_1796078833.sorbisdmp
+[19:47:59.846] <118>[Syscore App] Coredump Progress : PID=0x67, 0 %
+[19:47:59.846] <118>[SceLncService] W:\Build\J02696103\vsh\shell\shell_core\lnc_service\lnc_util_ipc_event_handler.cpp(43) create: LNC_RTRACE::0x80aa000c
+[19:47:59.847] <118>[SceLncUtil] W:\Build\J02696103\vsh\common_lib\lnc_util\src\lnc_util_ipc_client.cpp(422) getAppStatus: LNC_ISOK::0x80940004
+[19:47:59.847] <118>[playGoSnapshot] play_go.snapshot=[0x00000000]
+[19:47:59.848] <118>[Crash Reporter] API:MoveGpuCrashAnalysisFiles [0x00000067]
+[19:47:59.848] <118>[SceLncService] W:\Build\J02696103\vsh\shell\shell_core\lnc_service\lnc_coredump.cpp(370) notifyAppCrash: LNC_RTRACE::0x812e0105
+[19:47:59.848] <118>[Crash Reporter] API:GetCrashReportProcessInformation
+[19:47:59.848] <118>[SceLncUtil] W:\Build\J02696103\vsh\common_lib\lnc_util\src\lnc_util_ipc_client.cpp(744) getGpuCrashFullDumpAppStatus: LNC_ISOK::0x80940004
+[19:47:59.849] <118>[CRASHREPORT_UI] : Is Application Category
+[19:47:59.849] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::=== Normal ===================================]
+[19:47:59.849] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::BETA              : [False]]
+[19:47:59.850] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::DeveloperMode     : [False]]
+[19:47:59.850] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::AutoSending reg   : [On]]
+[19:47:59.850] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::CrashMode         : [CrashModeApplication]]
+[19:47:59.850] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::TitleID           : [BREW00083]]
+[19:47:59.851] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::AppID             : [1610618636]]
+[19:47:59.851] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::AppPID            : [292602336]]
+[19:47:59.851] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::AppName           : [Pokemon Stadium PS4]]
+[19:47:59.852] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::CoredumpPath      : [/user/data/sce_coredumps/BREW00083_1796078833/]]
+[19:47:59.852] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::CoredumpFileName  : [BREW00083_1796078833.sorbisdmp]]
+[19:47:59.852] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::CrashErrorCode    : [SCE_SHELL_UTIL_ERROR_APPLICATION_CRASH]]
+[19:47:59.853] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::AppType           : [BigApp]]
+[19:47:59.853] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::LncCoredumpReason : [AppCrash]]
+[19:47:59.853] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::ExceptionCode     : [12]]
+[19:47:59.853] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::RecordingDuration : [62199]]
+[19:47:59.854] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::StartingMode      : [event]]
+[19:47:59.854] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::Category          : [gd]]
+[19:47:59.854] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::IsTrashData       : [False]]
+[19:47:59.854] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::IsAutoSending     : [False]]
+[19:47:59.855] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::IsProcessKill     : [True]]
+[19:47:59.855] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::IsUIShow          : [True]]
+[19:47:59.855] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::Debug Offline Test: [False]]
+[19:47:59.855] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::ProcessInfoResult         : [0]]
+[19:47:59.855] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::ProcessInfo.isAutoSending : [0]]
+[19:47:59.856] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::ProcessInfo.isProcessKill : [1]]
+[19:47:59.856] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::ProcessInfo.isUIShow      : [1]]
+[19:47:59.856] <118>[CRASHREPORT_UI(Info)][CrashReportArgument::========================================]
+[19:47:59.856] <118>[CRASHREPORT_UI(Info)][CrashReportEventManager::Enqueue(1)]
+[19:47:59.857] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [AppScreen : ApplicationScreenScene] -> []
+[19:47:59.857] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:47:59.857] <118>[Theme/I] : ActiveUserChanged : From : [ANONYMOUS(userId = ffffffff)]
+[19:47:59.857] <118>[Theme/I] : ActiveUserChanged : To   : [BLUE(userId = 1ae3fe3f)]
+[19:47:59.858] <118>[CRASHREPORT_UI(Info)][CrashReportEventManager::Dequeue(0)]
+[19:47:59.858] <118>[CRASHREPORT_UI(Info)][SceneEventArgs::SceneStatus = SceneStatusNone]
+[19:47:59.858] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StatePrepare]]
+[19:47:59.858] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateVideoStopping]]
+[19:47:59.859] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : CrashReport : CrashReportPlugin
+[19:47:59.859] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [] -> [CrashReportApplicationScene : CrashReportApplicationScene]
+[19:47:59.859] <118>[SceShellUI] I/PSM.UI :      Scene [CrashReportApplicationScene : CrashReportApplicationScene] : Alive
+[19:47:59.860] <118>SetDeviceIndexBehavior: mode=MergeAllConnectedDevice, param=null
+[19:47:59.860] <118>[Theme/I] : ActiveUserChanged : From : [BLUE(userId = 1ae3fe3f)]
+[19:47:59.860] <118>[Theme/I] : ActiveUserChanged : To   : [ANONYMOUS(userId = ffffffff)]
+[19:47:59.860] <118>[Theme/I] : Apply [ANONYMOUS] : [Option:101001]: with not preloaded user
+[19:47:59.861] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: Noname : DefocusGameLayerDelayScene
+[19:47:59.861] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : Noname : DefocusGameLayerDelayScene
+[19:47:59.862] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : CrashReportApplicationScene : CrashReportApplicationScene
+[19:47:59.862] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : CrashReportBackGroundScene : CrashReportBackGroundScene
+[19:47:59.863] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : CrashReportNavigationScene : CrashReportNavigationScene
+[19:47:59.863] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : Noname : DefocusGameLayerDelayScene
+[19:47:59.864] <118>[CRASHREPORT_UI] :: VideoClipping : support clipping max video duration. 
+[19:47:59.864] <118>[CRASHREPORT_UI] :: VideoClipping : Now starting.
+[19:47:59.865] HID LOG: myMalloc.193 :HID:huge memory allocation=403200
+[19:47:59.865] <118>[ScePsP:InputCtrl] LOST PAD DATA: 416msec
+[19:47:59.865] <118>[VCS]checkFocusStatus() [LNC->VCS] Focus Change. appType = 1(SHELL_UI). appId = 0x60000201.
+[19:47:59.865] <118>[VCS]checkCpuUsage() [LNC->VCS] ShellUI is Fg. Recover cpu usage.
+[19:47:59.866] <118>[SL] AppFocusChanged [BREW00083] -> [NPXS20001]
+[19:47:59.866] <118>[CRASHREPORT_UI] :: VideoClipping : Succeeded(/user/data/sce_coredumps/BREW00083_1796078833/recordingvideo-crash.mp4).
+[19:47:59.866] <118>[CRASHREPORT_UI(Info)][SceneEventArgs::SceneStatus = SceneStatusNone]
+[19:47:59.866] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateStopVideoComplete]]
+[19:47:59.867] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateFilterCheck]]
+[19:47:59.867] <118>[SceShellCore] Libc Heap Status: free 35%, in-use 3954.3 KB, trend -9.1 KB/min, peak 4473.5 KB, when 13498 [sec]
+[19:47:59.867] <118>[Syscore App] Coredump Progress : PID=0x67, 5 %
+[19:47:59.867] <118>[Syscore App] Coredump Progress : PID=0x67, 10 %
+[19:47:59.868] <118>[Syscore App] Coredump Progress : PID=0x67, 15 %
+[19:47:59.868] <118>[Syscore App] Coredump Progress : PID=0x67, 20 %
+[19:47:59.868] HID LOG: myMalloc.193 :HID:huge memory allocation=403200
+[19:47:59.869] <118>[Syscore App] Coredump Progress : PID=0x67, 25 %
+[19:47:59.869] <118>[Syscore App] Coredump Progress : PID=0x67, 30 %
+[19:47:59.869] <118>[Syscore App] Coredump Progress : PID=0x67, 35 %
+[19:47:59.869] <118>[Syscore App] Coredump Progress : PID=0x67, 40 %
+[19:47:59.870] <118>[Syscore App] Coredump Progress : PID=0x67, 45 %
+[19:47:59.870] <118>[Syscore App] Coredump Progress : PID=0x67, 50 %
+[19:47:59.870] <118>[Syscore App] Coredump Progress : PID=0x67, 55 %
+[19:47:59.870] <118>[Syscore App] Coredump Progress : PID=0x67, 60 %
+[19:47:59.871] <118>[Syscore App] Coredump Progress : PID=0x67, 65 %
+[19:47:59.871] <118>[Syscore App] Coredump Progress : PID=0x67, 70 %
+[19:47:59.871] <118>[Syscore App] Coredump Progress : PID=0x67, 75 %
+[19:47:59.872] <118>[Syscore App] Coredump Progress : PID=0x67, 80 %
+[19:47:59.872] <118>[Syscore App] Coredump Progress : PID=0x67, 85 %
+[19:47:59.872] <118>[Syscore App] Coredump Progress : PID=0x67, 90 %
+[19:47:59.872] <118>[Syscore App] Coredump Progress : PID=0x67, 95 %
+[19:47:59.873] <118>[coredump] end  : 0x00000000
+[19:47:59.873] mDBG: Process 105 untraced!
+[19:47:59.873] <105> EXEC /system/sys/gpudump.elf [system], vm#0, dmem#0  <13511666 msec>
+[19:47:59.874] <118>		[gpudump] -----------Gpudump start----------
+[19:47:59.874] <118>		[gpudump] This is NOT Gpu crash. reason_code:0x000000fe,0x0000000c
+[19:47:59.874] <118>		[gpudump] -----------Gpudump exit----------
+[19:47:59.875] <118>		[gpudump] Convert Error Code 0x8000000c to 0xff
+[19:47:59.875] <118>
+[19:47:59.875] <118>[Syscore App] Coredump Complete : PID=0x67, exitStatus=0
+[19:47:59.875] <118>[Crash Reporter] API:GetCrashReportFilterInfoStart
+[19:47:59.876] <118>[Crash Reporter] NetDevice:--- WIRE ---
+[19:47:59.876] <118>[Crash Reporter] Error: 804101e2
+[19:47:59.876] <118>[Crash Reporter] ### ERROR ### failed to Post (0x804101e2)
+[19:47:59.877] <118>[Crash Reporter] CFSS SERVER ACCESS: 0x804101e2
+[19:47:59.877] <118>[Crash Reporter] ### ERROR ### CFSS:query (0x804101e2)
+[19:47:59.878] <118>[BGFT] [203] task_queue=[200], task_queue_crash=[7]
+[19:47:59.878] <118>[Crash Reporter] CFSS result=0x00000000, filter=0x00000000
+[19:47:59.879] <118>[Crash Reporter] CheckConfig:READY
+[19:47:59.879] <118>[Crash Reporter] API:GetCrashReportResult
+[19:47:59.879] <118>[CRASHREPORT_UI(Info)][CrashReportAPIManager::GetResultInternal::return code : 0x0]
+[19:47:59.880] <118>[CRASHREPORT_UI(Info)][CrashReportAPIManager::GetResultInternal::filterInfo  : 0x0]
+[19:47:59.880] <118>[CRASHREPORT_UI(Info)][CrashReportAPIManager::GetResultInternal::needed      : 1]
+[19:47:59.880] <118>[CRASHREPORT_UI(Info)][CrashReportAPIManager::GetResultInternal::uiType      : 0]
+[19:47:59.880] <118>[CRASHREPORT_UI(Info)][Sce.Vsh.ShellUI.CrashReport.CrashReportAPIManager::IsFullMemoryDump::[0]]
+[19:47:59.880] <118>[CRASHREPORT_UI(Info)][SceneEventArgs::SceneStatus = SceneStatusNone]
+[19:47:59.882] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateFilterCheck]]
+[19:47:59.882] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateFilterCheckComplete]]
+[19:47:59.882] <118>[CRASHREPORT_UI(Info)][SceneEventArgs::SceneStatus = SceneStatusNone]
+[19:47:59.883] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateFilterCheckComplete]]
+[19:47:59.883] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateFullDumpJudgement]]
+[19:47:59.883] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateFullDumpJudgement]]
+[19:47:59.884] <118>[CRASHREPORT_UI(Info)][Sce.Vsh.ShellUI.CrashReport.CrashReportAPIManager::IsFullMemoryDump::[0]]
+[19:47:59.884] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateFullDumpComplete]]
+[19:47:59.884] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateFullDumpComplete]]
+[19:47:59.885] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateProgressCancel]]
+[19:47:59.885] <118>[Crash Reporter] API:MakeManifestFile
+[19:47:59.885] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::KILL APPID = 1610618636]
+[19:47:59.886] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::KillApp]
+[19:47:59.886] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::waitCoreDump = True]
+[19:47:59.886] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::PROCESS KILL OK]
+[19:47:59.887] <118>[SceLncService] KillApp() appId={0x6000170c}, withSuspend={1}, forceKill={0} killReason={0}
+[19:47:59.887] <118>[SceLncService] BlockingKill() appId={0x6000170c}, titleId={BREW00083}, is_coredumpFinished={1}, forceKill={0}
+[19:47:59.887] <118>[SceLncService] convertToSysCoreKillReason: {0x00000000}->{0x00000000}
+[19:47:59.888] <118>[Syscore App] Kill App : 0x6000170c BREW00083
+[19:47:59.888] <118>[Syscore App] Kill process: 0x67
+[19:47:59.888] <118>[mbus] onSessionKilled. pid=103
+[19:47:59.889] <118>[libSceSaveData] api_id: term, titleId=BREW00083
+[19:47:59.889] <118>@ removeSession:L184
+[19:47:59.889] <118>Game Close detected
+[19:47:59.889] <118>GnmCompositor Reset Sequence Start
+[19:47:59.890]  +++ num clients 1
+[19:47:59.890] <118>GnmCompositor set reset flag
+[19:47:59.890] [KERNEL] dmem_handle_vmspace_exited pid: 103, ptype=0, 0xffff9354583644f0->pt_loaded is TRUE
+[19:47:59.890] [KERNEL] dmem_handle_vmspace_exited map #0 0xffffffffffffffff
+[19:47:59.891] [KERNEL] dmem_handle_vmspace_exited pid: 103, app_maps_count[0], 1 -> 0
+[19:47:59.891] <118>[Syscore App] EVFILT_PROC NOTE_EXIT received : pid=0x67
+[19:47:59.891] <118>[Syscore App] Kill process: 0x67 => 0
+[19:47:59.892] <118>[AppMgr Trace]: pid=0x67, deleted.
+[19:47:59.892] <118>[Syscore App] Syscore Event Queue Push : SCE_SYSCORE_EVENT_ON_PROCESS_UNLOADED
+[19:47:59.892] <118>[AppMgr] All processes exited
+[19:47:59.893] <118>[Syscore App] Syscore Event Queue Push : SCE_SYSCORE_EVENT_ON_APP_UNLOADED
+[19:47:59.893] <118>[AppMgr Trace]: AppId=0x6000170c  deleted
+[19:47:59.893] <118>[Syscore App] Kill App : 0xffffffff  => 0
+[19:47:59.894] <118>[Syscore App] blockingKill(0x6000170c, 1) complete
+[19:47:59.894] <118>[AppMgr] checkAppTerminated invalid app.
+[19:47:59.895] <118>[Syscore App] Syscore Event Queue Pop : SCE_SYSCORE_EVENT_ON_PROCESS_UNLOADED
+[19:47:59.895] <118>[Syscore App]  ExpandCpuSetMode : enable
+[19:47:59.896] <118>[Syscore App] process delete event : pid=0x67
+[19:47:59.896] <118>[SceShellCore] Best effort threads use 8 CPU cores.
+[19:47:59.897] <118>[Syscore App] Syscore Event Queue Pop : SCE_SYSCORE_EVENT_ON_APP_UNLOADED
+[19:47:59.898] <118>[SceLncService] start unmountAllForShellCoreInternal()
+[19:47:59.898] <118>[SceLncService] end unmountAllForShellCoreInternal()
+[19:47:59.898] <118>[SceSystemStateMgr] Power Mode Change: NAVIGATION
+[19:47:59.899] <118>[SceSystemStateMgr] CPU  HLT CP SE CU ACLK DCLK ECLK LCLK SCLK SAMCLK VCLK DispCLK NCLK MemCLK MemP GMC DPM VDD      VDDNB    SOC      
+[19:47:59.899] <118>[SceSystemStateMgr] 1600   1 NA  0  8  711  673  533  711  711    609  711     673 1400   1375   NA  NA   2 058/987  069/881  00710f81
+[19:47:59.899] <118>[libSceSaveData] wait 0 msec for session killed
+[19:47:59.900] <118>[SceRnpsAppMgr] UnblockAllAppInstall(): BREW00083(appId=0x6000170c)
+[19:47:59.900] <118>[SceLncService] Cleaning /av_contents/content_tmp
+[19:47:59.900] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::Call OnAppKillEnd Handler]
+[19:47:59.901] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::Call OnAppKillEnd Handler Start]
+[19:47:59.901] <118>[UIProcess] malloc stats freeSize:41556480 (99%) inuseSize:386560 peakSize:387168 [pid:0x3b]
+[19:47:59.901] <118>[SceLncService] ProcessTerm()
+[19:47:59.901] <118>[sceProcessStarter] ProcessTerm() big/mini app title_id = [BREW00083] root_dir = [/mnt/sandbox/BREW00083_000]
+[19:47:59.902] [PFS] umount[0x00006a611c1b7bda] finished 0
+[19:47:59.902] [PFS] umount[0x00006a611c81fcb0] finished 0
+[19:47:59.902] <118>[SceLncService] onAppExit() appId={0x6000170c}
+[19:47:59.902] <118>[BGFT] [641] GameStopped(BREW00083, 2) start
+[19:47:59.903] <118>[BGFT] [643] GameStopped(BREW00083, 2) end
+[19:47:59.903] <118>[SceLncService] ProcessTerm() returned
+[19:47:59.903] <118>[SceLncService] convertToSysCoreKillReason: {0x00000000}->{0x00000000}
+[19:47:59.904] <118>Task 0000078f : 0000013507420747(78895 msec) [type=3,subtype=6,slot=00] : ended (state=0,runstate=2,error=0x0)
+[19:47:59.904] <118>[VCS]checkApplicationStatus() [LNC->VCS] App was Killed. appId = 0x6000170c.
+[19:47:59.904] <118>[CRASHREPORT_UI(Info)][SceneEventArgs::SceneStatus = SceneStatusNone]
+[19:47:59.905] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateProgressCancel]]
+[19:47:59.905] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateAppCoreComplete]]
+[19:47:59.905] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateAppCoreComplete]]
+[19:47:59.906] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateProcessKillEnd]]
+[19:47:59.906] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateProcessKillEnd]]
+[19:47:59.906] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateProcessKillEndComplete]]
+[19:47:59.906] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [CrashReportApplicationScene : CrashReportApplicationScene] -> [Noname : CrashReportAppliWaitScene]
+[19:47:59.907] <118>[SceShellUI] I/PSM.UI :      Scene [Noname : CrashReportAppliWaitScene] : Alive
+[19:47:59.907] <118>SetDeviceIndexBehavior: mode=MergeAllConnectedDevice, param=null
+[19:47:59.907] <118>[Theme/I] : Apply [ANONYMOUS] : [Option:101001]: with not preloaded user
+[19:47:59.908] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.00msec] Layout[0.00msec/0widgets] : Noname : CrashReportAppliWaitScene
+[19:47:59.908] <118>[CRASHREPORT_UI(Info)][SceneEventArgs::SceneStatus = SceneStatusNone]
+[19:47:59.908] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateProcessKillEndComplete]]
+[19:47:59.909] <118>[Crash Reporter] API:StartOptimization
+[19:47:59.909] <118>[Crash Reporter] util_optimizer_if:VideoBitrate [Auto]
+[19:47:59.909] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateMakeManifestComplete]]
+[19:47:59.910] <118>[SceLncService] launchApp(NPXS20119)
+[19:47:59.910] <118>[SceLncService] category={gdp} VRMode={0,0}
+[19:47:59.910] <118>[SceLncService] hnm,psnf,pc,tk,ns={0,0,0,0,0} appBootMode={-1}
+[19:47:59.911] <118>[SceLncService] appType={SCE_LNC_APP_TYPE_DAEMON} [] appVer={01.00}
+[19:47:59.911] <118>[SceLncService] Num. of logged-in users is 1
+[19:47:59.912] <118>[SceLncService] PrepareProcessLaunchDebuggerCheck()
+[19:47:59.913] <118>[SceLncService] PrepareProcessLaunchDebuggerCheck() returned
+[19:47:59.913] <118>[SceLncService] PrepareProcessLaunchDebugger()
+[19:47:59.914] <118>[BGFT] [606] GameWillStart(NPXS20119, 3) start
+[19:47:59.914] <118>[BGFT] [608] GameWillStart(NPXS20119, 3) end
+[19:47:59.915] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::Call OnAppLaunchStart Handler]
+[19:47:59.915] <118>[CRASHREPORT_UI(Info)][SceneEventArgs::SceneStatus = SceneStatusNone]
+[19:47:59.915] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateMakeManifestComplete]]
+[19:47:59.916] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateAppCoreOK]]
+[19:47:59.916] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateAppCoreOK]]
+[19:47:59.916] <118>[Crash Reporter] API:GetCrashReportInfoStart
+[19:47:59.916] <118>[CRASHREPORT_UI(Info)][CrashReportAPIManager::GetCrashReportInfoStart::m_return : 0]
+[19:47:59.917] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateNetworkCheck]]
+[19:47:59.917] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateNetworkCheck]]
+[19:47:59.917] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateNetworkComplete]]
+[19:47:59.918] <118>[Crash Reporter] CDN:query [BREW00083_1796078833]
+[19:47:59.918] <118>[Crash Reporter] NetDevice:--- WIRE ---
+[19:47:59.918] <118>[SceLncService] PrepareProcessLaunchDebugger() returned
+[19:47:59.919] <118>[SceLncService] spawnApp
+[19:47:59.919] <118>[Syscore App] createApp NPXS20119
+[19:47:59.919] <118>[Syscore App] processSpawn(pid, 0x6000180c, 0x1180c1f0, appParam, processParam, 0, 0, 1, param, debug, 0)
+[19:47:59.919] <118>[Syscore App] appParam: appType = 0x2, rootPath = /mnt/sandbox/NPXS20119_000, titleId = NPXS20119
+[19:47:59.920] <118>[Syscore App] processParam: elfPath = /app0/eboot.bin, fullPath = /system/vsh/app/NPXS20119/eboot.bin
+[19:47:59.920] <118>[Syscore App] new pid=0x6a[Syscore App] attributeExe= 0
+[19:47:59.920] <118>[Syscore App] Ready to exec
+[19:47:59.921] <118>[Syscore App] wait for NOTE_EXIT|NOTE_EXEC
+[19:47:59.921] W:\Build\J02696091\sys\freebsd\sys\kern\kern_exec.c(534) do_execve
+[19:47:59.921] [KERNEL] dmem_start_app_process pid: 106, map=0xffff9354061fe9f8, app_maps_count[0], 0 -> 1
+[19:47:59.922] <118>[Syscore App] Add event : pid=0x6a
+[19:47:59.922] <118>[AppMgr Trace]: New Process, pid=0x6a, created.
+[19:47:59.922] <118>[AppMgr Trace]: New App, appId=0x6000180c, created
+[19:47:59.923] <118>[Syscore App]  ExpandCpuSetMode : enable
+[19:47:59.923] mDBG: Process 106 untraced!
+[19:47:59.923] <106> EXEC /app0/eboot.bin [system], vm#1, dmem#1  <13523224 msec>
+[19:47:59.923]  +++ num clients 2
+[19:47:59.924] <118>**** Base Mode ****
+[19:47:59.924] <118>[CROptimizer]start to optimize : /user/data/sce_coredumps/BREW00083_1796078833/recordingvideo-crash.mp4->/user/data/sce_coredumps/BREW00083_1796078833/recordingvideo-crash-optimized.mp4 (level=3)
+[19:47:59.924] <118>[CROptimizer]ret=0, streams=2, duration=153820
+[19:47:59.925] <118>[Crash Reporter] Error: 804101e2
+[19:47:59.925] <118>[Crash Reporter] ### ERROR ### failed to Get (0x804101e2)
+[19:47:59.925] <118>[Crash Reporter] CDN SERVER ACCESS: result(0x804101e2) status(0)
+[19:47:59.926] <118>[Crash Reporter] ### ERROR ### CDN:cdnAccess (0x804101e2)
+[19:47:59.926] <118>[Crash Reporter] util_optimizer_if:killSync(false, 2000)
+[19:47:59.926] <118>[OptimizerIf]killSync(normal, 2000) start
+[19:47:59.927] <118>[SceLncService] KillApp() appId={0x6000180c}, withSuspend={1}, forceKill={0} killReason={0}
+[19:47:59.927] <118>[SceLncService] BlockingKill() appId={0x6000180c}, titleId={NPXS20119}, is_coredumpFinished={0}, forceKill={0}
+[19:47:59.927] <118>[SceLncService] convertToSysCoreKillReason: {0x00000000}->{0x00000000}
+[19:47:59.929] <118>[Syscore App] Kill App : 0x6000180c NPXS20119
+[19:47:59.929] <118>[Syscore App] Kill process: 0x6a
+[19:47:59.930] Context.cc:174 (ajmContextCleanup) - Instance 180239 was not properly destroyed.
+[19:47:59.930] <118>Game Close detected
+[19:47:59.931] <118>GnmCompositor Reset Sequence Start
+[19:47:59.931]  +++ num clients 1
+[19:47:59.931] <118>GnmCompositor set reset flag
+[19:47:59.931] Context.cc:189 (ajmContextCleanup) - Codec MPEG4 AAC Decoder for No game was not properly unregistered.
+[19:47:59.932] [KERNEL] dmem_handle_vmspace_exited pid: 106, ptype=0, 0xffff9354061fe9f8->pt_loaded is TRUE
+[19:47:59.932] [KERNEL] dmem_handle_vmspace_exited map #0 0xffff9354061fe9f8
+[19:47:59.932] [KERNEL] dmem_handle_vmspace_exited pid: 106, app_maps_count[0], 1 -> 0
+[19:47:59.932] <118>[Syscore App] EVFILT_PROC NOTE_EXIT received : pid=0x6a
+[19:47:59.934] <118>[Syscore App] Kill process: 0x6a => 0
+[19:47:59.934] <118>[Syscore App] process delete event : pid=0x6a
+[19:47:59.934] <118>[AppMgr Trace]: pid=0x6a, deleted.
+[19:47:59.934] <118>[Syscore App] Syscore Event Queue Push : SCE_SYSCORE_EVENT_ON_PROCESS_UNLOADED
+[19:47:59.934] <118>[AppMgr] All processes exited
+[19:47:59.934] <118>[Syscore App] Syscore Event Queue Push : SCE_SYSCORE_EVENT_ON_APP_UNLOADED
+[19:47:59.935] <118>[AppMgr Trace]: AppId=0x6000180c  deleted
+[19:47:59.935] <118>[Syscore App] Kill App : 0xffffffff  => 0
+[19:47:59.935] <118>[Syscore App] blockingKill(0x6000180c, 0) complete
+[19:47:59.935] <118>[AppMgr] checkAppTerminated invalid app.
+[19:47:59.936] <118>[Syscore App] Syscore Event Queue Pop : SCE_SYSCORE_EVENT_ON_PROCESS_UNLOADED
+[19:47:59.936] <118>[Syscore App]  ExpandCpuSetMode : enable
+[19:47:59.936] <118>[Syscore App] Syscore Event Queue Pop : SCE_SYSCORE_EVENT_ON_APP_UNLOADED
+[19:47:59.936] <118>[SceLncService] start unmountAllForShellCoreInternal()
+[19:47:59.937] <118>[SceLncService] end unmountAllForShellCoreInternal()
+[19:47:59.937] <118>[libSceSaveData] wait 0 msec for session killed
+[19:47:59.937] <118>[SceRnpsAppMgr] UnblockAllAppInstall(): NPXS20119(appId=0x6000180c)
+[19:47:59.938] <118>[OptimizerIf]killSync() done : 00000000 (5)
+[19:47:59.938] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::Call OnAppKillEnd Handler]
+[19:47:59.938] <118>[Crash Reporter] CleanUpCore:DELETE [/user/data/sce_coredumps/BREW00083_1796078833]
+[19:47:59.938] <118>[Crash Reporter] CheckConfig:ERROR (0x804101e2)
+[19:47:59.940] <118>[CRASHREPORT_UI(Info)][SceneEventArgs::SceneStatus = SceneStatusNone]
+[19:47:59.940] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateNetworkComplete]]
+[19:47:59.940] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateSuggestActionPre]]
+[19:47:59.940] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateSuggestActionPre]]
+[19:47:59.940] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateSuggestAction]]
+[19:47:59.940] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [Noname : CrashReportAppliWaitScene] -> [CrashReportSuggestActionScene : CrashReportSuggestActionScene]
+[19:47:59.940] <118>[SceShellUI] I/PSM.UI :      Scene [CrashReportSuggestActionScene : CrashReportSuggestActionScene] : Alive
+[19:47:59.941] <118>SetDeviceIndexBehavior: mode=MergeAllConnectedDevice, param=null
+[19:47:59.941] <118>[Theme/I] : Apply [ANONYMOUS] : [Option:101001]: with not preloaded user
+[19:47:59.941] <118>[SceShellUI] W/PSM.UI : ** NOTICE: LoadSync : Parent_CrashReportSuggestActionScene : FrameModalScene
+[19:47:59.942] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [CrashReportSuggestActionScene : CrashReportSuggestActionScene] -> [Parent_CrashReportSuggestActionScene : FrameModalScene]
+[19:47:59.942] <118>[SceShellUI] I/PSM.UI :      Scene [Parent_CrashReportSuggestActionScene : FrameModalScene] : Alive
+[19:47:59.942] <118>SetDeviceIndexBehavior: mode=MergeAllConnectedDevice, param=null
+[19:47:59.942] <118>[Theme/I] : Apply [ANONYMOUS] : [Option:101001]: with not preloaded user
+[19:47:59.943] <118>[SceShellUI] I/PSM.UI : SceneQ : Loaded[0.01msec] Layout[0.00msec/0widgets] : CrashReportSuggestActionScene : CrashReportSuggestActionScene
+[19:47:59.943] <118>[SceLncService] onAppExit() appId={0x6000180c}
+[19:47:59.943] <118>[SceLncService] ProcessTerm()
+[19:47:59.943] <118>[sceProcessStarter] ProcessTerm() big/mini app title_id = [NPXS20119] root_dir = [/mnt/sandbox/NPXS20119_000]
+[19:47:59.945] <118>[BGFT] [641] GameStopped(NPXS20119, 3) start
+[19:47:59.945] <118>Error: W:\Build\J02696103\vsh\common_lib\app_inst_util_addcont\app_inst_util_addcont.cpp at 161
+[19:47:59.946] <118>hdb.GetAppInfo() = 80f50005
+[19:47:59.947] <118>[BGFT] [643] GameStopped(NPXS20119, 3) end
+[19:47:59.947] <118>[SceLncService] ProcessTerm() returned
+[19:47:59.947] <118>[SceLncService] convertToSysCoreKillReason: {0x00000000}->{0x00000000}
+[19:47:59.948] <118>[CRASHREPORT_UI(Info)][SceneEventArgs::SceneStatus = SceneStatusSugBack]
+[19:47:59.948] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [Parent_CrashReportSuggestActionScene : FrameModalScene] -> [CrashReportSuggestActionScene : CrashReportSuggestActionScene]
+[19:47:59.948] <118>[SceShellUI] I/PSM.UI :      Scene [CrashReportSuggestActionScene : CrashReportSuggestActionScene] : Alive
+[19:47:59.949] <118>SetDeviceIndexBehavior: mode=MergeAllConnectedDevice, param=null
+[19:47:59.949] <118>[Theme/I] : Apply [ANONYMOUS] : [Option:101001]: with not preloaded user
+[19:47:59.949] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateSuggestAction]]
+[19:47:59.949] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateVideoOptimizationAbort]]
+[19:47:59.950] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateVideoOptimizationAbort]]
+[19:47:59.950] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateVideoOptimizationAbortComplete]]
+[19:47:59.950] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[START -> StateVideoOptimizationAbortComplete]]
+[19:47:59.951] <118>[CRASHREPORT_UI(Info)][CrashReportStateApplicationError::[-END- -> StateHome]]
+[19:47:59.951] <118>[Crash Reporter] API:CleanupCrashReport
+[19:47:59.951] <118>[Crash Reporter] util_optimizer_if:cleanupOptimizedVideo
+[19:47:59.951] <118>[Crash Reporter] --- NOTICE --- util_optimizer_if:[recordingvideo-crash-optimized.mp4] is not found
+[19:47:59.952] <118>[CRASHREPORT_UI(Info)][CrashReportAPIManager::Cleanup return : 0]
+[19:47:59.952] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::KILL APPID = 1610618636]
+[19:47:59.952] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [CrashReportSuggestActionScene : CrashReportSuggestActionScene] -> [Noname : CrashReportAppliWaitScene]
+[19:47:59.953] <118>[SceShellUI] I/PSM.UI :      Scene [Noname : CrashReportAppliWaitScene] : Alive
+[19:47:59.953] <118>SetDeviceIndexBehavior: mode=MergeAllConnectedDevice, param=null
+[19:47:59.953] <118>[Theme/I] : Apply [ANONYMOUS] : [Option:101001]: with not preloaded user
+[19:47:59.953] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::===== SaveVideoRecording Information =====]
+[19:47:59.954] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::titleId                = BREW00083]
+[19:47:59.954] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::appMode                = True]
+[19:47:59.954] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::CrashReason            = True]
+[19:47:59.954] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::RecordedPath           = /av_contents/content_tmp/recordingvideo_004.mp4]
+[19:47:59.955] <118>[CRASHREPORT_UI(Info)][CrashReportPlugin::==========================================]
+[19:47:59.955] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: CrashReportBackGroundScene : CrashReportBackGroundScene
+[19:47:59.955] <118>[SceShellUI] I/PSM.UI : **** Ignored unload request because of unload is already enqueued : Parent_CrashReportSuggestActionScene
+[19:47:59.956] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [Noname : CrashReportAppliWaitScene] -> [ContentAreaScene : ContentAreaScene]
+[19:47:59.956] <118>[SceShellUI] I/PSM.UI :      Scene [ContentAreaScene : ContentAreaScene] : Alive
+[19:47:59.956] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:47:59.957] <118>[Theme/I] : ActiveUserChanged : From : [ANONYMOUS(userId = ffffffff)]
+[19:47:59.957] <118>[Theme/I] : ActiveUserChanged : To   : [BLUE(userId = 1ae3fe3f)]
+[19:47:59.957] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:47:59.958] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: Parent_CrashReportSuggestActionScene : FrameModalScene
+[19:47:59.959] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: CrashReportApplicationScene : CrashReportApplicationScene
+[19:47:59.959] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: Noname : CrashReportAppliWaitScene
+[19:47:59.960] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: CrashReportSuggestActionScene : CrashReportSuggestActionScene
+[19:47:59.960] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: CrashReportNavigationScene : CrashReportNavigationScene
+[19:47:59.961] <118>[CRASHREPORT_UI(Info)][CrashReportEventManager::Reset(0)]
+[19:47:59.961] <118>[SceShellUI] I/PSM.UI : ** Unload enqueue: CrashReport : CrashReportPlugin
+[19:47:59.961] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : CrashReportBackGroundScene : CrashReportBackGroundScene
+[19:47:59.962] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : Parent_CrashReportSuggestActionScene : FrameModalScene
+[19:47:59.963] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : CrashReportApplicationScene : CrashReportApplicationScene
+[19:47:59.964] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.01msec] : Noname : CrashReportAppliWaitScene
+[19:47:59.965] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : CrashReportSuggestActionScene : CrashReportSuggestActionScene
+[19:47:59.965] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.00msec] : CrashReportNavigationScene : CrashReportNavigationScene
+[19:47:59.966] <118>[CRASHREPORT_UI(Info)][CrashReportEventManager::Clear(0)]
+[19:47:59.966] <118>[SceShellUI] I/PSM.UI : SceneQ : Unloaded[0.12msec] : CrashReport : CrashReportPlugin
+[19:47:59.966] <118>GetPlusInfoJob : Run(Start)
+[19:47:59.967] <118>GetPlusInfoJob : Run(End)
+[19:47:59.967] <118>GetPlusInfoJob : Finish / Cancelled False / Result True
+[19:47:59.968] <118>[UpdateUserInfoforPlus] upd_userId : 451149375 / type : None
+[19:47:59.968] <118>[SceShellCore] Libc Heap Status: free 35%, in-use 3924.0 KB, trend -36.0 KB/min, peak 4473.5 KB, when 13529 [sec]
+[19:47:59.968] <118>[SceSystemStateMgr] Sending CEC OneTouchPlay command to HDMI device
+[19:47:59.969] <118>#LOGIN MGR# [IsRemotePlayDevice] DeviceId:0x90300, IsRemotePlay:0
+[19:47:59.969] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [ContentAreaScene : ContentAreaScene] -> [QuickMenuScene : MenuScene]
+[19:47:59.969] <118>[SceShellUI] I/PSM.UI :      Scene [QuickMenuScene : MenuScene] : Alive
+[19:47:59.970] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:47:59.970] <118>[Theme/I] : Apply [BLUE] : [Option:111110]: with preloaded user
+[19:47:59.970] <118>GetPlusInfoJob : Run(Start)
+[19:47:59.970] <118>GetPlusInfoJob : Run(End)
+[19:47:59.971] <118>GetPlusInfoJob : Finish / Cancelled False / Result True
+[19:47:59.971] <118>[UpdateUserInfoforPlus] upd_userId : 451149375 / type : None
+[19:48:00.190] <118>[SceShellUI] I/PSM.UI : OnFocusActiveSceneChanged [QuickMenuScene : MenuScene] -> [ContentAreaScene : ContentAreaScene]
+[19:48:00.191] <118>[SceShellUI] I/PSM.UI :      Scene [ContentAreaScene : ContentAreaScene] : Alive
+[19:48:00.192] <118>SetDeviceIndexBehavior: mode=SpecificUser, param=0x1ae3fe3f
+[19:48:00.193] <118>[Theme/I] : Apply [BLUE] : [Option:111111]: with preloaded user
+[19:48:00.345] <118>GetPlusInfoJob : Run(Start)
+[19:48:00.346] <118>GetPlusInfoJob : Run(End)
+[19:48:00.347] <118>GetPlusInfoJob : Finish / Cancelled False / Result True
+[19:48:00.348] <118>[UpdateUserInfoforPlus] upd_userId : 451149375 / type : None
+[19:48:13.542] <118>[SceShellCore] VM Stats: RSS 610.4, kernel 263.9, wire count 329.4, swap out 0.0, page table CPU 2347/6144 GPU 368/2048
+[19:48:13.543] <118>[SceShellCore] FMEM   1.3/   4.5 NPXS20977 SceSysAvControl.elf
+[19:48:13.545] <118>[SceShellCore] FMEM  11.0/  74.3 NPXS20991 SceSysCore.elf
+[19:48:13.547] <118>[SceShellCore] FMEM   9.5/  54.3 NPXS20973 orbis_audiod.elf
+[19:48:13.549] <118>[SceShellCore] FMEM   3.4/  11.2 NPXS20976 GnmCompositor.elf
+[19:48:13.550] <118>[SceShellCore] FMEM  30.9/ 344.9 NPXS20000 SceShellCore
+[19:48:13.552] <118>[SceShellCore] FMEM 395.2/ 915.5 NPXS20001 SceShellUI
+[19:48:13.553] <118>[SceShellCore] FMEM   4.3/   9.5 NPXS21003 SceAvCapture
+[19:48:13.555] <118>[SceShellCore] FMEM   9.4/  24.5 NPXS21000 SceGameLiveStreaming
+[19:48:13.556] <118>[SceShellCore] FMEM  14.8/  43.5 NPXS21002 ScePartyDaemon
+[19:48:13.557] <118>[SceShellCore] FMEM   4.6/  25.4 NPXS21004 SceVideoCoreServer
+[19:48:13.559] <118>[SceShellCore] FMEM  11.0/  51.3 NPXS21006 SceRemotePlay
+[19:48:13.560] <118>[SceShellCore] FMEM   8.3/  51.2 NPXS21010 SceCloudClientDaemon
+[19:48:13.561] <118>[SceShellCore] FMEM   3.5/  10.8 NPXS21016 SceSpZeroConf
+[19:48:13.620] <118>[SceShellCore] FMEM   9.0/ 156.0 NPXS21002 webrtc_daemon.self
+[19:48:13.622] <118>[SceShellCore] FMEM   7.4/  18.1 NPXS21019 SceSocialScreenMgr
+[19:48:13.623] <118>[SceShellCore] FMEM   5.5/   9.8 NPXS21007 SceMusicCoreServer
+[19:48:13.625] <118>[SceShellCore] FMEM   7.7/  14.4 NPXS21020 SceVoiceAndAgent
+[19:48:13.626] <118>[SceShellCore] FMEM   2.3/   5.1 NPXS20967 fs_cleaner.elf
+[19:48:13.627] <118>[SceShellCore] FMEM   2.3/  10.2 NPXS20974 SceVdecProxy.elf
+[19:48:13.628] <118>[SceShellCore] FMEM   2.3/  10.3 NPXS20975 SceVencProxy.elf
+[19:48:13.629] <118>[SceShellCore] FMEM  24.3/ 263.9 NPXS20001 SecureUIProcess.self
+[19:48:13.630] <118>[SceShellCore] FMEM  32.0/ 526.2 NPXS20001 SecureWebProcess.self
+[19:48:13.631] <118>[SceShellCore] FMEM  10.7/ 358.8 NPXS20001 orbis-jsc-compiler.self
+[19:48:21.552] <118>[SceShellCore] Libc Heap Status: free 35%, in-use 3923.3 KB, trend -36.2 KB/min, peak 4473.5 KB, when 13560 [sec]
+[19:48:35.934] <118>[SceShellUI] I/PSM.UI : UI system timer elapsed 03:46:00
+[19:48:52.578] <118>[SceShellCore] Libc Heap Status: free 35%, in-use 3924.3 KB, trend +0.3 KB/min, peak 4473.5 KB, when 13591 [sec]
+=== klog session #1 end 2026-11-30 19:48:59 ===
