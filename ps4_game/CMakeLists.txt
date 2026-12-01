@@ -70,7 +70,7 @@ add_library(RecompiledFuncs STATIC)
 # -Oz (e o -flto do experimento 6.H) deixou de ser necessario: o codigo do
 # jogo volta a -O2 pelo desempenho.
 target_compile_options(RecompiledFuncs PRIVATE
-  -O2
+  -O3
   -fno-strict-aliasing
   -Wno-unused-variable
   -Wno-implicit-function-declaration)

@@ -73,6 +73,11 @@ $ErrorActionPreference = "Continue"
 $enc = [Text.Encoding]::GetEncoding(28591)  # Latin-1: byte faithful
 $useTimestamps = (-not $Raw)
 
+# Half-open detection: the klog emits ambient lines every ~30 s. No data for
+# this long means the connection is dead (Wi-Fi drop without FIN/RST) and the
+# listener must reconnect - otherwise it waits forever on a half-open socket.
+$InactivitySec = 90
+
 function Get-ScriptPath {
     if ($PSCommandPath) { return [IO.Path]::GetFullPath($PSCommandPath) }
     if ($MyInvocation.MyCommand.Path) { return [IO.Path]::GetFullPath($MyInvocation.MyCommand.Path) }
@@ -216,11 +221,15 @@ while ($true) {
         $stream = $client.GetStream()
         $buf = New-Object byte[] 16384
         $carry = ""
+        $lastData = [Diagnostics.Stopwatch]::StartNew()
 
         while ($true) {
             if ($RunSec -gt 0 -and $runSw.Elapsed.TotalSeconds -ge $RunSec) { break }
 
             if (-not $stream.DataAvailable) {
+                if ($lastData.Elapsed.TotalSeconds -ge $InactivitySec) {
+                    throw "inatividade de ${InactivitySec}s sem dados (conexao half-open)"
+                }
                 Start-Sleep -Milliseconds 50
                 if ($client.Client.Poll(500, [Net.Sockets.SelectMode]::SelectRead) -and -not $stream.DataAvailable) {
                     throw "klog server fechou a conexao"
@@ -230,6 +239,7 @@ while ($true) {
 
             $n = $stream.Read($buf, 0, $buf.Length)
             if ($n -le 0) { throw "stream encerrado" }
+            $lastData.Restart()
 
             $chunk = $carry + $enc.GetString($buf, 0, $n)
             $lines = $chunk -split "`n", -1
