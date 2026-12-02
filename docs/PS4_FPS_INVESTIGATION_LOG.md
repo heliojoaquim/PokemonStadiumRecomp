@@ -181,3 +181,41 @@ powershell -ExecutionPolicy Bypass -File _send_pkg_to_ps4.ps1 -PkgPath output/<p
      em loops instrumentados.
 - Nova instrumentação (neste build): `[perf] ticks: calls=N drain=N yield=N | per-thread: tN:+dcount`
   na janela de 5s — mede a taxa real de back-edges e o mix de caminhos do hot path.
+
+## Rodada 02/12 (build 12:26) — instrumentação do plano (Passos 1, 2a–2e, 4)
+
+Build real (`ps4-game-build/eboot.bin`, 166 MB) regenerado com as linhas abaixo.
+Canal: `/data/psr_boot_trace.log` (psr_trace_now) e `/data/gate_log.txt` (rt64_trace_line,
+que escreve nos DOIS arquivos). Todas as linhas novas estão presentes no binário
+(verificado com `grep -a` em `ps4_game`).
+
+| Passo | Linha no trace | O que mede |
+|---|---|---|
+| 1 | `[clocktest] clk3 sleep=.. spin=.. ok=.. clk14 ... using=clock/getrusage/none` | Valida qual relógio de CPU por thread funciona no kernel (3 = header Linux do SDK; 14 = FreeBSD). Também valida `getrusage(RUSAGE_THREAD)`. |
+| 2a | `[sendDL] wall=Xms cpu=Yms taskType=N` | `RT64Context::send_dl` → `processDisplayLists` na thread guest (GFX). wall>>cpu = bloqueio; wall≈cpu = computação. |
+| 2a | `[updateScreen] wall=Xms cpu=Yms` | Custo de enfileirar o present (thread guest). |
+| 2b | `[wkr] name=... begin_end=Xms submit=Yms wait=Zms wall=Wms cpu=Cms` | Cada `RenderWorkerExecution` (Framebuffer Graphics, Texture Direct, Texture Copy, Workload Graphics, Present Graphics): gravação Begin→End, submit, espera de fence e CPU real da thread. |
+| 2c | `[thrcpu] tN run=Xms wait=Yms` + `[thrcpu] monitor run=Xms` | CPU por thread guest (id = `OSThread->id`, os mesmos t1/t3/t6/t20 do `[sched] pc:`) por janela de 5 s, mais a thread do monitor. |
+| 2d | `[baton] free_ms=X owned_ms=Y` | Tempo (amostrado a 50 ms) em que o baton ficou livre vs com dono, por janela de 5 s. |
+| 2e | `[framestats] draws/frame=.. passes/frame=.. pools_created/frame=.. pools_destroyed/frame=..` | Contadores em `rt64_vulkan.cpp` (vkCmdDraw/Indexed, vkCmdBeginRenderPass, create/destroy descriptor pool), média por quadro a cada 60 quadros. |
+| 4 | `[PS4] scePadClose failed: ... (slot=N count=M)` | Rate-limit: primeiras 2 por slot + 1 a cada 256 (antes ~13/s). |
+
+Notas de implementação:
+- `[thrcpu]` usa `OSThread->id` (o placeholder round-robin anterior atribuía a amostra a
+  outra thread). A amostragem é limitada a 1 leitura de CPU a cada 5 ms por thread e só
+  ocorre no caminho `full_body` (1-em-16 back-edges), para não encarecer o hot path.
+- `sendDL`/`updateScreen` usam `getrusage(RUSAGE_THREAD)`.
+- Passo 3 (present/workload RT64 em prioridade High = 660) já estava aplicado em
+  `rt64_workload_queue.cpp` (`renderThreadLoop`).
+- Passo 0 sem recompilar: `/data/psr_flags.txt` (KEY=VALUE por linha) é aplicado no boot
+  por `load_psr_flags()`. Utilitário: `_set_ps4_flags.ps1`. Modelos:
+  `ps4_flags_ab1_base.txt`, `ps4_flags_ab2_nomsaa.txt`, `ps4_flags_ab3_nomsaa_res3.txt`.
+
+Receita da rodada (repetir para cada configuração):
+1. `pwsh -File _set_ps4_flags.ps1 -FlagsFile ps4_flags_abN_....txt`
+2. Iniciar `_listen_klog.ps1 -RunSec 120 -Quiet -SkipPadClose` no PC.
+3. Instalar/abrir o jogo no PS4 e ficar 2 min na mesma cena lenta.
+4. `_fetch_console_log.ps1 -RemotePath /data/gate_log.txt` e
+   `_fetch_console_log.ps1 -RemotePath /data/psr_boot_trace.log`.
+5. Tabular: `[perf] present_fps`, `[sendDL]`, `[wkr]` por nome, `[thrcpu]`, `[baton]`,
+   `[framestats]` e os spans Begin→End do klog.
