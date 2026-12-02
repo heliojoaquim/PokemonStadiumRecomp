@@ -25,6 +25,19 @@
 // and `min` as macros, breaking std::max/std::min calls.
 #define NOMINMAX
 
+// PS4 Performance profiling (Conker-style): stage timing via ps4_perf_begin/end.
+// Defined in ps4_perf.cpp, declared here for ORBIS (PS4) builds.
+#ifdef __ORBIS__
+extern "C" {
+    enum {
+        PS4_PERF_DISPLAY_LIST, // a frame's display list handed to RT64
+        PS4_PERF_COUNT
+    };
+    void ps4_perf_begin(int stage);
+    void ps4_perf_end(int stage);
+}
+#endif
+
 #include <memory>
 #include <cstring>
 #include <algorithm>
@@ -404,9 +417,11 @@ void pokestadium::renderer::RT64Context::send_dl(const OSTask* task) {
                                         task->t.data_ptr & 0x3FFFFFF,
                                         submit_seq);
     }
+    ps4_perf_begin(PS4_PERF_DISPLAY_LIST);
     app->state->rsp->reset();
     app->interpreter->loadUCodeGBI(task->t.ucode & 0x3FFFFFF, task->t.ucode_data & 0x3FFFFFF, true);
     app->processDisplayLists(app->core.RDRAM, task->t.data_ptr & 0x3FFFFFF, 0, true);
+    ps4_perf_end(PS4_PERF_DISPLAY_LIST);
 }
 
 void pokestadium::renderer::RT64Context::update_screen() {
