@@ -677,6 +677,17 @@ static void load_psr_flags() {
 }
 
 int main() {
+    // Faint-freeze mitigation: persist Mesa/RADV's disk shader cache. On the
+    // Orbis filesystem $HOME is not writable, so mesa silently disables its
+    // disk cache and EVERY boot recompiles every graphics pipeline from
+    // SPIR-V. A pipeline the game meets for the first time stalls the render
+    // worker 1-2 s mid-gameplay - the user-visible case is the Pokemon faint
+    // effect (a blend mode nothing else in Stadium uses): 1-2 s freeze, then
+    // back to 30 fps. Pointing XDG_CACHE_HOME at /data makes RADV reuse
+    // compiled pipelines across boots, so that stall becomes one-time per
+    // install instead of once per session. overwrite=0: the flags file can
+    // still override for A/B (empty string would re-disable the cache).
+    setenv("XDG_CACHE_HOME", "/data/mesa-cache", 0);
     // CE-34878-0 fix (see the block above sem_self_test): the bundled Mesa only
     // signals the kernel's close/suspend handshake (sceGnmSubmitDone) from its
     // present path when ORBIS_SUBMIT_DONE is set; without it the handshake never
