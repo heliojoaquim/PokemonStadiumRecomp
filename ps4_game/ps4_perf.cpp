@@ -46,6 +46,10 @@
 
 #include <orbis/libkernel.h>   // sceKernelDebugOutText (klog, live capture)
 
+// RT64 interpreter per-opcode time histogram (lib/rt64/src/hle/rt64_interpreter.cpp).
+// Fills ns[256] (accumulated nanoseconds) and count[256] (calls) for opcode i.
+extern "C" void rt64_interp_opcode_snapshot(uint64_t* ns_out, uint64_t* count_out);
+
 namespace {
 
 constexpr clockid_t THREAD_CPU_CLOCK = 14;  // FreeBSD CLOCK_THREAD_CPUTIME_ID
@@ -110,6 +114,64 @@ void emit_line(const char* line, size_t n) {
     }
 }
 
+// Emit the per-opcode time breakdown for the window that just ended: the top
+// opcodes by accumulated time, with call count. This is what names the
+// dominant command (e.g. a texture-load opcode eating most of the frame)
+// instead of only reporting the frame total.
+void report_opcodes() {
+    static uint64_t last_ns[256] = {};
+    static uint64_t last_count[256] = {};
+    uint64_t ns[256], count[256];
+    rt64_interp_opcode_snapshot(ns, count);
+
+    // Deltas since the previous report. Compute the count delta BEFORE
+    // overwriting last_count, or the per-opcode call counts are garbage.
+    uint64_t dns[256];
+    uint64_t dcnt[256];
+    uint64_t total = 0;
+    for (int i = 0; i < 256; i++) {
+        dns[i] = ns[i] - last_ns[i];
+        dcnt[i] = count[i] - last_count[i];
+        last_ns[i] = ns[i];
+        last_count[i] = count[i];
+        total += dns[i];
+    }
+    if (total < 1000000ull)   // < 1 ms in the window: nothing to attribute
+        return;
+
+    // Top 5 opcodes by delta time (simple selection, 5 passes).
+    char line[512];
+    int len = snprintf(line, sizeof(line) - 2, "perf-op: total %.1f ms/5s |",
+                       static_cast<double>(total) / 1e6);
+    for (int k = 0; k < 5; k++) {
+        int best = -1;
+        uint64_t best_ns = 0;
+        for (int i = 0; i < 256; i++) {
+            if (dns[i] > best_ns) {
+                best_ns = dns[i];
+                best = i;
+            }
+        }
+        if (best < 0 || best_ns == 0)
+            break;
+        len = snprintf(line + len, sizeof(line) - static_cast<size_t>(len) - 2,
+                       " 0x%02X %.1fms/%llu", best,
+                       static_cast<double>(best_ns) / 1e6,
+                       (unsigned long long)dcnt[best]);
+        if (len < 0)
+            break;
+        // Advance past what snprintf wrote, then clear so the next pass
+        // finds the next-best opcode.
+        len = static_cast<int>(strlen(line));
+        dns[best] = 0;
+    }
+    if (len > 0) {
+        line[len] = '\n';
+        line[len + 1] = '\0';
+        emit_line(line, static_cast<size_t>(len) + 1);
+    }
+}
+
 void reporter() {
     uint64_t last_count = 0, last_wall = 0, last_cpu = 0;
     uint64_t last_audio_count = 0, last_audio_wall = 0;
@@ -157,6 +219,9 @@ void reporter() {
             line[len + 1] = '\0';
             emit_line(line, static_cast<size_t>(len) + 1);
         }
+
+        // Second line: where the interpreter time actually went, by opcode.
+        report_opcodes();
     }
 }
 
