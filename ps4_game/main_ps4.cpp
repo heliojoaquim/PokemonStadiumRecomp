@@ -448,12 +448,32 @@ static void vi_callback() {
 }
 
 // ------------------------------------------- graceful close (CE-34878-0 fix)
-// O kernel espera o handshake sceGnmSubmitDone no suspend/close. O RADV
-// sinaliza dentro do present do WSI — e o JOGO apresenta 60x/s continuamente,
-// entao o handshake fica fresco no suspend sem watchdog nenhum. (O watchdog
-// com sceSystemServiceGetStatus foi removido: o import libSceSystemService
-// e suspeito de morte no loader em FW 13.50 — o jogo nunca chegou ao main
-// com ele linkado — e oStremio-PS4 so precisa dele porque PAUSA o render.)
+// O kernel espera o handshake sceGnmSubmitDone no suspend/close ("Can't suspend
+// pid. submitDone() is not called" -> CPU_FAULT_SUBMITDONE_TIMEOUT_IN_SUSPEND,
+// que o usuario ve como CE-34878-0 em TODO fechamento).
+//
+// Raiz provada por desassembly do bundle que o jogo linka
+// (orbis-sdk-v1/mesa/build-orbis/src/amd/vulkan/libvulkan_radeon.a):
+//   * ac_orbis_drm.c.o NAO referencia sceGnmSubmitDone (o Mesa do Conker,
+//     ac_ps4_drm.c, chama submit_done() apos CADA submit e CADA flip — por
+//     isso o Conker fecha limpo);
+//   * wsi_orbis.c.o so chama sceGnmSubmitDone dentro de
+//     wsi_orbis_scanout_present() atras do gate `enabled`:
+//         enabled == -1 (data) -> getenv("ORBIS_SUBMIT_DONE") uma vez, cache;
+//         enabled == 1 -> sceGnmAreSubmitsAllowed() + sceGnmSubmitDone()
+//                         (cronometrado: os_time_get_nano em volta) por present;
+//         enabled == 0 -> presente segue SEM sinalizar.
+//     Sem ORBIS_SUBMIT_DONE o jogo nunca sinaliza: o handshake envelhece e o
+//     suspend do fechamento estoura o timeout. Sempre.
+//
+// Fix: armar a env var antes de qualquer getenv do Mesa. O setenv abaixo usa
+// overwrite=0 ANTES de load_psr_flags(), entao /data/psr_flags.txt ainda pode
+// sobrescrever (ORBIS_SUBMIT_DONE=0) para um A/B sem rebuild. O Gate F do
+// probe (24e741b) provou no hardware que o handshake fresco fecha sem fault;
+// aqui ele e renovado a cada present (~30-60x/s), fresco no suspend.
+// (O watchdog com sceSystemServiceGetStatus continua proibido: o import
+// libSceSystemService e suspeito de morte no loader em FW 13.50 — o jogo
+// nunca chegou ao main com ele linkado.)
 
 static void sem_self_test() {
     // Boot test #8 answered this on hardware:
@@ -657,6 +677,12 @@ static void load_psr_flags() {
 }
 
 int main() {
+    // CE-34878-0 fix (see the block above sem_self_test): the bundled Mesa only
+    // signals the kernel's close/suspend handshake (sceGnmSubmitDone) from its
+    // present path when ORBIS_SUBMIT_DONE is set; without it the handshake never
+    // fires and EVERY Close Application times out. Arm it as a default with
+    // overwrite=0 so /data/psr_flags.txt (applied next) can still override.
+    setenv("ORBIS_SUBMIT_DONE", "1", 0);
     // DYN-05: apply /data/psr_flags.txt first, so EVERY later getenv() (the whole
     // runtime) sees the FTP-uploaded flags.
     load_psr_flags();

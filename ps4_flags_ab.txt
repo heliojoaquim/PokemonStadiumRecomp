@@ -10,3 +10,9 @@ RT64_TMEM_RING_DISABLE=1
 # de CPU UNCACHED — era a causa do load de TMEM a 1.4us por word.
 # Valores: 0x0 = WB_ONION (cached), 0x3 = WC_GARLIC (uncached), 0xA = WB_GARLIC.
 PSR_RDRAM_MEMTYPE=0
+# CE-34878-0 no fechamento: o Mesa linkado so sinaliza o handshake do kernel
+# (sceGnmSubmitDone) no present se esta env var existir (gate getenv em
+# wsi_orbis_scanout_present). Sem ela o suspend do "Fechar aplicativo" estoura
+# timeout. O eboot ja arma o default (setenv overwrite=0 no main); a linha
+# abaixo garante o A/B on-device sem rebuild (0 desarma, 1 arma).
+ORBIS_SUBMIT_DONE=1
