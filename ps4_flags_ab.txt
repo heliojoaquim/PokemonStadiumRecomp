@@ -1,5 +1,7 @@
 # A/B FPS — render 3x (960x720) em vez de 6x/downsample2 (1920x1440)
-# Sem MSAA (já é o default). Se o FPS subir ~4x, o gargalo é fill-rate/GPU.
 PSR_RT64_MSAA=None
 PSR_RT64_RES_MULT=3
 PSR_RT64_DOWNSAMPLE=1
+# Desliga o ring de diagnostico TMEM (FNV-1a byte a byte por load).
+# Teste: se "load" no perf-tile cair, o ring era parte do custo.
+RT64_TMEM_RING_DISABLE=1

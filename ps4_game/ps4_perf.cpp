@@ -56,6 +56,10 @@ extern "C" void rt64_interp_opcode_snapshot(uint64_t* ns_out, uint64_t* count_ou
 constexpr int FS_BUCKETS = 11;
 extern "C" void rt64_fs_snapshot(uint64_t* out);
 extern "C" void rt64_fs_counts_snapshot(uint64_t* load_out, uint64_t* upload_out);
+// 8-byte words the TMEM load emulation has copied (lib/rt64/src/hle/rt64_rdp.cpp).
+extern "C" uint64_t rt64_tmem_words_copied(void);
+extern "C" uint64_t rt64_tmem_words_max(void);
+extern "C" uint64_t rt64_tmem_huge_loads(void);
 
 namespace {
 
@@ -229,6 +233,27 @@ void report_fs() {
                    static_cast<double>(d[9]) / 1e6, (unsigned long long)dupload,
                    static_cast<double>(d[10]) / 1e6);
     if (len > 0) {
+        if (len > static_cast<int>(sizeof(line)) - 2)
+            len = static_cast<int>(sizeof(line)) - 2;
+        // TMEM copy volume: words per load op says whether a load op is
+        // walking an underflowed row count (huge words at huge cost) or the
+        // copy loop itself is just slow (few words, huge cost).
+        static uint64_t last_words = 0;
+        const uint64_t words = rt64_tmem_words_copied();
+        const uint64_t dwords = words - last_words;
+        last_words = words;
+        static uint64_t last_huge = 0;
+        const uint64_t huge = rt64_tmem_huge_loads();
+        const uint64_t dhuge = huge - last_huge;
+        last_huge = huge;
+        len += snprintf(line + len, sizeof(line) - static_cast<size_t>(len) - 2,
+                        " | words %llu (%.0f/load) max %llu huge %llu",
+                        (unsigned long long)dwords,
+                        dload > 0 ? static_cast<double>(dwords) / static_cast<double>(dload) : 0.0,
+                        (unsigned long long)rt64_tmem_words_max(),
+                        (unsigned long long)dhuge);
+        if (len < 0)
+            len = 0;
         if (len > static_cast<int>(sizeof(line)) - 2)
             len = static_cast<int>(sizeof(line)) - 2;
         line[len] = '\n';
