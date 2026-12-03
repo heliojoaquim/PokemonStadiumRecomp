@@ -51,9 +51,11 @@
 extern "C" void rt64_interp_opcode_snapshot(uint64_t* ns_out, uint64_t* count_out);
 
 // RT64 State::fullSync() sub-stage timings (lib/rt64/src/hle/rt64_state.cpp).
-// Index order: flush, submit, pipeline, tiles, render, uploads, other, total.
-constexpr int FS_BUCKETS = 8;
+// Index order: flush, submit, pipeline, tiles, render, uploads, other, total,
+// tile-load, tile-upload, render-setup.
+constexpr int FS_BUCKETS = 11;
 extern "C" void rt64_fs_snapshot(uint64_t* out);
+extern "C" void rt64_fs_counts_snapshot(uint64_t* load_out, uint64_t* upload_out);
 
 namespace {
 
@@ -203,6 +205,29 @@ void report_fs() {
                        static_cast<double>(d[4]) / 1e6,
                        static_cast<double>(d[5]) / 1e6,
                        static_cast<double>(d[6]) / 1e6);
+    if (len > 0) {
+        if (len > static_cast<int>(sizeof(line)) - 2)
+            len = static_cast<int>(sizeof(line)) - 2;
+        line[len] = '\n';
+        line[len + 1] = '\0';
+        emit_line(line, static_cast<size_t>(len) + 1);
+    }
+
+    // Fine split of the tiles span: the RDRAM->TMEM emulation copy vs the
+    // texture hash/cache work vs the render-target setup, with call counts so
+    // the per-operation cost is visible (e.g. 4000 loads x 30 us).
+    static uint64_t last_load_count = 0, last_upload_count = 0;
+    uint64_t load_count = 0, upload_count = 0;
+    rt64_fs_counts_snapshot(&load_count, &upload_count);
+    const uint64_t dload = load_count - last_load_count;
+    const uint64_t dupload = upload_count - last_upload_count;
+    last_load_count = load_count;
+    last_upload_count = upload_count;
+    len = snprintf(line, sizeof(line) - 2,
+                   "perf-tile: load %.1fms/%llu upload %.1fms/%llu setup %.1fms",
+                   static_cast<double>(d[8]) / 1e6, (unsigned long long)dload,
+                   static_cast<double>(d[9]) / 1e6, (unsigned long long)dupload,
+                   static_cast<double>(d[10]) / 1e6);
     if (len > 0) {
         if (len > static_cast<int>(sizeof(line)) - 2)
             len = static_cast<int>(sizeof(line)) - 2;
