@@ -120,6 +120,10 @@ add_executable(ps4_game
   # syscall otherwise. See ps4_clock_wrap.cpp.
   ps4_clock_wrap.cpp
 
+  # Conker-style perf log: stage timers (ps4_perf_begin/end called from
+  # src/main/rt64_render_context.cpp send_dl). Reports to klog + /data/psr_perf.log.
+  ps4_perf.cpp
+
   # __cxa_thread_atexit_impl: libc++abi expects it from the platform; the
   # bundle ships the official stub (same one the gate probes link).
   "${OO_PS4_TOOLCHAIN}/../orbis-compat/optional/orbis_thread_atexit_stub.c"
