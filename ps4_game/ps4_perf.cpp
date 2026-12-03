@@ -50,6 +50,11 @@
 // Fills ns[256] (accumulated nanoseconds) and count[256] (calls) for opcode i.
 extern "C" void rt64_interp_opcode_snapshot(uint64_t* ns_out, uint64_t* count_out);
 
+// RT64 State::fullSync() sub-stage timings (lib/rt64/src/hle/rt64_state.cpp).
+// Index order: flush, submit, pipeline, tiles, render, uploads, other, total.
+constexpr int FS_BUCKETS = 8;
+extern "C" void rt64_fs_snapshot(uint64_t* out);
+
 namespace {
 
 constexpr clockid_t THREAD_CPU_CLOCK = 14;  // FreeBSD CLOCK_THREAD_CPUTIME_ID
@@ -172,6 +177,41 @@ void report_opcodes() {
     }
 }
 
+void report_fs() {
+    static uint64_t last[FS_BUCKETS] = {};
+    uint64_t cur[FS_BUCKETS];
+    rt64_fs_snapshot(cur);
+
+    uint64_t d[FS_BUCKETS];
+    uint64_t total = 0;
+    for (int i = 0; i < FS_BUCKETS; i++) {
+        d[i] = cur[i] - last[i];
+        last[i] = cur[i];
+    }
+    total = d[7];   // FS_TOTAL
+    if (total < 1000000ull)   // < 1 ms in the window
+        return;
+
+    char line[512];
+    int len = snprintf(line, sizeof(line) - 2,
+                       "perf-fs: total %.1f ms/5s | flush %.1f submit %.1f pipe %.1f tiles %.1f render %.1f up %.1f other %.1f",
+                       static_cast<double>(total) / 1e6,
+                       static_cast<double>(d[0]) / 1e6,
+                       static_cast<double>(d[1]) / 1e6,
+                       static_cast<double>(d[2]) / 1e6,
+                       static_cast<double>(d[3]) / 1e6,
+                       static_cast<double>(d[4]) / 1e6,
+                       static_cast<double>(d[5]) / 1e6,
+                       static_cast<double>(d[6]) / 1e6);
+    if (len > 0) {
+        if (len > static_cast<int>(sizeof(line)) - 2)
+            len = static_cast<int>(sizeof(line)) - 2;
+        line[len] = '\n';
+        line[len + 1] = '\0';
+        emit_line(line, static_cast<size_t>(len) + 1);
+    }
+}
+
 void reporter() {
     uint64_t last_count = 0, last_wall = 0, last_cpu = 0;
     uint64_t last_audio_count = 0, last_audio_wall = 0;
@@ -222,6 +262,9 @@ void reporter() {
 
         // Second line: where the interpreter time actually went, by opcode.
         report_opcodes();
+        // Third line: how G_RDPFULLSYNC splits internally (GPU render vs
+        // readback vs CPU bookkeeping).
+        report_fs();
     }
 }
 
