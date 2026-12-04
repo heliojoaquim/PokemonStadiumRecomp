@@ -387,7 +387,6 @@ L_8000B88C:
         return;
     }
     recomp_request_tailcall_func_target(ctx, abs_asm, 0x8000B8A0u);
-    psr_yay0_exit();
     return;
 ;}
 RECOMP_FUNC void func_8120D164(uint8_t* rdram, recomp_context* ctx) {
