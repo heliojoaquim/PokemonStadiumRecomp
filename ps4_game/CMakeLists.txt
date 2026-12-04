@@ -76,6 +76,7 @@ target_compile_options(RecompiledFuncs PRIVATE
   -Wno-implicit-function-declaration)
 target_include_directories(RecompiledFuncs PRIVATE
   "${REPO_ROOT}/include"
+  "${REPO_ROOT}/ps4_game"
   "${RUNTIME_ROOT}/ultramodern/include"
   "${RUNTIME_ROOT}/librecomp/include"
   "${RUNTIME_ROOT}/N64Recomp/include")
@@ -151,10 +152,15 @@ add_executable(ps4_game
   "${REPO_ROOT}/rsp/njpgdspMain.cpp"
 
   # PSR runtime glue (trace ring, error log, GDL snapshots).
-  "${REPO_ROOT}/extras.c")
+  "${REPO_ROOT}/extras.c"
+
+  # Faint-freeze diagnosis: instrumented entry/exit and osRecvMesg timing
+  # around the Pokemon faint animation (Phase 1 diagnostic only).
+  "${REPO_ROOT}/ps4_game/trace_instrument.cpp")
 
 target_include_directories(ps4_game PRIVATE
   "${REPO_ROOT}/include"
+  "${REPO_ROOT}/ps4_game"
   # Must precede the runtime includes: supplies the PS4 tcc_recompiler.h stub.
   "${CMAKE_CURRENT_SOURCE_DIR}/tcc_stub"
   "${REPO_ROOT}/src/main"

@@ -1,5 +1,16 @@
 #include "recomp.h"
 #include "funcs.h"
+#include "trace_instrument.h"
+
+// Freeze diagnosis: Yay0_Decompress entry/exit timing (Phase 3B-1).
+#ifdef __cplusplus
+extern "C" {
+#endif
+void psr_yay0_entry(void);
+void psr_yay0_exit(void);
+#ifdef __cplusplus
+}
+#endif
 
 RECOMP_FUNC void func_8140D1FC(uint8_t* rdram, recomp_context* ctx) {
     uint64_t hi = 0, lo = 0, result = 0;
@@ -215,6 +226,7 @@ L_8140D274:
 
 ;}
 RECOMP_FUNC void Yay0_Decompress(uint8_t* rdram, recomp_context* ctx) {
+    psr_yay0_entry();
     uint64_t hi = 0, lo = 0, result = 0;
     int c1cs = 0;
 L_8000B7F0:
@@ -351,6 +363,7 @@ L_8000B878:
         recomp_request_tailcall(ctx, (gpr)(int32_t)jr_target_vram_8000B884);
         return;
     }
+    psr_yay0_exit();
     return;
     }
     // 0x8000B888: nop
@@ -370,9 +383,11 @@ L_8000B88C:
     // 0x8000B89C: nop
 
     if (0x8000B8A0u == ctx->host_return_target) {
+        psr_yay0_exit();
         return;
     }
     recomp_request_tailcall_func_target(ctx, abs_asm, 0x8000B8A0u);
+    psr_yay0_exit();
     return;
 ;}
 RECOMP_FUNC void func_8120D164(uint8_t* rdram, recomp_context* ctx) {
