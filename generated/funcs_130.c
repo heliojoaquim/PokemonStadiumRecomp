@@ -1,5 +1,6 @@
 #include "recomp.h"
 #include "funcs.h"
+#include "trace_instrument.h"
 
 RECOMP_FUNC void func_80024528(uint8_t* rdram, recomp_context* ctx) {
     uint64_t hi = 0, lo = 0, result = 0;
@@ -2988,6 +2989,7 @@ L_84315BB0:
 
 ;}
 RECOMP_FUNC void func_80001BA8(uint8_t* rdram, recomp_context* ctx) {
+    psr_dp_request_sent();
     uint64_t hi = 0, lo = 0, result = 0;
     int c1cs = 0;
     if (ctx->dispatch_entry_target != 0) {

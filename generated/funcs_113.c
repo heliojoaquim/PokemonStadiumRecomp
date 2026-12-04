@@ -1,5 +1,6 @@
 #include "recomp.h"
 #include "funcs.h"
+#include "trace_instrument.h"
 
 RECOMP_FUNC void func_86C0276C(uint8_t* rdram, recomp_context* ctx) {
     uint64_t hi = 0, lo = 0, result = 0;
@@ -52225,7 +52226,9 @@ L_80001B7C:
     uint32_t recomp_prev_host_return = ctx->host_return_target;
     uint32_t recomp_call_host_return = (uint32_t)ctx->r31;
     ctx->host_return_target = recomp_call_host_return;
+    psr_instrument_recvmesg_before("func_80001B7C", psr_instrument_now_ms());
     LOOKUP_FUNC(0x80056AD0)(rdram, ctx);
+    psr_instrument_recvmesg_after("func_80001B7C", psr_instrument_now_ms());
     if (ctx->tailcall_pending) {
         if (ctx->tailcall_target == 0x80001B98u) {
             recomp_cf_note("call-return-tailcall", (uint32_t)recomp_call_sp, recomp_prev_host_return, recomp_call_host_return, ctx);

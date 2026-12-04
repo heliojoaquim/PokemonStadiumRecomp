@@ -24,6 +24,14 @@ uint64_t psr_instrument_now_ms(void);
 void psr_instrument_trace(const char* fmt, ...)
     __attribute__((format(printf, 1, 2)));
 
+// ── Freeze diagnosis: render request delivery latency ──────────────────
+// Called by the game thread before osSendMesg(D_8008468C) [render request].
+// Captures the send timestamp and increments the request ID.
+void psr_dp_request_sent(void);
+// Called by the graphics thread after osRecvMesg(D_8008468C) returns.
+// Calculates the delivery latency from the stored send timestamp.
+void psr_dp_request_received(void);
+
 #ifdef __cplusplus
 }
 #endif

@@ -1,5 +1,6 @@
 #include "recomp.h"
 #include "funcs.h"
+#include "trace_instrument.h"
 
 RECOMP_FUNC void func_86901ECC(uint8_t* rdram, recomp_context* ctx) {
     uint64_t hi = 0, lo = 0, result = 0;
@@ -11586,6 +11587,7 @@ L_80001940:
     uint32_t recomp_call_host_return = (uint32_t)ctx->r31;
     ctx->host_return_target = recomp_call_host_return;
     LOOKUP_FUNC(0x80056AD0)(rdram, ctx);
+    psr_dp_request_received();
     if (ctx->tailcall_pending) {
         if (ctx->tailcall_target == 0x80001954u) {
             recomp_cf_note("call-return-tailcall", (uint32_t)recomp_call_sp, recomp_prev_host_return, recomp_call_host_return, ctx);
